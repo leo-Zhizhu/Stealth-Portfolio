@@ -74,3 +74,30 @@
 .em-moves b { position: absolute; left: 50%; transform: translateX(-50%); color: var(--la-hot); padding-block: 2px; }
 .em-pair { margin-top: 1.1rem; border-top: 1px dashed var(--la-muted); }
 .em-pair button { gap: .6em; padding: .65rem .1rem; }
+
+/* The same timelines are used for both the region test and sender startup. */
+.em-time-row, .em-slots {
+  display: grid;
+  grid-template-columns: 14ch 1fr 8ch;
+  align-items: center;
+  gap: .8rem;
+  margin: .65rem 0;
+}
+.em-time-row b, .em-slots b { text-align: right; }
+.em-time-row i { display: block; position: relative; height: 1.7rem; background: #f3f3f1; }
+.em-time-row i span { display: block; height: 100%; background: #333; }
+.em-time-row + .em-time-row i span { background: #fa501d; }
+.em-sender i::after {
+  content: '';
+  position: absolute;
+  top: -.55rem;
+  bottom: -.55rem;
+  left: 66.6667%;
+  border-left: 2px dashed #878784;
+}
+.em-slots { grid-template-columns: 8ch repeat(4, 1fr) 6ch; }
+.em-slots i { height: 1.9rem; border: 1px solid #bdbdbb; border-radius: 3px; }
+.em-slots i[data-busy=true] {
+  background: repeating-linear-gradient(-45deg, #fff1e8 0 3px, #fa501d 3px 5px);
+  border-color: #fa501d;
+}

@@ -67,3 +67,41 @@ export function LiveStack() {
     </Trace>
   );
 }
+
+// Independent medians in seconds from the October 13 benchmark. The stage
+// medians cannot be stacked to obtain the end-to-end median.
+const measurements = [
+  { name: 'End to end', before: 57.968, after: 32.063, note: 'From dispatch to a saved receipt. Each round used seven warm, unscored competition tests on Renaissance.' },
+  { name: 'Preparation', before: 12.968, after: 4.581, note: 'The test creates and seals its inputs after the notification arrives. For live reports, the calendar lets us do much of this in advance.' },
+  { name: 'Release', before: 7.561, after: 3.756, note: 'The worker records the official material and creates a job. These tests used a small synthetic disclosure.' },
+  { name: 'Queue', before: 8.940, after: 4.182, note: 'Workers check capacity and take turns claiming work through the database. A free worker can still spend seconds waiting here.' },
+  { name: 'Forecast', before: 18.642, after: 12.372, note: 'This includes the model call, loading the inputs, checking the answer and recording the result. Model response times can vary between runs.' },
+  { name: 'Send', before: 5.014, after: 5.455, note: 'The final send got slightly slower. Starting the sender, contacting the competition and saving its reply all take time.' },
+];
+
+export function Placement() {
+  const [stage, setStage] = useState(0);
+  const { name, before, after, note } = measurements[stage];
+  const max = Math.max(before, after);
+  return (
+    <figure className="la-timing em-placement" aria-label="Renaissance regional benchmark">
+      <div className="la-timing-heading"><strong>Renaissance · {name}</strong><span>Median seconds · Oct 13</span></div>
+      {[before, after].map((value, i) => (
+        <div key={i} className="em-time-row">
+          <span>{i ? 'US West' : 'Any US region'}</span>
+          <i><span style={{ width: `${100 * value / max}%` }} /></i>
+          <b>{value.toFixed(2)} s</b>
+        </div>
+      ))}
+      <div className="la-phase-list" role="group" aria-label="Compare timing by stage">
+        {measurements.map(({ name }, i) => (
+          <button type="button" key={name} aria-pressed={i === stage} onClick={() => setStage(i)}>{name}</button>
+        ))}
+      </div>
+      <figcaption aria-live="polite">
+        <strong>{Math.abs(before - after).toFixed(2)} seconds {before > after ? 'faster' : 'slower'}</strong>
+        {note}
+      </figcaption>
+    </figure>
+  );
+}
