@@ -1,20 +1,11 @@
-import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { GraduationCap, Award, BookOpen, ArrowLeft } from 'lucide-react';
+import { Award, BookOpen } from 'lucide-react';
 import './Education.css';
 
 import cornellEmblem from '../../assets/education/cornell.png';
 import qibaoEmblem from '../../assets/education/qibaodwight.png';
 
 export function Education() {
-  useEffect(() => {
-    const mainContent = document.querySelector('.main-content');
-    if (mainContent) {
-      mainContent.scrollTop = 0;
-    }
-  }, []);
-
   const educationData = [
     {
       school: 'Cornell University',
@@ -45,17 +36,6 @@ export function Education() {
   return (
     <div className="education-container">
       <div className="education-background-map"></div>
-      <Link to="/dashboard" style={{ textDecoration: 'none' }}>
-        <motion.div
-          className="back-btn"
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{ x: -5 }}
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </motion.div>
-      </Link>
 
       <motion.div 
         className="education-header"

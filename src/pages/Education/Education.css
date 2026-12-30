@@ -37,7 +37,7 @@
 }
 
 /* Ensure content stays above background overlay */
-.back-btn, .education-header, .education-list {
+.education-header, .education-list {
   position: relative;
   z-index: 1;
 }
@@ -47,26 +47,6 @@
   margin: 0 auto;
   position: relative;
   z-index: 1;
-}
-
-
-.back-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: none;
-  border: none;
-  color: var(--text);
-  cursor: pointer;
-  padding: 0.5rem 0;
-  font-weight: 500;
-  font-size: 0.95rem;
-  margin-bottom: 2rem;
-  transition: color 0.2s ease;
-}
-
-.back-btn:hover {
-  color: var(--accent);
 }
 
 
@@ -96,7 +76,7 @@
   gap: 3rem;
 }
 
-.education-card {
+.education-list .education-card {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 24px;
@@ -107,7 +87,7 @@
   overflow: hidden;
 }
 
-.education-card:hover {
+.education-list .education-card:hover {
   transform: translateY(-5px);
   border-color: var(--accent-border);
 }
@@ -213,7 +193,7 @@
     font-size: 2.2rem;
   }
   
-  .education-card {
+  .education-list .education-card {
     padding: 1.5rem;
   }
 }
