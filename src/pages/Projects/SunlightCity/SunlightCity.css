@@ -1,4 +1,7 @@
 .sunlight-city .hero-map-svg {
+  /* Keep the intended crop while the browser decodes the map. */
+  flex: none;
+  aspect-ratio: 2182 / 1227;
   width: 140%;
   max-width: 1200px;
   height: auto;
