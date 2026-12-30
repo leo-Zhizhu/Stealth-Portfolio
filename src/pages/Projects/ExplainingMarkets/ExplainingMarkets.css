@@ -101,3 +101,42 @@
   background: repeating-linear-gradient(-45deg, #fff1e8 0 3px, #fa501d 3px 5px);
   border-color: #fa501d;
 }
+
+/* Intervals, paired with the numerical values and an explanation. */
+.em-effects { --label-width: 17ch; --result-width: 8ch; }
+.em-effect-scale { position: relative; margin: 2rem var(--result-width) .4rem var(--label-width); height: 1.4em; }
+.em-effect-scale span { position: absolute; color: #666; transform: translateX(-50%); font-size: .9em; }
+.em-effects .em-effect {
+  width: 100%;
+  display: grid;
+  grid-template-columns: var(--label-width) 1fr var(--result-width);
+  text-align: left;
+  align-items: center;
+  border-top: 1px solid #e8e8e5;
+}
+.em-effect:is(:hover, [aria-pressed=true]) { color: #bc340c; background-color: #fff8f3; }
+.em-effect > span { position: relative; height: 3.75rem; }
+.em-effect b { text-align: right; }
+.em-effect i { position: absolute; }
+.em-null { inset-block: 0; border-left: 1px dashed #767672; }
+.em-interval {
+  top: calc(50% - .5px);
+  height: 1px;
+  background: currentColor;
+}
+.em-interval::before, .em-interval::after {
+  content: '';
+  position: absolute;
+  height: 11px;
+  top: -5px;
+  border-left: 1px solid;
+}
+.em-interval::after { right: 0; }
+.em-estimate {
+  background: currentColor;
+  width: 12px;
+  height: 12px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
