@@ -2,40 +2,32 @@
   grid-column: span 2;
   grid-row: span 3;
   position: relative;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0 !important;
-  overflow: visible; 
-  display: flex;
-  align-items: flex-end;
-  min-height: 400px;
-  cursor: pointer;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: minmax(9rem, 1fr) auto;
+  min-height: 460px;
+  --tab-height: 50px;
+  --cover-top: 2rem;
+  --cover-inset: 3.5rem;
+}
+
+.folder-link {
+  grid-area: 1 / 1 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  border-radius: 24px;
+  text-decoration: none;
 }
 
 .folder-back {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #0a0a0a; /* Base dark color */
+  inset: 0;
+  background-color: #0a0a0a;
   background-size: cover;
   background-position: center;
   border-radius: 24px;
-  z-index: 0;
-  box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.folder-inner-content {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0;
 }
 
 .project-image-wrapper {
@@ -44,111 +36,128 @@
   left: 15%;
   width: 70%;
   height: 50%;
-  z-index: 1;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   background: #111;
 }
 
+.project-preview {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.project-preview[aria-hidden="false"] {
+  opacity: 1;
+  z-index: 1;
+}
+
 .project-peek-image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s ease;
-}
-
-.folder-layout:hover .project-image-wrapper {
-  transform: translateY(-45px) scale(1.1);
-}
-
-.folder-layout:hover .project-peek-image {
-  transform: scale(1.1);
 }
 
 .folder-front {
+  grid-row: 2;
   position: relative;
-  width: 100%;
-  height: 58%;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  transform: translateY(2px);
 }
 
 .folder-tab {
+  flex: none;
   width: 160px;
-  height: 50px;
-  background: rgba(255, 255, 255, 0.7); /* Whiter glass */
+  height: var(--tab-height);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px) saturate(150%);
-  border-top-left-radius: 24px;
-  border-top-right-radius: 40px;
+  border-radius: 24px 40px 0 0;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-bottom: none;
-  position: relative;
-  z-index: 3;
 }
 
 .folder-glass-cover {
+  position: relative;
   flex: 1;
-  background: rgba(255, 255, 255, 0.7); /* Whiter glass */
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px) saturate(150%);
   border-radius: 0 24px 24px 24px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   display: flex;
   flex-direction: column;
-  padding: 2.5rem 3.5rem;
-  box-shadow: 0 -10px 30px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.2);
-}
-
-.folder-text-content {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
+  gap: 1.25rem;
+  padding: var(--cover-top) var(--cover-inset) 3.25rem;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.2);
 }
 
 .folder-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+}
+
+.folder-header {
+  min-height: 20px;
 }
 
 .folder-header h3 {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: rgba(0, 0, 0, 0.5); /* Darker text for white glass */
+  color: rgba(0, 0, 0, 0.5);
   margin: 0;
   text-transform: uppercase;
 }
 
-.project-counter {
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: rgba(0, 0, 0, 0.3); /* Darker text */
+.folder-layout button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.folder-layout :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.folder-details {
+  display: grid;
+}
+
+.folder-main-info {
+  grid-area: 1 / 1;
+}
+
+.folder-main-info[aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0.45;
 }
 
 .folder-main-info h2 {
   font-size: 2.8rem;
   font-weight: 900;
-  margin: 0 0 0.2rem 0;
+  margin: 0 0 0.2rem;
   line-height: 1;
-  color: #111; /* Dark title for white glass */
+  color: #111;
   text-transform: uppercase;
   letter-spacing: -0.01em;
 }
 
 .folder-main-info .subtitle {
   font-size: 1rem;
-  color: rgba(0, 0, 0, 0.7); /* Darker text */
-  margin-bottom: 1.5rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin: 1rem 0 1.5rem;
   max-width: 95%;
   line-height: 1.4;
-  text-transform: none !important;
-  font-weight: 500 !important;
-  letter-spacing: 0 !important;
+  font-weight: 500;
 }
 
 .folder-tags {
@@ -159,7 +168,7 @@
 
 .folder-tag {
   padding: 0.35rem 0.9rem;
-  background: rgba(0, 0, 0, 0.05); /* Darker tags on white glass */
+  background: rgba(0, 0, 0, 0.05);
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 6px;
   font-size: 0.7rem;
@@ -169,34 +178,30 @@
 
 .folder-dots {
   position: absolute;
-  bottom: 2rem;
-  right: 2.5rem;
-  z-index: 10;
+  z-index: 3;
+  bottom: 0.5rem;
+  right: calc(var(--cover-inset) - 0.5rem);
   display: flex;
-  gap: 0.6rem;
 }
 
 .folder-dots .dot {
-  padding: 0;
-  border: 0;
+  width: 24px;
+  height: 32px;
+}
+
+.folder-dots .dot::before {
+  content: '';
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.1);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.folder-dots .dot.active {
-  background: rgba(0, 0, 0, 0.6);
-  width: 28px;
   border-radius: 4px;
+  background: rgba(0, 0, 0, 0.16);
 }
 
-@container (max-width: 690px) {
-  .folder-glass-cover { padding: 1.5rem 1.25rem 3.5rem; }
-  .folder-main-info h2 { font-size: clamp(1.4rem, 7cqi, 2.4rem); }
-  .folder-text-content { gap: 1rem; }
-  .folder-front { height: auto; margin-top: 8rem; }
-  .folder-dots { bottom: 1.25rem; right: 1.5rem; }
+.folder-dots .dot:hover::before {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.folder-dots .dot[aria-pressed="true"]::before {
+  width: 22px;
+  background: rgba(0, 0, 0, 0.6);
 }

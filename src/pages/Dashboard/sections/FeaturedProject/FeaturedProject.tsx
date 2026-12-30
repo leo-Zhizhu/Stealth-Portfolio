@@ -1,86 +1,76 @@
-import { preload } from 'react-dom';
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { projects } from '../../../../data/projects';
 import './FeaturedProject.css';
 
 export function FeaturedProject() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const navigate = useNavigate();
-
   const currentProject = projects[currentIndex];
 
-  const handleProjectClick = () => {
-    navigate(currentProject.path);
-  };
-
   return (
-    <div
-      id="projects"
-      className="featured-project-card folder-layout"
-      onClick={handleProjectClick}
-    >
-      <div 
-        className="folder-back"
-        style={{ 
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(${currentProject.backgroundMap})` 
-        }}
-      ></div>
-      
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={currentProject.id}
-          initial={{ opacity: 0, scale: 0.95, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: -10 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="folder-inner-content"
-        >
-          <div className="project-image-wrapper">
-            <img src={currentProject.image} alt={currentProject.title} className="project-peek-image" />
-          </div>
-          
-          <div className="folder-front">
-            <div className="folder-tab"></div>
-            <div className="folder-glass-cover">
-              <div className="folder-text-content">
-                <div className="folder-header">
-                  <h3>FEATURED PROJECT</h3>
-                  <div className="project-counter">
-                    {currentIndex + 1} / {projects.length}
-                  </div>
-                </div>
-                
-                <div className="folder-main-info">
-                  <h2>{currentProject.title}</h2>
-                  <p className="subtitle">{currentProject.subtitle}</p>
+    <div id="projects" className="featured-project-card folder-layout">
+      <Link
+        className="folder-link"
+        to={currentProject.path}
+        aria-label={`Open ${currentProject.title}`}
+      >
+        <div
+          className="folder-back"
+          style={{ backgroundImage: `linear-gradient(rgb(0 0 0 / 70%), rgb(0 0 0 / 70%)), url(${projects[0].backgroundMap})` }}
+        />
+        <div className="project-image-wrapper">
+          {projects.map((project, index) => (
+            <div
+              key={project.id}
+              className="project-preview"
+              data-project={project.id}
+              aria-hidden={index !== currentIndex}
+            >
+              <img
+                src={project.image}
+                alt={project.title}
+                className="project-peek-image"
+                loading={index === currentIndex ? 'eager' : 'lazy'}
+                fetchPriority={index === currentIndex ? 'auto' : 'low'}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="folder-front">
+          <div className="folder-tab" />
+          <div className="folder-glass-cover">
+            <div className="folder-header">
+              <h3>Featured Project</h3>
+            </div>
+
+            {/* Overlapping panels reserve the tallest project's space at each width. */}
+            <div className="folder-details" aria-live="polite" aria-atomic="true">
+              {projects.map((project, index) => (
+                <div key={project.id} className="folder-main-info" aria-hidden={index !== currentIndex}>
+                  <h2>{project.title}</h2>
+                  <p className="subtitle">{project.subtitle}</p>
                   <div className="folder-tags">
-                    {currentProject.tags.map(tag => (
+                    {project.tags.map(tag => (
                       <span key={tag} className="folder-tag">{tag}</span>
                     ))}
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
-        </motion.div>
-      </AnimatePresence>
+        </div>
+      </Link>
 
-      <div className="slider-dots folder-dots">
+      <div className="folder-dots">
         {projects.map((project, index) => (
           <button
             type="button"
             key={project.id}
             aria-label={`Show ${project.title}`}
             aria-pressed={index === currentIndex}
-            onPointerEnter={() => preload(project.image, { as: 'image' })}
-            onFocus={() => preload(project.image, { as: 'image' })}
-            className={`dot ${index === currentIndex ? 'active' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setCurrentIndex(index);
-            }}
+            className="dot"
+            onClick={() => setCurrentIndex(index)}
           />
         ))}
       </div>
