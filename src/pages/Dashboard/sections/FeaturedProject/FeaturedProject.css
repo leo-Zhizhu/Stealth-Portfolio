@@ -234,3 +234,32 @@
   width: 22px;
   background: rgba(0, 0, 0, 0.6);
 }
+
+@container (min-width: 1341px) {
+  .featured-project-card.folder-layout {
+    grid-template-rows: 1fr auto;
+    min-height: 400px;
+  }
+
+  .folder-glass-cover { min-height: 19.5rem; }
+}
+
+@container (max-width: 690px) {
+  .featured-project-card.folder-layout {
+    --cover-inset: 1.25rem;
+    --cover-top: 1.5rem;
+    min-height: 400px;
+    grid-template-rows: 8rem auto;
+  }
+
+  .project-image-wrapper { top: 1.75rem; }
+  .folder-glass-cover { gap: 1rem; }
+  .folder-main-info h2 { font-size: clamp(1.4rem, 7cqi, 2.4rem); }
+}
+
+@container (max-width: 350px) {
+  .folder-header h3 {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+}
