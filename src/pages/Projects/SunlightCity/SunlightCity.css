@@ -1,47 +1,3 @@
-.project-detail-page.sunlight-city {
-  background: #ffffff;
-  color: #1a1a1a;
-  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.8;
-  overflow-x: hidden;
-}
-
-.sunlight-city .project-hero {
-  background: none;
-  padding: 8rem 5% 5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6rem;
-  max-width: 1300px;
-  margin: 0 auto;
-}
-
-.sunlight-city .hero-content {
-  flex: 1.2;
-}
-
-.sunlight-city .hero-content h1 {
-  background: linear-gradient(135deg, #111 0%, #444 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 800;
-  font-size: 5rem;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.03em;
-  padding-bottom: 0.5rem; /* Extra space for descenders */
-}
-
-.sunlight-city .hero-image-container {
-  flex: 1.5;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
 .sunlight-city .hero-map-svg {
   width: 140%;
   max-width: 1200px;
@@ -60,43 +16,13 @@
   opacity: 1;
 }
 
-.sunlight-city .project-body {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 4rem 5%;
-}
-
-.sunlight-city h2 {
-  font-size: 2.2rem;
-  margin-top: 5rem;
-  margin-bottom: 2rem;
-  color: #111;
-  border-bottom: 2px solid #f0f0f0;
-  padding-bottom: 1rem;
-  font-weight: 700;
-}
-
-.sunlight-city h3 {
-  font-size: 1.6rem;
-  margin-top: 3.5rem;
-  margin-bottom: 1.5rem;
-  color: #333;
-  font-weight: 600;
-}
-
-.sunlight-city p {
-  font-size: 1.15rem;
-  color: #444;
-  margin-bottom: 1.8rem;
-}
-
 .sunlight-city code {
   background: #f0f0f0;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   font-family: 'Fira Code', 'Courier New', Courier, monospace;
   font-size: 0.9em;
-  color: #d63384;
+  color: #b6236e;
 }
 
 .sunlight-city pre {
@@ -115,7 +41,7 @@
   color: #24292e;
 }
 
-.sunlight-city table {
+.sunlight-city .results-table {
   width: 100%;
   border-collapse: collapse;
   margin: 3.5rem 0;
@@ -126,13 +52,13 @@
   border: 1px solid #eee;
 }
 
-.sunlight-city th, .sunlight-city td {
+.sunlight-city .results-table :is(th, td) {
   padding: 1.5rem;
   text-align: left;
   border-bottom: 1px solid #eee;
 }
 
-.sunlight-city th {
+.sunlight-city .results-table thead th {
   background: #f8f9fa;
   color: #111;
   font-weight: 700;
@@ -141,214 +67,17 @@
   letter-spacing: 0.08em;
 }
 
-.sunlight-city .section-box {
-  background: #ffffff;
-  padding: 3.5rem;
-  margin-bottom: 4rem;
-  border-radius: 24px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.03);
-  border: 1px solid #f0f0f0;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.sunlight-city .section-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.06);
-}
-
-.sunlight-city .highlight {
-  color: #e74c3c;
-  font-weight: 600;
-}
-
-/* Grid visualization styles */
-.sunlight-city .grid-viz {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  background: #fdfdfd;
-  padding: 3.5rem;
-  border-radius: 20px;
-  margin: 3.5rem 0;
-  border: 1px solid #eee;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.02);
-}
-
-.sunlight-city .grid-table {
-  border-collapse: collapse;
-  margin: 0 auto;
-}
-
-.sunlight-city .grid-table td {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #e0e0e0;
-  text-align: center;
-  font-size: 14px;
-  padding: 0;
-}
-
-.sunlight-city .g-fill { background: #ff4757; }
-.sunlight-city .g-old { background: #ff6b81; opacity: 0.5; }
-.sunlight-city .g-point { background: #ff4757; color: white; font-weight: bold; }
-.sunlight-city .g-border { border: 2px solid #3498db; }
-.sunlight-city .g-title { color: #111; display: block; margin-bottom: 1.5rem; font-weight: 700; text-align: center; }
-.sunlight-city .g-cap { color: #666; font-size: 0.95rem; display: block; margin-top: 1.8rem; text-align: center; font-style: italic; }
-
-/* Mermaid styling */
-.sunlight-city .diagram {
-  background: #fcfcfc;
-  padding: 3rem;
-  border-radius: 20px;
-  margin: 4rem 0;
-  border: 1px solid #eee;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-  display: flex;
-  justify-content: center;
-}
-
-.sunlight-city .mermaid {
-  width: 100%;
-  overflow: hidden;
-}
-
-.sunlight-city .mermaid:not(:has(svg)) {
-  color: transparent;
-}
-
-.sunlight-city .mermaid svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-.sunlight-city .project-meta {
-  display: flex;
-  gap: 3rem;
-  margin-top: 2rem;
-}
-
-.sunlight-city .meta-item .label {
-  display: block;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  color: #888;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.3rem;
-}
-
-.sunlight-city .meta-item .value {
-  font-weight: 600;
-  color: #111;
-}
-
-.sunlight-city .side-nav {
-  position: fixed;
-  left: 3rem;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 100;
-}
-
-.sunlight-city .side-nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.8rem;
-}
-
-.sunlight-city .side-nav li a {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  padding: 0.5rem;
-}
-
-.sunlight-city .side-nav .dot {
-  width: 6px;
-  height: 6px;
-  background: #d0d0d0;
-  border-radius: 50%;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.sunlight-city .side-nav .nav-label {
-  margin-left: 1.5rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: #1a1a1a;
-  opacity: 0;
-  transform: translateX(-15px);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.sunlight-city .side-nav li:hover .dot,
-.sunlight-city .side-nav li.active .dot {
-  background: #1a1a1a;
-  transform: scale(2);
-}
-
-.sunlight-city .side-nav li.active .dot {
-  box-shadow: 0 0 12px rgba(0,0,0,0.15);
-  background: #000;
-}
-
-.sunlight-city .side-nav li:hover .nav-label,
-.sunlight-city .side-nav li.active .nav-label {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.sunlight-city .side-nav li.active .nav-label {
-  color: #000;
-  font-weight: 800;
-}
-
-@media (max-width: 1200px) {
-  .sunlight-city .side-nav {
-    display: none;
-  }
-}
-
-@media (max-width: 1024px) {
-  .sunlight-city .project-hero {
-    flex-direction: column;
-    padding: 2rem 5%;
-    gap: 2rem;
-  }
-
-  .sunlight-city .hero-image-container { width: 100%; }
-  .sunlight-city .hero-content h1 { font-size: 4rem; }
-}
-
 @media (max-width: 768px) {
-  .sunlight-city .section-box {
-    padding: 1rem;
-    overflow-wrap: anywhere;
-  }
+  .sunlight-city .results-table { font-size: 0.82rem; }
+  .sunlight-city .results-table :is(th, td) { padding: 0.7rem 0.4rem; }
+  .sunlight-city .results-table thead th { font-size: 0.65rem; }
+  .sunlight-city pre { font-size: 0.83rem; padding: 0.85rem; }
+  .sunlight-city pre code { white-space: pre-wrap; }
+}
 
-  .sunlight-city .project-body { padding: 2rem 0; }
-  .sunlight-city h2 { font-size: 1.55rem; margin-top: 1rem; }
-  .sunlight-city .grid-viz { flex-wrap: wrap; gap: 1rem; padding: 0.5rem; }
-  .sunlight-city .grid-viz > div { max-width: 100%; overflow-x: auto; }
-  .sunlight-city table:not(.grid-table) { display: block; overflow-x: auto; }
-  .sunlight-city th, .sunlight-city td { padding: 0.75rem; }
-  .sunlight-city .diagram, .sunlight-city pre { padding: 0.75rem; }
-  
-  .sunlight-city .hero-content h1 {
-    font-size: 2.8rem;
-  }
-  
-  .sunlight-city .project-meta {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
+.sunlight-city .qa-item:last-child,
+.sunlight-city .qa-item:last-child p {
+  margin-bottom: 0;
 }
 
 .sunlight-city .qa-item {
@@ -375,4 +104,13 @@
   color: #444;
   font-size: 1.05rem;
   max-width: 800px;
+}
+
+.sunlight-city p.equation {
+  text-align: center;
+  padding: 1.1rem;
+  border-block: 1px solid #eee;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #222;
 }
