@@ -1,3 +1,72 @@
+.langalpha .project-hero {
+  gap: clamp(3rem, 5vw, 5rem);
+}
+
+.langalpha .hero-image-container {
+  border-radius: 14px;
+  border: 1px solid #292929;
+  box-shadow: 0 16px 36px -10px #17181b42, 0 4px 12px #17181b12;
+  background: #101010;
+}
+
+.la-window {
+  width: 100%;
+  color: #dedede;
+}
+
+.la-window-bar {
+  display: flex;
+  align-items: center;
+  gap: .15rem;
+  padding: 5px 8px;
+  border-bottom: 1px solid #282828;
+  background: #171717;
+}
+
+.la-window-bar button, .la-window-bar a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #ccc;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  height: 30px;
+  width: 30px;
+  cursor: pointer;
+}
+
+.la-window-bar a {
+  margin: auto;
+  width: 55%;
+  background: #282828;
+  font: 12px var(--mono);
+  gap: .4rem;
+  text-decoration: none;
+}
+
+.la-window-bar :is(a,button):hover { color: white; background: #3f3f3f; }
+.la-home { aspect-ratio: 16 / 9; overflow: auto; scrollbar-width: thin; scrollbar-color: #525252 #000; }
+.langalpha .la-window img { width: 100%; height: auto; transform: none; }
+
+.langalpha .project-body { max-width: 1190px; }
+.langalpha .section-box { scroll-margin-top: 1.5rem; }
+.langalpha .section-box:hover { transform: none; }
+.langalpha .section-box p { line-height: 1.7; }
+.la-evidence { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; }
+.la-evidence a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: .88rem;
+  font-weight: 600;
+  color: #373737;
+  text-decoration: underline #ccc;
+  text-underline-offset: 4px;
+}
+.la-evidence a:hover { text-decoration-color: #f54d1d; }
+
 /* The diagrams use one set of material colors in either lighting mode. */
 .la-trace {
   --la-paper: #f7f7f5;

@@ -1,0 +1,202 @@
+import { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
+import { ProjectHero, SectionNav } from '../CaseStudy';
+import homepage from '../../../assets/projects/langalpha-home.webp';
+import { study } from './study';
+import { DataFlow, Sandbox, SystemMap } from './Research';
+import './LangAlpha.css';
+
+const repository = 'https://github.com/ginlix-ai/LangAlpha';
+const revision = '9bb6734b659f358c98d8f384d0e8726fa1a2a0ff';
+const sections = [
+  { id: 'intro', label: 'Intro' },
+  { id: 'agents', label: 'Sandbox' },
+  { id: 'data', label: 'Data & tools' },
+];
+
+function Evidence({ links }: { links: Record<string, string> }) {
+  return (
+    <div className="la-evidence">
+      {Object.entries(links).map(([name, path]) => (
+        <a key={path} href={`${repository}/blob/${revision}/${path}`} target="_blank" rel="noreferrer">
+          {name}<ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+// langalpha.ai restricts frame ancestors to its own sites. Keep the capture
+// local so the preview works on a static host and never loads a blocked frame.
+function Homepage() {
+  const panel = useRef<HTMLDivElement>(null);
+  const scroll = (direction: number) => {
+    const target = panel.current!;
+    target.scrollBy({ top: target.clientHeight * direction, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  const site = (
+    <a href="https://langalpha.ai/" target="_blank" rel="noreferrer" aria-label="Open the live LangAlpha website">
+      langalpha.ai <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+  );
+  const image = <img src={homepage} alt="LangAlpha homepage showing a market globe and an AMD research example" width={1664} height={2810} />;
+  return (
+    <div className="la-window">
+      <div className="la-window-bar">
+        <button type="button" title="Scroll preview up" onClick={() => scroll(-1)}><ChevronUp size={17} /></button>
+        <button type="button" title="Scroll preview down" onClick={() => scroll(1)}><ChevronDown size={17} /></button>
+        {site}
+      </div>
+      <div className="la-home" ref={panel} tabIndex={0} role="region" aria-label="Scrollable LangAlpha homepage preview">
+        {image}
+      </div>
+    </div>
+  );
+}
+
+export function LangAlpha() {
+  const [threshold, setThreshold] = useState(3);
+  const sample = study(threshold);
+
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      className="project-detail-page case-study langalpha">
+      <ProjectHero title="LangAlpha" role="Full Stack Software Engineer" company="Ginlix AI"
+        timeline="Dec 2025 – May 2026" stack="Python, FastAPI, Daytona, PostgreSQL, Redis, React, TypeScript"
+        repository={repository} preview={<Homepage />}>
+        LangAlpha is an open-source workspace for financial research and trading.
+        I rebuilt the chat so agents could <strong>run code, keep their work and resume a study</strong> across sessions.
+      </ProjectHero>
+
+      <div className="project-body">
+        <SectionNav title="LangAlpha" sections={sections} />
+        <section id="intro" className="section-box">
+          <h2>1. What happens after you ask?</h2>
+          <p>
+            Suppose AMD closed at 100 on Friday and opened at {100 - threshold} on Monday.
+            Traders call that {threshold}% drop a <strong>gap down</strong>. If the price touches
+            100 again before Monday’s close, the gap has <strong>filled</strong>, even if the stock
+            finishes the day lower. How often does that happen after a drop of at least {threshold}%?
+          </p>
+          <p>
+            In LangAlpha, a research agent chooses a tool, inspects what comes back and decides
+            what to do next. It might fetch the prices, spot a missing date and check the
+            trading calendar before it runs the calculation. A week later, you might ask,
+            “Which days did you count? Run it again with a different cutoff.” Now the agent
+            needs the original data, the rule it applied and a place to run that code again.
+          </p>
+          <p>
+            Press <strong>Play</strong> or select a component to follow one study. The diagrams use
+            eight synthetic trading days and simulated timings. Change the cutoff in <a href="#data">Data &amp; tools</a> to
+            update the example throughout the page.
+          </p>
+          <SystemMap sample={sample} />
+          <p>
+            Only {sample.matches} of the eight days meet the opening rule. That’s why the
+            answer in chat reads <strong>“{sample.result}.”</strong> The workspace keeps the
+            rows behind that answer. If the reply never appears, a separate record of the run
+            helps an engineer find out where it stopped.
+          </p>
+        </section>
+
+        <section id="agents" className="section-box">
+          <h2>2. When should a sandbox wait?</h2>
+          <p>
+            The model can write Python, but something has to run it. LangAlpha gives the agent
+            a <strong>sandbox</strong>, a computer environment with a shell, installed tools and
+            files. Each workspace gets a folder there. Opening another study on the same computer
+            saves the time it would take to start a new machine.
+          </p>
+          <p>
+            For the AMD study, the lead agent can give two other agents separate assignments.
+            Think of them as analysts working in parallel. One requests
+            prices. The other checks which trading days belong together. For example, Monday’s
+            opening price usually pairs with Friday’s close. Each analyst can work through its
+            own questions without filling the lead’s conversation with intermediate results.
+          </p>
+          <p>
+            Now suppose a tool is being updated. The lead can still plan, but a command that
+            imports the tool could catch it halfway through a write. Switch the update from
+            <strong> One folder</strong> to <strong>Whole computer</strong> and watch what happens
+            to Macro, an unrelated study on the same machine.
+          </p>
+          <Sandbox />
+          <h3>Which commands have to wait?</h3>
+          <p>
+            The server tracks updates to each folder and to the computer as a whole. Each update
+            places a <strong>hold</strong> on a folder or the entire computer. Before a command
+            runs, the sync gate checks both lists. A command in AMD might have to wait for a
+            folder update and a shared package update, while Macro only needs the shared package.
+          </p>
+          <p>
+            This is where the order of events matters. If the folder update finishes first
+            and reports completion twice, AMD must still wait for the package. The concurrency
+            tests cover that case and a new hold arriving while a command waits. By default
+            the gate stops waiting after four minutes. A stalled update can then leave a command
+            using an older tool version.
+          </p>
+          <p>
+            The gate coordinates updates. It doesn’t restrict who can read a file.
+            Workspaces on one computer share an operating-system user, so studies that need
+            isolation belong on separate computers.
+          </p>
+          <Evidence links={{
+            'Agent dispatch': 'src/harness/agent/middleware/background_subagent/dispatch.py',
+            'Sync gate': 'src/harness/core/sandbox/asset_gate.py',
+            'Concurrency tests': 'tests/unit/core/sandbox/test_asset_gate.py',
+          }} />
+        </section>
+
+        <section id="data" className="section-box">
+          <h2>3. Where should the arithmetic run?</h2>
+          <p>
+            “What’s AMD trading at?” takes one lookup. The agent can call a quote tool directly
+            and show the answer in chat. Our gap study asks a different question. It needs
+            the previous close, the opening price and the high for every trading day in the sample.
+            Sending every row to the model would use up space it needs to reason about the study.
+          </p>
+          <p>
+            LangAlpha makes the same data available to code. A tool server describes what it
+            can do and which inputs it accepts using the Model Context Protocol (MCP).
+            LangAlpha turns those descriptions into Python functions. The agent writes a short
+            script that calls the functions and counts the matches inside the sandbox.
+          </p>
+          <p>
+            <strong>Read each bar from bottom to top.</strong> The bottom marks the open
+            and the top marks the day’s high. We’ve set each previous close to 100 so the
+            days are easy to compare. Orange bars opened at {100 - threshold} or lower.
+            Only an orange bar that reaches the dashed line counts as a fill.
+          </p>
+          <DataFlow sample={sample} change={setThreshold} />
+          <h3>How a small difference changes the count</h3>
+          <p>
+            Try day 03. It opens at 97 and reaches exactly 100. At a 3% cutoff it counts
+            toward both totals. At 4% it drops out of the study entirely. Day 05 reaches
+            102, but its opening drop was only 1%. Counting every recovery would answer
+            the wrong question.
+          </p>
+          <p>
+            Data providers can also disagree about how to write a percentage. One might send
+            3 for 3%, another 0.03. LangAlpha converts rates to fractions and returns the units,
+            source and row count with the data. Tests compare the direct and Python tool paths
+            so the same calculation gets the same inputs either way.
+          </p>
+          <p>
+            I found that every model request included instructions for tools the agent
+            might never use. Even a simple price lookup carried the documentation for
+            unrelated tools. I replaced those instructions with a short directory.
+            The agent has to read the documentation the first time it uses a tool.
+            In the setup I measured, this shortened each model request by
+            <strong> about 10,000 tokens</strong>.
+          </p>
+          <Evidence links={{
+            'Tool calling': 'README.md#programmatic-tool-calling',
+            'Data contract': 'mcp_servers/AGENT_CONTRACT.md',
+            'Unit conversion tests': 'tests/unit/mcp_servers/test_market_units.py',
+          }} />
+        </section>
+      </div>
+    </motion.div>
+  );
+}
