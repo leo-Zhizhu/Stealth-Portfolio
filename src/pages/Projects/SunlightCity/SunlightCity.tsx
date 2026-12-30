@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import './SunlightCity.css';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.svg';
 
 export function SunlightCity() {
-  const navigate = useNavigate();
-
   useEffect(() => {
     // MathJax setup
     if (!(window as any).MathJax) {
@@ -68,9 +65,6 @@ export function SunlightCity() {
           transition={{ delay: 0.2 }}
           className="hero-content"
         >
-          <button className="back-button" onClick={() => navigate('/dashboard')}>
-            ← Back to Dashboard
-          </button>
           <h1>Sunlight City</h1>
           <p className="lead">Unity-Based Spatial Simulation and Large-Scale Data Pipeline for Multi-Objective Pathfinding</p>
           <div className="project-meta">

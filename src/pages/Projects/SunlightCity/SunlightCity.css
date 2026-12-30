@@ -212,23 +212,6 @@
   height: auto;
 }
 
-.sunlight-city .back-button {
-  background: #111;
-  color: #fff;
-  border: none;
-  padding: 0.8rem 1.5rem;
-  border-radius: 50px;
-  font-weight: 600;
-  margin-bottom: 2rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.sunlight-city .back-button:hover {
-  background: #333;
-  transform: translateX(-5px);
-}
-
 .sunlight-city .project-meta {
   display: flex;
   gap: 3rem;
