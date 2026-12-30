@@ -270,3 +270,29 @@
 .music-list small { display: block; color: #b2b2ba; font-size: 12px; }
 .music-list span small { margin-top: 2px; }
 .music-list img { border-radius: 5px; }
+
+@media (max-width: 470px), (max-height: 550px) {
+  .music-dock { font-size: 12px; }
+  .music-dock button, .music-dock span { padding: 0 10px; }
+  .music-dock button { height: 38px; }
+}
+
+@media (max-width: 335px) {
+  .music-dock span { display: none; }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+  .music-page { --dock-y: 10px; }
+  .inspect { inset: 10px 36% 65px 0; }
+  .music-info { width: 36%; left: 81%; bottom: 50%; transform: translate(-50%, 50%); }
+  .music-info h1 { font-size: 16px; }
+  .music-info p { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-page *, .music-page *::before, .music-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wall .music-object:hover .jewel { translate: none !important; }
+}
