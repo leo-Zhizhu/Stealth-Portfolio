@@ -68,3 +68,52 @@ export function Rehearsal() {
     </Trace>
   );
 }
+
+const snapshots = [
+  { time: '10:05 am', primary: 2, backup: 0, detail: 'Schedule edits interrupted two calls. Both replacements worked. The original requests still held two of the four primary slots.' },
+  { time: '12:05 pm', primary: 4, backup: 0, detail: 'Two more cancellations filled the remaining primary slots. The backup model could still handle releases, hiding the problem.' },
+  { time: '2:03 pm', primary: 4, backup: 4, detail: 'One cancellation and three gateway timeouts filled the backup slots. Later jobs could run through every option without ever reaching a provider.' },
+  { time: 'After repair', primary: 0, backup: 0, detail: 'In the repaired design, uncertain calls hold a slot for the attempt timeout plus 30 seconds. After expiry the slot is available again. The possible charge stays on the books.' },
+];
+
+export function Capacity() {
+  const [moment, setMoment] = useState(2);
+  const current = snapshots[moment];
+  return (
+    <figure className="la-timing em-capacity" aria-label="Tower model capacity on October 22">
+      <div className="la-timing-heading"><strong>Tower · Occupied slots</strong><span>Oct 22 · Approximate New York time</span></div>
+      {[current.primary, current.backup].map((used, i) => (
+        <div className="em-slots" key={i}>
+          {i ? 'Backup' : 'Primary'}
+          {[0, 1, 2, 3].map(n => <i key={n} data-busy={n < used} />)}
+          <b>{used} / 4</b>
+        </div>
+      ))}
+      <div className="la-phase-list" role="group" aria-label="Capacity checkpoints">
+        {snapshots.map(({ time }, i) => (
+          <button type="button" key={time} onClick={() => setMoment(i)} aria-pressed={moment === i}>{time}</button>
+        ))}
+      </div>
+      <figcaption aria-live="polite">
+        <strong>{moment === 3 ? 'Illustration after all eight permits expire' : `${8 - current.primary - current.backup} slots still available`}</strong>
+        {current.detail}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function SenderTiming() {
+  return (
+    <figure className="la-timing em-sender" aria-label="Sender startup time against the whole delivery budget">
+      <div className="la-timing-heading"><strong>Sender startup</strong><span>Component test · 0.125 CPU</span></div>
+      {[27.93, 2].map((seconds, i) => (
+        <div className="em-time-row" key={seconds}>
+          <span>{i ? 'Lazy imports' : 'Eager imports'}</span>
+          <i><span style={{ width: `${100 * seconds / 30}%` }} /></i>
+          <b>{seconds.toFixed(2)} s</b>
+        </div>
+      ))}
+      <figcaption>The dashed line marks 20 seconds. The sender had to start, make the request and receive a reply within that budget.</figcaption>
+    </figure>
+  );
+}
