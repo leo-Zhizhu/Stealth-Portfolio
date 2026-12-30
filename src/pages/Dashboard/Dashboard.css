@@ -38,34 +38,3 @@
   position: relative;
   z-index: 1;
 }
-
-.scroll-hint {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.8;
-}
-
-.scroll-hint-icon {
-  color: var(--accent);
-  opacity: 0.9;
-}
-
-@media (max-width: 768px) {
-  .scroll-hint {
-    bottom: 1.5rem;
-  }
-}
-

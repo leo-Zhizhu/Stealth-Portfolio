@@ -1,136 +1,178 @@
 .hero-section {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 3rem 2.5rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2rem, 3.6cqi, 3.25rem);
   border: 1px solid var(--border);
   border-radius: 24px;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-  text-align: left;
-  position: relative;
-  overflow: hidden;
-  font-family: 'Futura', 'Futura-Medium', 'Futura PT', system-ui, sans-serif;
-  gap: 2rem;
-  --mouse-x: -500px;
-  --mouse-y: -500px;
+  background: var(--bg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  font-family: 'Futura', 'Futura-Medium', 'Futura PT', var(--sans);
 }
 
-.hero-fog {
+/* Fade the water into the page behind the text, without blurring the glyphs. */
+.hero-shoal {
   position: absolute;
+  z-index: -1;
   top: 0;
-  left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(45px);
-  -webkit-backdrop-filter: blur(45px);
-  z-index: 1;
-  pointer-events: none;
-  mask-image: radial-gradient(
-    circle at var(--mouse-x) var(--mouse-y),
-    transparent 0%,
-    transparent 60px,
-    black 160px
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at var(--mouse-x) var(--mouse-y),
-    transparent 0%,
-    transparent 60px,
-    black 160px
-  );
+  width: 59%;
+  height: 100%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--text) 10%, transparent) 0.65px, transparent 0.9px) 0 0 / 12px 12px;
+  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 6%) 21%, black 39%);
 }
 
 .hero-content {
-  flex: 1;
-  max-width: 600px;
-  z-index: 2;
+  position: relative;
+  width: 53cqi;
+  max-width: 700px;
 }
 
-.hero-content h2 {
-  font-size: 4rem;
-  margin: -1.5rem 0 2rem 0;
-  color: var(--text);
-  font-weight: 700;
+.hero-content h1 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: min(7.2cqi, 6.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--text-h) 65%, var(--text));
+  margin: 0 0 1rem;
+}
+
+.hero-content h1 span {
+  display: block;
+}
+
+.hero-content p {
+  margin: 0;
 }
 
 .hero-tagline {
-  font-size: 1rem;
-  color: #ff3b30;
+  display: grid;
+  grid-template-columns: max-content max-content auto;
+  column-gap: 0.5em;
+  font-size: clamp(0.79rem, 1.18cqi, 1rem);
+  color: var(--accent);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 2rem;
+  letter-spacing: 0.09em;
+  line-height: 1.65;
 }
 
-.hero-description {
-  font-size: 1rem;
-  color: var(--text);
-  line-height: 1.6;
-  max-width: 600px;
-  margin: 0;
+.hero-content .hero-description {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-top: 1.5rem;
+}
+
+.hero-quotes {
+  margin: 1.35rem 0 1.8rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent-border);
+  font: italic 600 1.02rem/1.55 var(--sans);
+  color: color-mix(in srgb, var(--text-h) 65%, var(--text));
+  text-wrap: pretty;
+}
+
+.hero-quotes p + p {
+  margin-top: 0.35rem;
 }
 
 .hero-tech-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2rem;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: all 0.8s ease-out;
-}
-
-.hero-tech-stack.visible {
-  opacity: 1;
-  transform: translateY(0);
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .tech-tag {
   font-size: 0.85rem;
-  padding: 0.4rem 0.9rem;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0.4rem clamp(0.62rem, 1.2cqi, 0.9rem);
+  background: color-mix(in srgb, var(--text) 5%, var(--bg));
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
   font-weight: 500;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease;
+  letter-spacing: 0.025em;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
   cursor: default;
 }
 
-.tech-tag:hover {
-  background: rgba(255, 59, 48, 0.05);
-  border-color: #ff3b30;
-  color: #ff3b30;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.1);
+@media (hover: hover) {
+  .tech-tag:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
 }
 
-.hero-particle {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-width: 400px;
-  height: 450px;
-  z-index: 2;
-  opacity: 0;
-  transform: translateX(20px);
-  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+@container (max-width: 900px) {
+  .hero-section {
+    --water-height: clamp(178px, 45cqi, 290px);
+    padding: calc(var(--water-height) - 0.35rem) clamp(1.25rem, 5cqi, 2rem) 2rem;
+  }
+
+  .hero-shoal {
+    width: 100%;
+    height: var(--water-height);
+    mask-image: linear-gradient(to top, transparent, black 20%);
+  }
+
+  .hero-content {
+    width: auto;
+    max-width: none;
+  }
+
+  .hero-content h1 {
+    font-size: min(13.7cqi, 5.5rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-tagline {
+    font-size: clamp(0.68rem, 2.7cqi, 0.9rem);
+    letter-spacing: 0.055em;
+  }
+
+  .hero-content .hero-description {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .hero-quotes {
+    margin: 1rem 0 1.5rem;
+    font-size: 0.96rem;
+    padding-left: 0.8rem;
+  }
+
+  .hero-tech-stack {
+    gap: 0.45rem;
+  }
+
+  .tech-tag {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.8rem;
+  }
 }
 
-.hero-particle.visible {
-  opacity: 1;
-  transform: translateX(0);
+@container (max-width: 445px) {
+  .hero-tagline {
+    font-size: clamp(0.7rem, 3.2cqi, 0.86rem);
+    letter-spacing: 0;
+    text-transform: none;
+  }
 }
 
-.hero-particle iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  background: transparent;
-  pointer-events: auto;
+@container (max-width: 338px) {
+  .hero-tagline {
+    grid-template-columns: 1fr;
+    font-size: 0.8rem;
+  }
+
+  .hero-tagline [aria-hidden] {
+    display: none;
+  }
 }
