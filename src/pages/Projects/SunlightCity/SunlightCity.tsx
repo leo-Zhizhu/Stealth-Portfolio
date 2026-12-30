@@ -25,13 +25,19 @@ export function SunlightCity() {
       document.head.appendChild(script);
     }
 
-    // Mermaid setup
-    const loadMermaid = async () => {
-      const mermaid = (await import('mermaid')).default;
-      mermaid.initialize({ startOnLoad: true, theme: 'default' });
-      mermaid.contentLoaded();
-    };
-    loadMermaid();
+    // Load the renderer only when a diagram is approaching the viewport.
+    const diagrams = new IntersectionObserver(entries => {
+      const nodes = entries.filter(entry => entry.isIntersecting).map(entry => entry.target as HTMLElement);
+      if (!nodes.length) return;
+      nodes.forEach(node => diagrams.unobserve(node));
+      import('mermaid').then(({ default: mermaid }) => {
+        const mounted = nodes.filter(node => node.isConnected);
+        if (!mounted.length) return;
+        mermaid.initialize({ startOnLoad: false, theme: 'default' });
+        return mermaid.run({ nodes: mounted });
+      }).catch(error => console.error('Could not render project diagrams', error));
+    }, { rootMargin: '1200px 0px' });
+    document.querySelectorAll('.mermaid').forEach(node => diagrams.observe(node));
 
     // Intersection Observer for Side Nav
     const observerOptions = {
@@ -55,7 +61,10 @@ export function SunlightCity() {
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      diagrams.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -224,8 +233,9 @@ export function SunlightCity() {
           <h2>3. Extracting the Network: Procedural Road Graph Generation</h2>
           <p>The road network is procedurally extracted from unstructured 3D city meshes using morphological operations, distance transforms, and topology-preserving graph simplifications. The pipeline systematically converts raw geometry into an optimized pathfinding graph through the following sequential algorithms.</p>
           
-          <div className="mermaid">
-            {`graph TD
+          <div className="diagram">
+            <div className="mermaid" style={{ aspectRatio: '276 / 1205', maxWidth: 276 }}>
+              {`graph TD
               A[Mesh Input] --> B[Grid Rasterization]
               B --> C[Morphological Dilation]
               C --> D[Distance Transform BFS]
@@ -236,6 +246,7 @@ export function SunlightCity() {
               H --> I[Endpoint Pruning]
               I --> J[Straight Vertex Dissolution]
               J --> K[Optimized Road Graph]`}
+            </div>
           </div>
 
           <h3>3.1 Grid Rasterization and Morphological Dilation</h3>
@@ -339,8 +350,9 @@ for x from minX to maxX:
 
           <h3>3.4 Graph Simplification: Spatial Clustering</h3>
           <p>The first simplification step merges nodes that are extremely close to one another to remove dense pixel-clusters at intersections. As illustrated in the diagram below, if multiple interconnected nodes (like Nodes A, B, and C) fall within a specified spatial threshold, they are identified for consolidation.</p>
-          <div className="mermaid">
-            {`graph TD
+          <div className="diagram">
+            <div className="mermaid" style={{ aspectRatio: '1090 / 379', maxWidth: 1090 }}>
+              {`graph TD
               subgraph Before[Before Clustering]
                   direction LR
                   subgraph Radius["Within mergeRadius"]
@@ -362,6 +374,7 @@ for x from minX to maxX:
                   Centroid --- E2((Node E))
                   style Centroid fill:#99ff99,stroke:#333,stroke-width:2px
               end`}
+            </div>
           </div>
           <p>Any nodes found within this <code>mergeRadius</code> bounding area are mathematically averaged to spawn a single <strong>Centroid Node</strong>. Once created, the graph's adjacency lists are safely updated to preserve external topology: outside edges (such as those pointing to D or E) are disconnected from the old cluster and redirected to the new centroid.</p>
 
@@ -369,8 +382,9 @@ for x from minX to maxX:
           <p>Grid extraction inherently creates tiny, visually redundant topological loops around wide intersections or parallel lanes. To clean these up, the cycle removal algorithm executes a Depth-First Search (DFS) to detect closed cycles of lengths up to a specified <code>maxCycleLength</code>. Once a cycle is detected, the algorithm uses Kruskal's Minimum Spanning Tree (MST) approach via a <strong>Disjoint-Set (Union-Find)</strong> data structure to safely break the loop.</p>
           <p>By sorting the edges of the cycle by distance, the Union-Find algorithm connects all nodes using the shortest, most structurally sound edges.The longest edge that improperly closes the loop by connecting two nodes that are already in the same Union-Find set is the most redundant one and will be correctly discarded.</p>
 
-          <div className="mermaid">
-            {`graph TD
+          <div className="diagram">
+            <div className="mermaid" style={{ aspectRatio: '1339 / 226', maxWidth: 1339 }}>
+              {`graph TD
               subgraph Before[Detected Cycle]
                   direction LR
                   A((Node A)) -- "Dist: 5m" --- B((Node B))
@@ -384,6 +398,7 @@ for x from minX to maxX:
                   B2 -- "Dist: 4m" --- C2((Node C))
                   C2 -. "Deleted" .- A2
               end`}
+            </div>
           </div>
 
           <pre><code>{`// 1. Identify all edges belonging to a detected cycle and sort by length
@@ -406,8 +421,9 @@ for each Edge (A, B) in EdgesInCycle:
             <li>If the neighbor is a continuing road (degree 2), the algorithm calculates the bend angle. If the branch turns sharply (e.g., &gt; 75°) and there are no forward candidate nodes within a 5m radius to bridge to, it is deemed an artifact and pruned.</li>
           </ul>
 
-          <div className="mermaid">
-            {`graph TD
+          <div className="diagram">
+            <div className="mermaid" style={{ aspectRatio: '1285 / 275', maxWidth: 1285 }}>
+              {`graph TD
               subgraph Case1[Case 1: Intersection Micro-Stub]
                   direction LR
                   Stub1((Stub Node<br/>Deg: 1)) -. "Pruned" .- Intersect((Intersection<br/>Deg: 3))
@@ -422,6 +438,7 @@ for each Edge (A, B) in EdgesInCycle:
                   RoadNode --- ContRoad((Continuing Road))
                   style Spur fill:#ff9999,stroke:#e74c3c,stroke-dasharray: 5 5,stroke-width:2px
               end`}
+            </div>
           </div>
 
           <pre><code>{`if (Degree(Node) == 1):
@@ -439,8 +456,9 @@ for each Edge (A, B) in EdgesInCycle:
           <h3>3.7 Graph Simplification: Straight Vertex Dissolution (Degree-2)</h3>
           <p>Degree-2 nodes sitting on a relatively straight line provide no topological value for pathfinding algorithms; they merely inflate the graph size. The dissolution algorithm identifies any node connected to exactly two other nodes. If the angle between the incoming and outgoing edges is nearly straight (e.g., &gt; 165°), the intermediate vertex is dissolved.</p>
           
-          <div className="mermaid">
-            {`graph LR
+          <div className="diagram">
+            <div className="mermaid" style={{ aspectRatio: '587 / 370', maxWidth: 587 }}>
+              {`graph LR
                 subgraph Before Dissolution
                     direction LR
                     u((Node u)) -- "Edge 1" --- v((Node v<br/>Degree 2))
@@ -452,6 +470,7 @@ for each Edge (A, B) in EdgesInCycle:
                     direction LR
                     u2((Node u)) -- "Merged Edge<br/>Angle > 165°" --- w2((Node w))
                 end`}
+            </div>
           </div>
           
           <pre><code>{`// Identify intermediate nodes with exactly two connections
@@ -525,8 +544,9 @@ ApplyRotation(interpolatedElevation, interpolatedAzimuth);`}</code></pre>
           <p>Tree data, including locations and normalized canopy densities (<code>shade_norm</code>), is pre-loaded into the database. To map this shading onto the pedestrian routing graph, a server-side aggregation executes a spatial proximity search. For every high-resolution sample point along the road network, the algorithm utilizes spatial queries (e.g., <code>ST_DWithin</code>) to find all trees within a fixed search radius (e.g., 5.0 meters).</p>
           <p>Because tree canopies provide overlapping shade, the system mathematically sums the <code>shade_norm</code> of all nearby trees. To prevent arbitrary inflation of shade values in dense forests, the total accumulated shade value for a given sample point is strictly clamped to a maximum of 1.0 (representing 100% canopy coverage).</p>
 
-          <div className="mermaid">
-            {`graph TD
+          <div className="diagram">
+            <div className="mermaid" style={{ aspectRatio: '504 / 488', maxWidth: 504 }}>
+              {`graph TD
               subgraph Spatial Tree Search
                   direction LR
                   P((Sample Point)) -. "5m Radius" .- T1((Tree A<br/>shade: 0.4))
@@ -537,6 +557,7 @@ ApplyRotation(interpolatedElevation, interpolatedAzimuth);`}</code></pre>
                   style T2 fill:#e8f5e9,stroke:#4caf50
                   style T3 fill:#ffebee,stroke:#f44336
               end`}
+            </div>
           </div>
 
           <h4>Edge-Level Aggregation</h4>
@@ -566,8 +587,9 @@ SET total_tree_value = COALESCE((
           <h3>6.1 Asynchronous Execution and Multi-Process Pipeline</h3>
           <p>The simulation utilizes asynchronous coroutines (e.g., yielding execution across frames) to distribute the massive raycasting workload. While the physics API relies on the main CPU thread, this asynchronous yielding prevents the application from freezing. More importantly, it creates a true <strong>multi-process pipeline</strong>: while the physics engine (Producer) utilizes local CPU cores to calculate spatial intersections, the database (Consumer) simultaneously utilizes server-side CPU cores to handle heavy data aggregation. This concurrent processing drastically reduces overall execution time.</p>
 
-          <div className="mermaid">
-            {`sequenceDiagram
+          <div className="diagram">
+            <div className="mermaid" style={{ aspectRatio: '824 / 611', maxWidth: 824 }}>
+              {`sequenceDiagram
               participant U as Physics Engine (Producer)
               participant M as Local RAM Buffer
               participant DB as Database (Consumer)
@@ -581,6 +603,7 @@ SET total_tree_value = COALESCE((
               U->>DB: Stream buffer via COPY protocol
               M->>M: Clear memory (Garbage Collection safe)
               DB->>DB: Asynchronous Server-Side SQL Aggregation`}
+            </div>
           </div>
 
           <h3>6.2 Strict Memory Management (Incremental Buffering)</h3>

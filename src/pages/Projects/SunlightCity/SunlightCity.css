@@ -196,7 +196,7 @@
 .sunlight-city .g-cap { color: #666; font-size: 0.95rem; display: block; margin-top: 1.8rem; text-align: center; font-style: italic; }
 
 /* Mermaid styling */
-.sunlight-city .mermaid {
+.sunlight-city .diagram {
   background: #fcfcfc;
   padding: 3rem;
   border-radius: 20px;
@@ -207,7 +207,17 @@
   justify-content: center;
 }
 
+.sunlight-city .mermaid {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sunlight-city .mermaid:not(:has(svg)) {
+  color: transparent;
+}
+
 .sunlight-city .mermaid svg {
+  display: block;
   max-width: 100%;
   height: auto;
 }
