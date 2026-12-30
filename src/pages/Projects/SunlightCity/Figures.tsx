@@ -302,3 +302,33 @@ export function CpuTimeline() {
     </figure>
   );
 }
+
+const phases = [
+  { label: 'Startup', seconds: 45 },
+  { label: 'Raycasting and writes', seconds: 494 },
+  { label: 'Aggregation and indexing', seconds: 130 },
+];
+
+export function RunTimeline() {
+  return (
+    <figure className="diagram run-timeline">
+      <h4>Where the 11 minutes and 9 seconds went</h4>
+      <div className="time-strip" aria-hidden="true">
+        {phases.map(({ label, seconds }) => (
+          <span key={label} style={{ flex: seconds }} />
+        ))}
+      </div>
+      <ul>
+        {phases.map(({ label, seconds }) => (
+          <li key={label}>
+            <span>{label}</span>
+            <strong>{duration(seconds)}</strong>
+          </li>
+        ))}
+      </ul>
+      <figcaption>
+        All 6m 05s of database writes overlapped with the 8m 14s of raycasting.
+      </figcaption>
+    </figure>
+  );
+}

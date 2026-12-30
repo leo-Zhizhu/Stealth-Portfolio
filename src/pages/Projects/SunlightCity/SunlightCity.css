@@ -475,3 +475,47 @@
   color: #626262;
   margin-bottom: 2rem;
 }
+
+.sunlight-city .run-timeline .time-strip {
+  display: flex;
+  height: 2.25rem;
+  gap: 3px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sunlight-city .run-timeline :is(.time-strip span, li):nth-child(1) { --phase: var(--gold); }
+.sunlight-city .run-timeline :is(.time-strip span, li):nth-child(2) { --phase: var(--ink); }
+.sunlight-city .run-timeline :is(.time-strip span, li):nth-child(3) { --phase: var(--coral); }
+
+.sunlight-city .time-strip span,
+.sunlight-city .run-timeline li::before {
+  background: var(--phase);
+}
+
+.sunlight-city .run-timeline ul {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  gap: 1rem;
+  list-style: none;
+  font-size: 0.94rem;
+}
+
+.sunlight-city .run-timeline li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.5rem;
+}
+
+.sunlight-city .run-timeline li::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  margin-top: 0.38rem;
+}
+
+.sunlight-city .run-timeline strong {
+  grid-column: 2;
+}

@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { CacheLine, CapacityChart, ClusterDiagram, CpuTimeline, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
+import {
+  CacheLine, CapacityChart, ClusterDiagram, CpuTimeline, ExposureHeatmap,
+  RoadGrid, RunTimeline, ShardDiagram, WorkerRates,
+} from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -347,6 +350,7 @@ if (_hits[i].colliderInstanceID == 0)
             for each of 365,133 points at 360 time steps per date. The low-sun check
             let it cover 7.89 billion observations with 4.95 billion raycasts.
           </p>
+          <RunTimeline />
           <table className="results-table">
             <thead>
               <tr><th scope="col">Metric</th><th scope="col">Desktop</th><th scope="col">Cluster</th></tr>
