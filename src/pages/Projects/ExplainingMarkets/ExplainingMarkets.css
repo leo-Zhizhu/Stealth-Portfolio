@@ -148,3 +148,44 @@
 .em-replay td div { position: absolute; left: 0; right: 8ch; height: 1.25em; top: calc(50% - .625em); background: #f5f5f4; }
 .em-replay td i { display: block; background: #373737; height: 100%; }
 .em-replay tr:nth-child(2) i { background: #fa501d; }
+
+/* Two stages of the same search, always on a fixed scale around zero. */
+.em-ladder {
+  display: flex;
+  margin-bottom: 2.2rem;
+  gap: 5%;
+  background: repeating-linear-gradient(90deg, var(--la-muted) 0 3px, transparent 3px 7px) center / 100% 1px no-repeat;
+}
+.em-ladder button {
+  flex: 1;
+  background: var(--la-surface);
+  border: 1px solid var(--la-line);
+  border-radius: 4px;
+  padding: 1rem .25rem;
+}
+.em-ladder button:is([aria-pressed=true], :hover) {
+  border-color: var(--la-accent);
+  background: var(--la-tint);
+  color: var(--la-hot);
+}
+.em-evolution .em-delta {
+  display: grid;
+  grid-template-columns: 12ch 1fr 9ch;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  margin-top: .75rem;
+}
+.em-delta b { text-align: right; }
+.em-delta span { position: relative; height: 2rem; background: var(--la-surface); }
+.em-delta span::before { content: ''; position: absolute; inset-block: -.4rem; left: 20%; border-left: 1px dashed var(--la-muted); }
+.em-delta i { position: absolute; background: var(--la-muted); height: 100%; }
+.em-delta:is(:hover, [aria-pressed=true]) { color: var(--la-hot); }
+.em-delta:is(:hover, [aria-pressed=true]) i { background: var(--la-accent); }
+.em-delta-scale {
+  display: grid;
+  grid-template-columns: 20% 40% 40% 0;
+  color: var(--la-muted);
+  margin: .6rem 9ch 0 12ch;
+}
+.em-delta-scale span { font-size: .9em; transform: translateX(-50%); justify-self: start; }

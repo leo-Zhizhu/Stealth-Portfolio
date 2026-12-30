@@ -64,3 +64,69 @@ export function AlphaGraph() {
     </Trace>
   );
 }
+
+const screens = [
+  { label: 'Early leader', first: .1752, second: -.0323 },
+  { label: 'Cash edit', first: -.0150, second: .0468 },
+];
+
+function gain(value: number) {
+  return (value > 0 ? '+' : '−') + Math.abs(value).toFixed(4);
+}
+
+// These are separate parent-child comparisons from the campaign.
+// Both panels share a zero and the same scale, in raw ΔR² units.
+export function Evolution() {
+  const [choice, setChoice] = useState(0);
+  const { first, second } = screens[choice];
+  return (
+    <Trace name="GEPA · Two screens" controls={
+      <Switch label="Follow an edit" options={screens.map(run => run.label)}
+        value={choice} onChange={setChoice} step={2} />
+    } steps={[
+      {
+        name: 'Inspect', title: 'Find a decision worth changing',
+        detail: 'I started each round with an existing graph, the parent. Its execution record showed which readers ran, their outputs and which decisions changed the forecast.',
+        output: 'Parent graph\nOne target decision',
+      },
+      {
+        name: 'Edit', title: 'Propose up to five alternatives',
+        detail: 'I gave Codex selected examples from discovery. It could rewrite one reader’s instructions or choose a routing rule from a fixed list. Each edited version became a child of the original graph.',
+        output: choice ? 'Change the cash test\nKeep other nodes fixed' : 'Up to five children\nSame model settings',
+      },
+      {
+        name: 'Screen', title: 'Compare on 48 shared events',
+        detail: choice
+          ? 'The cash edit trailed its own parent here. The search could still advance the best valid edit when none cleared the improvement threshold. That gave a weak first showing a second chance.'
+          : 'This edit led its parent by a striking margin. Every contender in this round saw the same 48 events, so the gap could still reflect the particular mix of companies that reported.',
+        output: `48 events\n${gain(first)} ΔR²`,
+      },
+      {
+        name: 'Retest', title: 'Repeat on 64 different events',
+        detail: choice
+          ? 'The cash edit pulled ahead on this panel. It replaced its parent and later led the discovery pool. It still had to compete against the two deployed strategies.'
+          : 'On different announcements the apparent winner fell behind. Selecting a strategy on the first result alone would have rewarded a gain that disappeared immediately.',
+        output: `64 events\n${gain(second)} ΔR²`,
+      },
+    ]}>
+      {({ index, select }) => (
+        <div className="em-evolution em-dots">
+          <div className="em-ladder">
+            {['1 parent', '≤ 5 edits', '≤ 3 retested', 'Pool of ≤ 12'].map((label, i) => (
+              <button type="button" key={label} aria-pressed={index === i} onClick={() => select(i)}>{label}</button>
+            ))}
+          </div>
+          <strong>Change in ΔR² against the parent</strong>
+          {[first, second].map((value, i) => (
+            <button key={i} type="button" className="em-delta" aria-pressed={index === i + 2} onClick={() => select(i + 2)}>
+              {i ? '64 fresh' : '48 initial'}
+              <span><i style={{ left: `${20 + Math.min(0, value) * 400}%`, width: `${Math.abs(value) * 400}%` }} /></span>
+              <b>{gain(value)}</b>
+            </button>
+          ))}
+          <div className="em-delta-scale"><span>−.05</span><span>0</span><span>+.10</span><span>+.20</span></div>
+        </div>
+      )}
+    </Trace>
+  );
+}
