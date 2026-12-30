@@ -25,7 +25,7 @@ Portfolio/
 ├── vite.config.ts, tsconfig*.json  Build and TypeScript settings
 ├── eslint.config.js                Code checks
 ├── public/
-│   ├── favicon.svg
+│   ├── favicon.png
 │   └── fabric-kit-LICENSE.txt      Globe attribution, included in production
 ├── experiments/                    Prior particle demos, excluded from dist
 ├── src/
