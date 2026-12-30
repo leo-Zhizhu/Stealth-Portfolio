@@ -82,20 +82,6 @@
   padding: 4rem 5%;
 }
 
-.overview h2 {
-  color: inherit;
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  font-weight: 800;
-}
-
-.overview p {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 800px;
-}
-
 @media (max-width: 1024px) {
   .project-hero {
     grid-template-columns: minmax(0, 1fr);
