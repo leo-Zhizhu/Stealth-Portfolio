@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { BookMarked, Database, FileText, History, ListFilter, Monitor, Radio, Server } from 'lucide-react';
+import {
+  Activity, BookMarked, CheckCheck, CircleX, Database, FileText,
+  FlaskConical, History, ListFilter, Monitor, Radio, Server, Timer,
+} from 'lucide-react';
 import { Chip, Module, Plate, Scene, Switch, Target, Trace, Wire } from './Trace';
 import type { Study } from './study';
 
@@ -148,6 +151,69 @@ export function Interface({ result }: { result: string }) {
               <span>Reply</span>
               {index === 3 && !stale ? reply : index >= 1 && stale ? 'Waiting for event 902…' : 'Waiting for a frame…'}
             </button>
+          </div>
+        </>
+      )}
+    </Trace>
+  );
+}
+
+export function Monitoring() {
+  const [scenario, setScenario] = useState(0);
+  const error = scenario === 1;
+  const duration = error ? 840 : 320;
+  const status = error ? 'error' : 'completed';
+  return (
+    <Trace name="Turn telemetry" controls={
+      <Switch label="Test case" options={['Complete', 'Raise error']} value={scenario} onChange={setScenario} step={2} />
+    } steps={[
+      {
+        name: 'Fixture',
+        title: 'Give the test a predictable ending',
+        detail: 'A test fixture replaces the unpredictable part of a run with a choice. The work either finishes normally or raises an error. The test captures the measurements in memory using OpenTelemetry, the same instrumentation the server uses for real requests.',
+        output: error ? 'Raise RuntimeError' : 'Return normally',
+      },
+      {
+        name: 'Enter',
+        title: 'Start a timer and count the active turn',
+        detail: 'The request is now in flight, meaning the server has started work and has yet to finish. The active count rises to one. The server also starts a trace, a record of the operations that belong to this particular request.',
+        output: 'In flight +1\nTimer started',
+      },
+      {
+        name: 'Exit',
+        title: error ? 'Record the time spent before the failure' : 'Record the completed request',
+        detail: error
+          ? 'The work throws an exception. Python still runs the cleanup code in a finally block. It records the error and elapsed time, counts one finished attempt and brings the active count back to zero. The failure remains visible in the timing data.'
+          : 'The work returns normally. The cleanup code records the elapsed time and marks the outcome as completed. One request has finished and no request is still running. Compare those two counters with the error case.',
+        output: `${status}\n${duration} ms sample`,
+      },
+      {
+        name: 'Observe',
+        title: 'Check the totals, then investigate one request',
+        detail: 'Across many requests, counts by status reveal whether failures are increasing. Timing measurements show where people wait. An engineer can then inspect one trace for details without creating a separate set of metrics for every conversation.',
+        output: '1 duration sample\n0 still running',
+      },
+    ]}>
+      {({ index, select }) => (
+        <>
+          <Scene height={314} label="A test fixture exercises the turn wrapper that produces operational metrics and traces">
+            <Wire step={1} d="M95 144 L185 193 L293 134" />
+            <Wire step={2} d="M294 138 L395 82 L499 139" />
+            <Wire step={3} d="M490 136 L605 73 L704 127 M490 136 L604 199 L701 146" />
+            <Module x={94} y={134} step={0} label="Test" icon={FlaskConical} size={66} />
+            <Module x={296} y={123} step={1} label="Turn" icon={Timer} layers={2} size={75} ink />
+            <Module x={497} y={132} step={2} label={error ? 'Exception' : 'Success'} icon={error ? CircleX : CheckCheck} size={68} />
+            <Module x={694} y={102} step={3} label="Telemetry" icon={Activity} layers={3} size={72} face="OTel" />
+          </Scene>
+          <div className="la-metrics" aria-label="Simulated test readings">
+            {[
+              ['In flight', index === 1 ? '1' : '0', 1],
+              ['Turns', index >= 2 ? '1' : '0', 2],
+              ['Duration', index >= 2 ? `${duration} ms` : '—', 2],
+              ['Status', index >= 2 ? status : index === 1 ? 'running' : 'ready', 3],
+            ].map(([label, value, step]) => (
+              <button type="button" key={label} onClick={() => select(Number(step))}><span>{label}</span>{value}</button>
+            ))}
           </div>
         </>
       )}

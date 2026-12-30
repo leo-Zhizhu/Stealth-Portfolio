@@ -5,7 +5,7 @@ import { ProjectHero, SectionNav } from '../CaseStudy';
 import homepage from '../../../assets/projects/langalpha-home.webp';
 import { study } from './study';
 import { DataFlow, Sandbox, SystemMap } from './Research';
-import { Interface, Memory } from './Continuity';
+import { Interface, Memory, Monitoring } from './Continuity';
 import './LangAlpha.css';
 
 const repository = 'https://github.com/ginlix-ai/LangAlpha';
@@ -16,6 +16,7 @@ const sections = [
   { id: 'data', label: 'Data & tools' },
   { id: 'memory', label: 'Memory' },
   { id: 'interface', label: 'Interface' },
+  { id: 'monitoring', label: 'Monitoring' },
 ];
 
 function Evidence({ links }: { links: Record<string, string> }) {
@@ -292,6 +293,41 @@ export function LangAlpha() {
             'Cursor regression': 'web/src/pages/ChatAgent/hooks/__tests__/useChatMessages.reconnectCursor.test.ts',
             'Frame queue': 'web/src/pages/ChatAgent/session/stream/frameQueue.ts',
             'Batching tests': 'web/src/pages/ChatAgent/session/stream/__tests__/frameQueue.test.ts',
+          }} />
+        </section>
+
+        <section id="monitoring" className="section-box">
+          <h2>6. How do we catch a regression?</h2>
+          <p>
+            A frozen answer can be hard to reproduce. It might happen only when you refresh
+            between two events or bring a background tab back into view. I organized the
+            streaming tests around those failures. A mock server sends a known sequence of
+            events so a test can repeat the same interruption and check the result.
+          </p>
+          <p>
+            For the bug above, the test replays a long history and inspects the browser’s
+            next request. The live cursor must be empty. A separate browser benchmark slows
+            down the CPU and streams a long reply to find pauses between frames, even when
+            every word arrives correctly.
+          </p>
+          <p>
+            We also need to trust the measurements we use once the system is running.
+            In the next test, a <strong>turn</strong> is one request from the reader and the
+            work the agent does in response. Select <strong>Raise error</strong>. What should
+            happen to the timer and the count of turns still in progress?
+          </p>
+          <Monitoring />
+          <p>
+            In this example the successful turn takes 320 ms and the failed one takes 840 ms.
+            If we timed only successful turns, the slower request would disappear from the
+            measurements. If we forgot to lower the active count, the system would look busy
+            long after the work had stopped. The test checks both outcomes.
+          </p>
+          <Evidence links={{
+            'Browser benchmarks': 'web/e2e/perf/README.md',
+            'Turn tracing': 'src/observability/tracing.py',
+            'Metric definitions': 'src/observability/metrics.py',
+            'Failure tests': 'tests/unit/observability/test_chat_turn_observed.py',
           }} />
         </section>
       </div>

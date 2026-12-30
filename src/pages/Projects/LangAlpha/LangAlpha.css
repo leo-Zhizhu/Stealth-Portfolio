@@ -418,6 +418,10 @@
 .la-stream small { color: var(--la-muted); }
 .la-stream .la-message { display: flex; gap: 1em; padding-top: .9rem; justify-content: start; width: 100%; }
 .la-message span { color: var(--la-hot); }
+.la-metrics { display: grid; grid-template-columns: repeat(4, 1fr); }
+.la-metrics button { flex-direction: column; gap: .25rem; padding: 1rem .25rem; font-size: 1rem; }
+.la-metrics button:hover { color: var(--la-hot); }
+.la-metrics span { color: var(--la-muted); font-size: .78rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .la-target .la-lift, .la-track i { transition: none; }
