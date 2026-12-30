@@ -49,6 +49,17 @@
 .la-window-bar :is(a,button):hover { color: white; background: #3f3f3f; }
 .la-home { aspect-ratio: 16 / 9; overflow: auto; scrollbar-width: thin; scrollbar-color: #525252 #000; }
 .langalpha .la-window img { width: 100%; height: auto; transform: none; }
+.la-window dialog {
+  width: min(1120px, 94vw);
+  max-height: 89dvh;
+  padding: 0;
+  background: #000;
+  border-radius: 12px;
+  border: 1px solid #303030;
+  overscroll-behavior: contain;
+}
+.la-window dialog::backdrop { background: #08090bc9; }
+.la-window dialog .la-window-bar { position: sticky; top: 0; }
 
 .langalpha .project-body { max-width: 1190px; }
 .langalpha .section-box { scroll-margin-top: 1.5rem; }

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Expand, X } from 'lucide-react';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import homepage from '../../../assets/projects/langalpha-home.webp';
 import { study } from './study';
@@ -31,6 +31,7 @@ function Evidence({ links }: { links: Record<string, string> }) {
 // local so the preview works on a static host and never loads a blocked frame.
 function Homepage() {
   const panel = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const scroll = (direction: number) => {
     const target = panel.current!;
     target.scrollBy({ top: target.clientHeight * direction, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -47,10 +48,20 @@ function Homepage() {
         <button type="button" title="Scroll preview up" onClick={() => scroll(-1)}><ChevronUp size={17} /></button>
         <button type="button" title="Scroll preview down" onClick={() => scroll(1)}><ChevronDown size={17} /></button>
         {site}
+        <button type="button" title="Expand website preview" onClick={() => dialog.current?.showModal()}><Expand size={15} /></button>
       </div>
       <div className="la-home" ref={panel} tabIndex={0} role="region" aria-label="Scrollable LangAlpha homepage preview">
         {image}
       </div>
+      <dialog ref={dialog} aria-label="LangAlpha website preview" onClick={event => {
+        if (event.target === dialog.current) dialog.current?.close();
+      }}>
+        <div className="la-window-bar">
+          {site}
+          <button type="button" title="Close website preview" onClick={() => dialog.current?.close()}><X size={18} /></button>
+        </div>
+        {image}
+      </dialog>
     </div>
   );
 }
