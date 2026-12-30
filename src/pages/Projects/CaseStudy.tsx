@@ -64,11 +64,12 @@ interface ProjectHeroProps {
   timeline: string;
   stack: string;
   repository: string;
+  linkLabel?: string;
   preview: ReactNode;
   children: ReactNode;
 }
 
-export function ProjectHero({ title, role, company, timeline, stack, repository, preview, children }: ProjectHeroProps) {
+export function ProjectHero({ title, role, company, timeline, stack, repository, linkLabel = 'View on GitHub', preview, children }: ProjectHeroProps) {
   return (
     <div className="project-hero">
       <motion.div
@@ -95,7 +96,7 @@ export function ProjectHero({ title, role, company, timeline, stack, repository,
           </div>
         </div>
         <a className="source-link" href={repository} target="_blank" rel="noreferrer">
-          View on GitHub <ArrowUpRight size={16} aria-hidden="true" />
+          {linkLabel} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </motion.div>
       <div className="hero-image-container">{preview}</div>
