@@ -316,10 +316,30 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .sunlight-city .project-hero {
+    flex-direction: column;
+    padding: 2rem 5%;
+    gap: 2rem;
+  }
+
+  .sunlight-city .hero-image-container { width: 100%; }
+  .sunlight-city .hero-content h1 { font-size: 4rem; }
+}
+
 @media (max-width: 768px) {
   .sunlight-city .section-box {
-    padding: 2rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
   }
+
+  .sunlight-city .project-body { padding: 2rem 0; }
+  .sunlight-city h2 { font-size: 1.55rem; margin-top: 1rem; }
+  .sunlight-city .grid-viz { flex-wrap: wrap; gap: 1rem; padding: 0.5rem; }
+  .sunlight-city .grid-viz > div { max-width: 100%; overflow-x: auto; }
+  .sunlight-city table:not(.grid-table) { display: block; overflow-x: auto; }
+  .sunlight-city th, .sunlight-city td { padding: 0.75rem; }
+  .sunlight-city .diagram, .sunlight-city pre { padding: 0.75rem; }
   
   .sunlight-city .hero-content h1 {
     font-size: 2.8rem;
