@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Activity, Camera, ScanLine, Timer } from 'lucide-react';
+import { Activity, Camera, CloudCheck, CloudOff, Database, HardDrive, ListOrdered, ScanLine, Timer } from 'lucide-react';
 import { Module, Scene, Switch, Trace, Wire } from '../LangAlpha/Trace';
 
 export function FirstPass() {
@@ -129,6 +129,76 @@ export function Query() {
             })}
           </div>
         </div>
+      )}
+    </Trace>
+  );
+}
+
+export function Upload() {
+  const [network, setNetwork] = useState(0);
+  const offline = network === 1;
+  return (
+    <Trace name="Bag upload" controls={
+      <Switch label="Connection" options={['Online', 'Offline']} value={network} onChange={setNetwork} step={3} />
+    } steps={[
+      {
+        name: 'Record', title: 'Write the sensor stream continuously',
+        detail: 'The recorder groups timestamped messages into files called bags. A, B, C and D below are consecutive bags. Each can finish writing independently of whether a network is available.',
+        output: 'Producer\nRecorder → disk',
+      },
+      {
+        name: 'Mark', title: 'Keep a time range and the reason for it',
+        detail: 'The crossing starts in B and ends in C. A second bookmark for a change in the view also touches C. The bookmarks reference times, so neither has to copy the recording.',
+        output: 'Crossing → B + C\nChange → C',
+      },
+      {
+        name: 'Queue', title: 'Resolve both bookmarks to files',
+        detail: 'The scheduler looks for overlapping files and puts each completed bag in the transfer queue once. C keeps both reasons. A higher-priority request can move a waiting file forward.',
+        output: 'Queue\nB, C',
+      },
+      {
+        name: 'Send', title: offline ? 'Keep the pending work on disk' : 'Wait for confirmation',
+        detail: offline ? 'The connection drops. The uploader records that the transfers are pending and backs off. The recorder can keep writing. Switch to Online to see the queue drain.' : 'The upload worker takes one bag at a time. It records success only after the destination confirms receipt. Both bookmarks can use the same confirmation for C.',
+        output: offline ? 'Waiting to retry\nB, C' : 'Confirmed\nB, C',
+      },
+      {
+        name: 'Reclaim', title: 'Make room for the next row',
+        detail: offline ? 'Under disk pressure, the recorder can reclaim older unrequested files first. If capacity runs out and a requested file is lost, the record must show a gap. A pending transfer is never proof of delivery.' : 'Once transfers are confirmed the local copies can age out. A small record of the requested interval, the files that covered it and their delivery status remains available for review.',
+        output: offline ? 'Reclaim A first\nB, C still pending' : 'Local space reusable\nReceipt kept',
+      },
+    ]}>
+      {({ index, select }) => (
+        <>
+          <Scene height={292} label="Recorder and time bookmarks join in a scheduler. The uploader reads from disk and waits for a cloud receipt.">
+            <Wire step={0} d="M99 61L296 169" />
+            <Wire step={1} d="M99 210L263 120H415L492 78" />
+            <Wire step={2} d="M301 169L493 64" />
+            {!offline && <Wire step={3} d="M506 70 L700 177" />}
+            {offline && <path d="M505 70L580 111M628 137L702 178" className="la-guide" />}
+            <Wire step={4} d="M486 103L354 176" />
+            <Module x={98} y={58} step={0} icon={Database} label="Recorder" size={54} />
+            <Module x={98} y={200} step={1} icon={Timer} label="Bookmarks" size={54} />
+            <Module x={305} y={170} step={4} icon={HardDrive} layers={2} label="Disk" size={59} />
+            <Module x={499} y={73} step={2} icon={ListOrdered} layers={2} label="Queue" ink />
+            <Module x={700} y={179} step={3} icon={offline ? CloudOff : CloudCheck} label={offline ? 'Offline' : 'Upload'} />
+          </Scene>
+          <div className="bev-bags">
+            <div className="bev-bookmarks">
+              <button type="button" onClick={() => select(1)} aria-pressed={index >= 1}>Crossing</button>
+              <button type="button" onClick={() => select(1)} aria-pressed={index >= 1}>Change</button>
+            </div>
+            {['A', 'B', 'C', 'D'].map((name, i) => {
+              const needed = i === 1 || i === 2;
+              let state = 'On disk';
+              if (needed && index >= 1) state = index === 1 ? 'Marked' : index === 2 ? 'Queued' : offline ? 'Retry' : 'Sent';
+              if (index === 4 && (i === 0 || (needed && !offline))) state = 'Reusable';
+              return <button key={name} type="button" onClick={() => select(needed ? 2 : i === 0 ? 4 : 0)}
+                data-mark={index > 0 && needed && state !== 'Reusable'}>
+                <strong>Bag {name}</strong>{state}
+              </button>;
+            })}
+          </div>
+        </>
       )}
     </Trace>
   );
