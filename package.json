@@ -7,19 +7,25 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:worker": "wrangler dev --local --ip 127.0.0.1 --port 8787 --var SITE_ORIGIN:http://127.0.0.1:8787 --var CONTACT_FROM:preview@example.com --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:e2e": "npm run build && playwright test",
+    "check": "npm run lint && npm test && npm run build",
+    "deploy": "npm run check && wrangler deploy"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.14.0",
-    "mermaid": "^11.15.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-router-dom": "^7.15.0",
     "three": "^0.184.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261227.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -29,8 +35,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
+    "sharp": "0.35.5",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.58.2",
-    "vite": "^8.0.10"
+    "vite": "^8.0.10",
+    "wrangler": "4.177.0"
   }
 }

@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Cloudflare credentials, simulated mail and browser reports
+.wrangler/
+.dev.vars*
+.env
+.env.*
+test-results/
+playwright-report/

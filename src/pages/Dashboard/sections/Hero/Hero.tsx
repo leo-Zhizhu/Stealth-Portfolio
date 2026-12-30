@@ -24,7 +24,7 @@ export function Hero() {
   return (
     <section className="hero-section" aria-labelledby="hero-name">
       <canvas ref={canvas} className="hero-shoal" aria-hidden="true" />
-      <div className="hero-content">
+      <div className="dashboard-intro">
         <h1 id="hero-name">
           <span>Zhu (Leo) Zhi</span>
           <canvas ref={name} className="hero-name-particles" aria-hidden="true" />

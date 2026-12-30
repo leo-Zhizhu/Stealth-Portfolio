@@ -24,6 +24,7 @@
 }
 
 .case-study .hero-content h1 {
+  overflow-wrap: anywhere;
   background: linear-gradient(135deg, #111 0%, #444 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -273,7 +274,7 @@
   .case-study h2 { font-size: 1.55rem; margin-top: 1rem; }
   .case-study h3 { font-size: 1.25rem; margin-top: 2rem; }
   .case-study p { font-size: 1.04rem; }
-  .case-study .hero-content h1 { font-size: 2.8rem; }
+  .case-study .hero-content h1 { font-size: min(10vw, 2.8rem); }
   .case-study .hero-content { gap: 1.25rem; }
 }
 

@@ -1,3 +1,4 @@
+import { inbox } from '../../../../data/contact';
 import { Mail, Phone } from 'lucide-react';
 import bannerImg from '../../../../assets/background/banner1.webp';
 import './MediaCard.css';
@@ -38,11 +39,11 @@ export function MediaCard() {
     >
       <h3>MEDIA</h3>
       <div className="media-list">
-        <a href="mailto:zhizhu0730@gmail.com" className="media-item">
+        <a href={`mailto:${inbox}`} className="media-item">
           <div className="media-icon"><Mail size={18} /></div>
-          <span>zhizhu0730@gmail.com</span>
+          <span>{inbox}</span>
         </a>
-        <a href="tel:6073794513" className="media-item">
+        <a href="tel:+16073794513" className="media-item">
           <div className="media-icon"><Phone size={18} /></div>
           <span>+1 (607) 379-4513</span>
         </a>

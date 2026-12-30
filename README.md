@@ -16,6 +16,8 @@ npm run preview        # Serve the latest build locally
 
 From the parent workspace, `./dev --open` starts the same app at [127.0.0.1:5173](http://127.0.0.1:5173/) and opens the browser. Leave it running while editing. Use Ctrl+C in its terminal to stop it. The parent shortcuts are local to this workspace.
 
+For messages, follow the [Gmail setup and testing guide](MESSAGES.md). Run `npm run build && npm run preview:worker` to try [the local mail simulator](http://127.0.0.1:8787/dashboard#message). Plain Vite serves the interface and the email app fallback.
+
 ## Directory guide
 
 ```text
@@ -23,6 +25,9 @@ Portfolio/
 ├── index.html                     Browser entry, title and favicon
 ├── package.json, package-lock.json npm scripts and locked dependencies
 ├── vite.config.ts, tsconfig*.json  Build and TypeScript settings
+├── worker/index.ts                 Message validation, Turnstile and email delivery
+├── wrangler.jsonc                  Worker bindings and static asset routing
+├── tests/                          Worker tests and browser checks
 ├── eslint.config.js                Code checks
 ├── public/
 │   ├── favicon.png
@@ -35,6 +40,7 @@ Portfolio/
 │   ├── components/
 │   │   └── Layout/                 Shared layout, Back arrow and scroll management
 │   ├── data/
+│   │   ├── routes.ts               Page paths and project IDs shared with the Worker
 │   │   ├── projects.ts             Carousel order, copy, tags, art and URLs
 │   │   ├── music.ts                Track order, artists, artwork and listening links
 │   │   └── competitions.ts         Dial order, locations, summaries and links
@@ -57,12 +63,14 @@ Portfolio/
 │       │       ├── ExperienceCard/
 │       │       ├── FeaturedProject/
 │       │       ├── CompetitionCard/
-│       │       └── MusicCard/      Separate section after the grid
+│       │       ├── MusicCard/      Music link in the last row
+│       │       └── MessageCard/    Dictation, particle wave and send controls
 │       ├── Music/                  CD wall, arrangements, jewel case and detail view
 │       ├── Education/              School entries and coursework
 │       ├── Competitions/           Event details and globe view switch
 │       │   └── globe/              Layout, input, animation, renderer and world data
-│       ├── About/                  Placeholder
+│       ├── About/                  Bio and contact shortcuts
+│       ├── NotFound/               Animated 404 and its canvas growth algorithm
 │       └── Projects/
 │           ├── Projects.tsx        Project ID to component mapping
 │           ├── loadProject.ts      Lazy case studies and dashboard preloading
@@ -79,9 +87,9 @@ Portfolio/
 ## Common changes
 
 - **Bio, media links and experience** live in the corresponding component in `src/pages/Dashboard/sections/`. The résumé preview and download both use `src/assets/resume.pdf`.
-- **New project** — add a preview to `src/assets/projects/`, add a record to `src/data/projects.ts`, create a detail component in `src/pages/Projects/`, then register it under the same ID in `Projects.tsx`. Its URL should be `/projects/<id>`. The featured carousel is at `/dashboard#projects`.
+- **New project** — add a preview to `src/assets/projects/`, add a record to `src/data/projects.ts`, create a detail component in `src/pages/Projects/`, then register the same ID in `src/data/routes.ts` and `Projects.tsx`. Its URL should be `/projects/<id>`. The featured carousel is at `/dashboard#projects`.
 - **New competition** — add one record to `src/data/competitions.ts` in dial order. Use a unique ID, a two-letter country code, decimal degrees (west and south are negative), and a date ending in the four-digit year. Repeat visits automatically show the year on the dial. The `frc` helper takes a Blue Alliance event key and adds the event and team links. The initial view is set by `openingEvent` in `Competitions.tsx`.
-- **New page** — add the page folder and its route in `App.tsx`. The shared layout provides a Back arrow and restores the scroll position on return.
+- **New page** — add the page folder, declare its path in `src/data/routes.ts` and use that path in `App.tsx`. The shared layout provides a Back arrow and restores the scroll position on return.
 - **New background** — export a WebP copy of the map in `src/assets/citymaps/`. Reference it from the page CSS with a relative URL, or import it in `data/projects.ts` for a carousel card. Vite fingerprints imported assets and excludes unused alternatives. Use `public/` for files that require a fixed URL. Everything there is copied into the build.
 - **Validation** — run lint and build, then use preview. Check a direct reload of `/projects/sunlightcity`, the résumé, education and competitions links, the swimming sharks, and the carousel at phone and desktop widths. In the Sunlight City capacity chart, check that the 54-worker, 9-shard preset shows 11m 09s at full capacity and 14m 34s under both stresses.
 
@@ -125,7 +133,15 @@ The arrangements and hinged cases take inspiration from [Charlex’s CD wall vid
 
 Cover art comes from the corresponding releases on Apple Music, including [安和桥北](https://music.apple.com/us/album/6804929506), [心房](https://music.apple.com/tw/album/1872449324) and [Pureness](https://music.apple.com/jp/album/675919233). The cover for 荒唐谣 comes from the [official release thumbnail](https://www.youtube.com/watch?v=Ka3r9EY4SLI). The English adaptation of 我用什么把你留住 uses a screenshot of the [Bilibili video cover](https://www.bilibili.com/video/BV1oCdcBME3g/).
 
+### Messages
+
+The message card takes inspiration from [Koee_Design’s voice input study](https://www.xiaohongshu.com/discovery/item/6b079eca000000001f0170a1). Choose the microphone, confirm the dictation language, and tap the bottom-left control during capture to switch between glowing dots and ASCII. The stop button returns to the editable draft. The card opens in a dialog on narrow screens to preserve the dashboard height.
+
 ### Other visual credits
+
+The [404 page](http://127.0.0.1:5173/404) draws inspiration from ha0__nn’s *Microorganism Spreading Experiment* in [this clip](https://www.xiaohongshu.com/explore/6a9d5efd00000000120024c6). Canvas draws the trails and moving tips separately. Replay grows a new variation. Reduced motion shows the finished number immediately.
+
+Vite shows the same missing-page design with its development fallback. For HTTP status checks, build and run `npm run preview:worker`. The Worker serves the React shell with status 200 for known routes and 404 for unknown browser links, including unknown project IDs.
 
 The hero takes visual inspiration from [ASCII Sharks](https://github.com/stackedlol/ascii-sharks). Its local canvas responds to hover and taps, pauses off screen and shows a still scene for reduced motion.
 

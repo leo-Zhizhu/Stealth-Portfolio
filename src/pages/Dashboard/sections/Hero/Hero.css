@@ -22,13 +22,13 @@
   mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 6%) 21%, black 39%);
 }
 
-.hero-content {
+.dashboard-intro {
   position: relative;
   width: 53cqi;
   max-width: 700px;
 }
 
-.hero-content h1 {
+.dashboard-intro h1 {
   position: relative;
   width: fit-content;
   max-width: 100%;
@@ -41,7 +41,7 @@
   margin: 0 0 1rem;
 }
 
-.hero-content h1 span {
+.dashboard-intro h1 span {
   display: block;
 }
 
@@ -69,7 +69,7 @@
   }
 }
 
-.hero-content p {
+.dashboard-intro p {
   margin: 0;
 }
 
@@ -85,7 +85,7 @@
   line-height: 1.65;
 }
 
-.hero-content .hero-description {
+.dashboard-intro .hero-description {
   font-size: 1.05rem;
   line-height: 1.65;
   margin-top: 1.5rem;
@@ -146,12 +146,12 @@
     mask-image: linear-gradient(to top, transparent, black 20%);
   }
 
-  .hero-content {
+  .dashboard-intro {
     width: auto;
     max-width: none;
   }
 
-  .hero-content h1 {
+  .dashboard-intro h1 {
     font-size: min(13.7cqi, 5.5rem);
     margin-bottom: 0.75rem;
   }
@@ -161,7 +161,7 @@
     letter-spacing: 0.055em;
   }
 
-  .hero-content .hero-description {
+  .dashboard-intro .hero-description {
     margin-top: 1rem;
     font-size: 1rem;
   }

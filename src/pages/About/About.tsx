@@ -1,10 +1,17 @@
+import { Link } from 'react-router-dom';
+import { Hero } from '../Dashboard/sections/Hero/Hero';
+
 export function About() {
   return (
-    <div style={{ padding: '2rem' }}>
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>About Page</h1>
-      <p style={{ color: 'var(--text)', fontSize: '1.1rem' }}>
-        Placeholder for the About (Other) page. This keeps the framework clean and modular.
-      </p>
+    <div className="dashboard-container">
+      <div className="dashboard-content">
+        <Hero />
+        <nav aria-label="More about Leo" className="about-links">
+          <Link to="/education">Education</Link>
+          <Link to="/dashboard#projects">Featured projects</Link>
+          <Link to="/dashboard#message">Leave a message</Link>
+        </nav>
+      </div>
     </div>
   );
 }

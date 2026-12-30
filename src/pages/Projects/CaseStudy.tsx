@@ -73,9 +73,9 @@ export function ProjectHero({ title, role, company, timeline, stack, repository,
   return (
     <div className="project-hero">
       <motion.div
-        initial={{ y: 50, opacity: 0 }}
+        initial={{ y: 10, opacity: 0.65 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.2 }}
+        transition={{ duration: 0.22 }}
         className="hero-content"
       >
         <h1>{title}</h1>

@@ -1,3 +1,4 @@
+import { MapCredit } from '../../components/MapCredit';
 import { motion } from 'framer-motion';
 import { BookOpen } from 'lucide-react';
 import './Education.css';
@@ -104,6 +105,7 @@ export function Education() {
           </motion.div>
         ))}
       </div>
+      <MapCredit />
     </div>
   );
 }

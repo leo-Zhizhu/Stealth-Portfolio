@@ -59,3 +59,11 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-h);
   margin-top: 0;
 }
+.map-credit {
+  align-self: flex-end;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.8125rem;
+  color: var(--text);
+  background: var(--bg);
+  text-underline-offset: 2px;
+}
