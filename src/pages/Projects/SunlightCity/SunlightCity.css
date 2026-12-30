@@ -201,6 +201,17 @@
   font-weight: 600;
 }
 
+.sunlight-city .street-section {
+  width: 100%;
+  max-width: 620px;
+  display: block;
+  border-radius: 10px;
+  margin: 0 auto;
+  font-size: 16px;
+  font-weight: 550;
+  fill: var(--ink);
+}
+
 .sunlight-city .chart-row {
   display: grid;
   grid-template-columns: 10rem minmax(0, 1fr) 5rem;

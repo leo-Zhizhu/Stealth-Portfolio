@@ -123,3 +123,32 @@ export function CacheLine() {
     </figure>
   );
 }
+
+export function ShardDiagram() {
+  return (
+    <figure className="diagram">
+      <h4>One edge across two sections</h4>
+      <svg className="street-section" viewBox="0 0 520 225" role="img" aria-label="The street crosses from A into B. Its midpoint is in A, which owns every point. A building in B shades points in both sections.">
+        <rect x="0" y="0" width="300" height="225" fill="#f3f4f6" />
+        <rect x="300" y="0" width="220" height="225" fill="#fff3e3" />
+        <path d="M300 0V225" stroke="#9c8b7d" strokeDasharray="4 5" />
+        <text x="18" y="28">Section A</text>
+        <text x="318" y="28">Section B</text>
+        <circle cx="472" cy="36" r="15" fill="#ffb238" />
+        <path d="M217 159L472 36" stroke="#df9835" strokeWidth="2" strokeDasharray="5 4" />
+        <path d="M217 159L367 87L367 159Z" fill="#404858" opacity=".12" />
+        <path d="M367 159V87H407V108H432V159Z" fill="#414757" />
+        <path d="M379 98V145M393 98V145M416 118V145" stroke="#798291" strokeDasharray="6" strokeWidth="6" />
+        <path d="M32 159H352" stroke="#414757" strokeWidth="3" />
+        {Array.from({ length: 17 }, (_, i) => (
+          <circle key={i} cx={32 + i * 20} cy="159" r="5.5" stroke="white" strokeWidth="1.5" fill={i < 10 ? '#ed9131' : '#414757'} />
+        ))}
+        <path d="M192 170V188" stroke="#222" />
+        <text x="192" y="208" textAnchor="middle">Midpoint</text>
+        <text x="78" y="195" textAnchor="middle">Sun</text>
+        <text x="265" y="195" textAnchor="middle">Shade</text>
+      </svg>
+      <figcaption>The midpoint puts every sample on this edge in section A. A building in B still shades points on both sides.</figcaption>
+    </figure>
+  );
+}

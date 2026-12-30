@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { CacheLine, ExposureHeatmap, RoadGrid, WorkerRates } from './Figures';
+import { CacheLine, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -202,6 +202,7 @@ if (_hits[i].colliderInstanceID == 0)
             still loads the full city mesh, so a building across the boundary can cast
             a shadow onto the street.
           </p>
+          <ShardDiagram />
           <p>
             To keep nearby streets on the same shard, I ordered sections along a Hilbert
             curve. Some sections have far more streets than others, so I balanced the
