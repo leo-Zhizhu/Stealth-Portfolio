@@ -1,0 +1,43 @@
+.pixel-wave {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wave-card:is(:hover, :focus-visible) .pixel-wave {
+    animation: pixel-wave 1.9s linear;
+  }
+
+  .wave-card:is(:hover, :focus-visible) h3 {
+    animation: color-split 1.9s ease-in-out;
+  }
+}
+
+@keyframes pixel-wave {
+  0%, 100% { opacity: 0; }
+  5%, 78% { opacity: 1; }
+}
+
+@keyframes color-split {
+  0%, 68%, 100% { transform: none; opacity: 1; }
+  22% {
+    transform: translateY(3px) scale(0.97, 0.94);
+    text-shadow: 0 -4px 1px #206dff, 0 -2px 0 #4affce, 0 3px 1px #ff385a;
+    opacity: .84;
+  }
+  32% {
+    transform: translateY(-2px) scale(1.02, 1.05);
+    text-shadow: -3px -1px 1px #ff325a, 3px 2px 1px #12e1ff, 0 2px 8px #000a;
+    opacity: .74;
+  }
+  46% {
+    transform: scale(0.99);
+    text-shadow: 1px -1px 1px #5586ff, -1px 1px 1px #ff593f;
+    opacity: .94;
+  }
+}

@@ -18,10 +18,10 @@
   height: 100%;
   object-fit: cover;
   opacity: .64;
-  transition: transform .65s ease;
 }
 
 .stat-card.music-card h3 {
+  z-index: 1;
   color: #fff;
   text-shadow: 0 2px 12px #000a;
   margin: 0;
@@ -32,12 +32,4 @@
 @container (max-width: 690px) {
   .stat-card.music-card { padding: 0; }
   .stat-card.music-card h3 { font-size: clamp(1.1rem, 5.8cqi, 2.2rem); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .music-card:hover img { transform: scale(1.07); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stat-card.music-card { transition: none; transform: none; }
 }

@@ -17,11 +17,6 @@
   right: 0;
   bottom: 0;
   z-index: 0;
-  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.competition-card:hover .comp-bg-overlay {
-  transform: scale(1.1);
 }
 
 .comp-card-content {

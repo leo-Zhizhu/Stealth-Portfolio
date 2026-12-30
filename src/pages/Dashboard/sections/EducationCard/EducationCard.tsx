@@ -1,7 +1,6 @@
 import { preload } from 'react-dom';
 import backgroundMap from '../../../../assets/previews/new_york.webp';
 import { useNavigate } from 'react-router-dom';
-import { GraduationCap } from 'lucide-react';
 import './EducationCard.css';
 
 export function EducationCard() {
@@ -17,10 +16,7 @@ export function EducationCard() {
     >
       <div className="education-content">
         <h3>EDUCATION</h3>
-        <p>
-          Academic History
-          <GraduationCap size={16} style={{ marginLeft: '8px', verticalAlign: 'middle' }} />
-        </p>
+        <p>Academic History</p>
       </div>
     </div>
   );

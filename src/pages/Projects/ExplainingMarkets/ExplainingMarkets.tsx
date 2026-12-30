@@ -4,12 +4,13 @@ import { ProjectHero, SectionNav } from '../CaseStudy';
 import { LiveStack, Placement } from './Deployment';
 import { AlphaGraph, Evolution } from './Evolution';
 import { Effects, ReplayScores } from './Experiments';
+import { MarketMotion } from './Motion/MarketMotion';
 import { Capacity, Rehearsal, SenderTiming } from './Operations';
 import { Prediction } from './Prediction';
-import { Standings } from './Standings';
-import { leaderboard } from './results';
 import '../LangAlpha/LangAlpha.css';
 import './ExplainingMarkets.css';
+
+const leaderboard = 'https://explainingmarkets.ai/leaderboard?period=2026Q4-CONTEST';
 
 const sections = [
   { id: 'intro', label: 'Intro' },
@@ -28,7 +29,7 @@ export default function ExplainingMarkets() {
       <ProjectHero title="Explaining Markets" role="Quantitative Research & Engineering"
         company="University of Chicago × Optiver competition" timeline="Oct – Dec 2026"
         stack="Python, Modal, FastAPI, PostgreSQL, Redis, React"
-        repository={leaderboard} linkLabel="View the Q4 leaderboard" preview={<Standings />}>
+        repository={leaderboard} linkLabel="View the Q4 leaderboard" preview={<MarketMotion />}>
         I built two agents to predict how stocks would move after earnings reports.
         Both finished in the <strong>top 125 of 373 entries</strong> across 2,804 scored announcements.
       </ProjectHero>
@@ -36,55 +37,53 @@ export default function ExplainingMarkets() {
       <div className="project-body">
         <SectionNav title="Explaining Markets" sections={sections} />
         <section id="intro" className="section-box">
-          <h2>1. How can good news make a stock fall?</h2>
+          <h2>1. What did the competition ask us to predict?</h2>
           <p>
-            A company once told investors to expect $100 million in sales this year.
-            Today it raises that estimate to $104 million. Good news, until you learn
-            that investors were counting on $110 million. The stock could fall even as
-            the business improves.
+            In <strong>Explaining Markets</strong>, the University of Chicago and Optiver
+            challenged participants to build AI agents that could predict how stocks
+            would react to quarterly earnings reports in real time.
           </p>
           <p>
-            Try changing expected sales to <strong>$102m</strong>. The announcement stays
-            the same. The orange bar shows one possible reaction among eleven stocks in
-            a fictional quarter. Press Play to follow the forecast through to the result.
+            My agents, <strong>Tower</strong> and <strong>Renaissance</strong>, had to predict
+            where each stock’s one-day return would rank after adjusting for the
+            broader market. Each forecast was a number from 0 to 1.
+            A forecast of <strong>0.80</strong> meant the agent expected a stronger reaction
+            than about 80% of the other announcements in the contest.
+          </p>
+          <p>
+            This was <strong>systematic, event-driven equity research</strong>. The agents
+            analyzed company financials, earnings previews and call summaries, typically
+            once a quarter per stock. Any outside information had to predate the
+            organizers’ cutoff for that report.
+          </p>
+          <p>
+            The urgency came from the release schedule. Several companies could report
+            at once, leaving the agents only minutes to respond. A missed deadline meant
+            the organizers substituted the agent’s average forecast. I built the system
+            to process reports in parallel so one slow analysis wouldn’t hold up the others.
+          </p>
+          <h3>How can good news make a stock fall?</h3>
+          <p>
+            Imagine a company raises its annual sales forecast from $100 million to
+            $104 million. Investors expected $110 million. That $6 million gap could
+            send the stock down even as the business improves.
+          </p>
+          <p>
+            Change expected sales to <strong>$102m</strong> and press Play. The company’s
+            announcement stays the same. The orange bar shows how its stock might now
+            rank among eleven stocks in a fictional quarter.
           </p>
           <Prediction />
-          <h3>One number for each announcement</h3>
-          <p>
-            In the University of Chicago and Optiver competition, I had to predict where
-            a stock’s one-day move, adjusted for the market, would rank among all the
-            announcements. A forecast of <strong>0.80</strong> means I expect a stronger
-            reaction than about 80% of the others. It says nothing about the odds of
-            making money.
-          </p>
-          <p>
-            In quant terms this is <strong>systematic, event-driven equity research</strong>.
-            The same rules run for every company. The frequency is low for each stock,
-            typically one forecast per quarter, even when hundreds of companies report in
-            one day. My agents read business fundamentals and text from company reports,
-            earnings calls and previews. High-frequency trading (HFT) works on much
-            shorter timescales with quotes and orders. My agents placed no trades.
-          </p>
           <h3>What earns a higher score?</h3>
           <p>
-            The organizers first measure how much of the variation in reaction ranks they
-            can explain with the <strong>earnings surprise</strong>, the gap between reported
-            earnings and estimates. Then they add the agent’s forecasts and measure again.
-            The increase is <strong>ΔR²</strong>. Tower’s score of 0.083 means its forecasts
-            explained an extra 8.3 percentage points of that variation.
+            <strong>R²</strong> measures how much of the variation in stock reaction ranks
+            a model explains. The baseline uses only the rank of the <strong>earnings
+            surprise</strong>, the gap between reported and expected earnings. The score
+            (<strong>ΔR²</strong>) measures what the agent’s forecasts add.
           </p>
-          <p>
-            The chart above uses the final contest scores for October 12 through
-            December 15. Select <strong>Renaissance</strong> or drag across the chart to
-            compare its score with the rest of the field. The organizers rounded the
-            displayed scores to three decimal places, so neighboring ranks can look tied.
-          </p>
-          <p>
-            Each event has an information cutoff. After it, I can use the organizer’s
-            release materials, but I can’t peek at the price move or look up fresh news.
-            The first valid answer before the deadline counts. For a miss, the scorer
-            substitutes that agent’s average prediction. An outage can erase the very
-            distinctions the model was built to find.
+          <p className="em-formulas">
+            <span><strong>R²</strong> = 1 − Σ(actual rank − fitted rank)² <span>÷ Σ(actual rank − mean rank)²</span></span>
+            <span><strong>ΔR²</strong> = R²(surprise rank + forecast) <span>− R²(surprise rank alone)</span></span>
           </p>
           <div className="la-evidence">
             <a href="https://explainingmarkets.ai/faq" target="_blank" rel="noreferrer">Competition FAQ <ArrowUpRight size={14} /></a>

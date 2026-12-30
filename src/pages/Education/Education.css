@@ -89,7 +89,6 @@
 
 .education-list .education-card:hover {
   transform: translateY(-5px);
-  border-color: var(--accent-border);
 }
 
 .edu-card-header {

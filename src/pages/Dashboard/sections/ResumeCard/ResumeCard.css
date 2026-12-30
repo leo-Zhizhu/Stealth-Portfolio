@@ -9,7 +9,6 @@
 
 .resume-card:hover {
   background: rgba(255, 255, 255, 0.05) !important;
-  border-color: var(--accent) !important;
 }
 
 .resume-modal-overlay {

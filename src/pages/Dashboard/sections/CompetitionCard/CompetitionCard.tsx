@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import frcCoverImg from '../../../../assets/previews/FRC cover.webp';
+import { PixelWave } from '../PixelWave';
 import './CompetitionCard.css';
 
 const warmGlobe = () => import('../../../Competitions/Competitions');
@@ -7,7 +8,7 @@ const warmGlobe = () => import('../../../Competitions/Competitions');
 export function CompetitionCard() {
   return (
     <Link
-      className="stat-card competition-card"
+      className="stat-card competition-card wave-card"
       onPointerEnter={warmGlobe}
       onFocus={warmGlobe}
       to="/competitions"
@@ -27,6 +28,7 @@ export function CompetitionCard() {
           <h3>COMPETITIONS</h3>
         </div>
       </div>
+      <PixelWave palette="spectrum" />
     </Link>
   );
 }

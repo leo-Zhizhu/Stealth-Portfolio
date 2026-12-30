@@ -95,6 +95,10 @@
   font-weight: 500;
 }
 
+.experience-card:hover {
+  border-color: var(--accent-border);
+}
+
 .experience-card:hover .timeline-dot {
   transform: scale(1.2);
   box-shadow: 0 0 10px var(--accent);

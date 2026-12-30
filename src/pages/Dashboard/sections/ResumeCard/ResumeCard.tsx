@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, Download, X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import resumeFile from '../../../../assets/resume.pdf';
 import './ResumeCard.css';
@@ -15,10 +15,7 @@ export function ResumeCard() {
       >
         <div className="resume-content">
           <h3>RESUME</h3>
-          <p>
-            View Resume
-            <Eye size={16} style={{ marginLeft: '8px', verticalAlign: 'middle' }} />
-          </p>
+          <p>View Resume</p>
         </div>
       </div>
 

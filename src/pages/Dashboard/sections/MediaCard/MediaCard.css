@@ -31,7 +31,6 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: 100%;
   backdrop-filter: blur(4px);
 }
@@ -54,18 +53,4 @@
   background: rgba(255, 255, 255, 0.1);
   color: var(--accent);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.media-item:hover {
-  transform: translateX(5px);
-  border-color: var(--accent);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.media-item:hover .media-icon {
-  background: var(--accent);
-  color: white;
-  border-color: var(--accent);
-  transform: rotate(10deg);
 }
