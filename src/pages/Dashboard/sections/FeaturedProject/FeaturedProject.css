@@ -178,6 +178,8 @@
 }
 
 .folder-dots .dot {
+  padding: 0;
+  border: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;

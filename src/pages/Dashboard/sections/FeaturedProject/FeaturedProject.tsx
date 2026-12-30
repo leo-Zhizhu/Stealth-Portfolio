@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -66,9 +67,14 @@ export function FeaturedProject() {
       </AnimatePresence>
 
       <div className="slider-dots folder-dots">
-        {projects.map((_, index) => (
-          <div 
-            key={index} 
+        {projects.map((project, index) => (
+          <button
+            type="button"
+            key={project.id}
+            aria-label={`Show ${project.title}`}
+            aria-pressed={index === currentIndex}
+            onPointerEnter={() => preload(project.image, { as: 'image' })}
+            onFocus={() => preload(project.image, { as: 'image' })}
             className={`dot ${index === currentIndex ? 'active' : ''}`}
             onClick={(e) => {
               e.stopPropagation();
