@@ -65,3 +65,7 @@
   .bev .hero-content { padding-inline: 4%; }
   .bev .hero-content h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
 }
+
+/* Keep the same dotted drawing surface, typography and lighting as the traces. */
+.bev .la-lanes button > span:first-child { min-width: 11ch; }
+.bev .la-lanes button > span:last-child { text-align: right; }
