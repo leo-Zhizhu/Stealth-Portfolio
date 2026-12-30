@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projects } from '../../../../data/projects';
+import { warmProject } from '../../../Projects/loadProject';
 import './FeaturedProject.css';
 
 export function FeaturedProject() {
@@ -17,6 +18,9 @@ export function FeaturedProject() {
       <Link
         className="folder-link"
         to={currentProject.path}
+        onPointerEnter={() => warmProject(currentProject.id)}
+        onPointerDown={() => warmProject(currentProject.id)}
+        onFocus={() => warmProject(currentProject.id)}
         aria-label={`Open ${currentProject.title}`}
       >
         <div
