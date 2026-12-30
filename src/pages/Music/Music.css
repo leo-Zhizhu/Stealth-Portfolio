@@ -140,3 +140,74 @@
   background: #ffffff1f;
   color: #fff;
 }
+
+.inspect {
+  top: 40px;
+  bottom: calc(var(--dock-y) + 155px);
+  animation: inspect-in .44s cubic-bezier(.2,.75,.18,1);
+}
+
+@keyframes inspect-in {
+  from { transform: translateY(26%) scale(.78); opacity: 0; }
+}
+
+.inspect .music-slot {
+  transform: scale(var(--closed));
+  transition: transform .68s cubic-bezier(.3,.03,.15,1);
+  perspective: 2500px;
+}
+
+.inspect .music-object { transform: rotateX(-5deg) rotateY(9deg); }
+.inspect .jewel { transition: transform .68s cubic-bezier(.3,.03,.15,1); }
+.inspect .unfolded { transform: scale(var(--unfolded)); }
+.inspect .unfolded .jewel { transform: translateX(182px); }
+
+.music-info {
+  position: absolute;
+  bottom: calc(var(--dock-y) + 76px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 96%);
+  text-align: center;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.music-info h1 {
+  font-weight: 550;
+  font-size: clamp(19px, 2.7vh, 25px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin: 0;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.music-info p {
+  color: #b6b5b8;
+  font-size: 15px;
+  margin: 5px 0 9px;
+}
+
+.music-info a {
+  color: #ededee;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  text-underline-offset: 4px;
+  text-decoration-color: #ffffff63;
+}
+
+.music-info a:hover { text-decoration-color: currentColor; }
+
+.music-page .music-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ccc;
+  border-radius: 50%;
+}
