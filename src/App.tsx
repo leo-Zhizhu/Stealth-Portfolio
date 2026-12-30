@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout';
 import { Dashboard } from './pages/Dashboard/Dashboard';
 import { Projects } from './pages/Projects/Projects';
@@ -9,13 +9,8 @@ import { Competitions } from './pages/Competitions/Competitions';
 
 function App() {
   const [isFirstLoad, setIsFirstLoad] = useState(true);
-  const location = useLocation();
-  
-  // Derive activePage from location for the Layout/Sidebar
-  const activePage = location.pathname.split('/')[1] || 'dashboard';
-
   return (
-    <Layout activePage={activePage}>
+    <Layout>
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route 
