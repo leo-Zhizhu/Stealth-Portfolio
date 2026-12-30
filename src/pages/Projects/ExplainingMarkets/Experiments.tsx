@@ -54,3 +54,34 @@ export function Effects({ study }: { study: 'preview' | 'leader' }) {
     </figure>
   );
 }
+
+const comparison = [
+  { label: 'Narrative20', score: .0510, forecasts: 168 },
+  { label: 'Compact B', score: .0640, forecasts: 166 },
+  { label: 'Audit graph', score: .0633, forecasts: 168 },
+  { label: 'GEPA leader', score: .0530, forecasts: 168 },
+];
+
+export function ReplayScores() {
+  return (
+    <figure className="la-timing em-replay" aria-label="Common historical comparison">
+      <div className="la-timing-heading"><strong>Same 168 events</strong><span>Historical replay · Both live readers use the preview</span></div>
+      <table>
+        <thead><tr><th>Strategy</th><th>ΔR²</th><th>Forecasts</th></tr></thead>
+        <tbody>
+          {comparison.map(({ label, score, forecasts }) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>
+                <div><i style={{ width: `${100 * score / .07}%` }} /></div>
+                {score.toFixed(4)}
+              </td>
+              <td>{forecasts} / 168</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption>Compact B had the highest score. The scorer filled its two missing answers with its average forecast.</figcaption>
+    </figure>
+  );
+}
