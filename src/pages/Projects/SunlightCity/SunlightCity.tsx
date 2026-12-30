@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import './SunlightCity.css';
-import nycMap from '../../../assets/citymaps/NYC_3D_1.svg';
+import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
 
 export function SunlightCity() {
   useEffect(() => {
@@ -83,7 +83,7 @@ export function SunlightCity() {
           </div>
         </motion.div>
         <div className="hero-image-container">
-          <img src={nycMap} alt="NYC 3D Map" className="hero-map-svg" />
+          <img src={nycMap} alt="NYC 3D Map" width={2182} height={1227} className="hero-map-svg" />
         </div>
       </div>
 
