@@ -45,6 +45,30 @@
   display: block;
 }
 
+/* Keep the native heading available for selection, print and high contrast. */
+.hero-name-particles {
+  position: absolute;
+  inset: -0.45em;
+  width: calc(100% + 0.9em);
+  height: calc(100% + 0.9em);
+  pointer-events: none;
+  display: none;
+}
+
+@media screen and (forced-colors: none) {
+  #hero-name[data-ready] .hero-name-particles {
+    display: block;
+  }
+
+  #hero-name[data-ready] span {
+    color: transparent;
+  }
+
+  #hero-name[data-ready] span::selection {
+    background: var(--accent-bg);
+  }
+}
+
 .hero-content p {
   margin: 0;
 }

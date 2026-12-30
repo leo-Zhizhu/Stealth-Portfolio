@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { startParticleName } from './particleName';
 import { startShoal } from './shoal';
 import './Hero.css';
 
@@ -10,9 +11,14 @@ const techStack = [
 
 export function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const name = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (canvas.current) return startShoal(canvas.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (name.current) return startParticleName(name.current);
   }, []);
 
   return (
@@ -21,6 +27,7 @@ export function Hero() {
       <div className="hero-content">
         <h1 id="hero-name">
           <span>Zhu (Leo) Zhi</span>
+          <canvas ref={name} className="hero-name-particles" aria-hidden="true" />
         </h1>
         <p className="hero-tagline">
           <span>Software Engineer</span>
