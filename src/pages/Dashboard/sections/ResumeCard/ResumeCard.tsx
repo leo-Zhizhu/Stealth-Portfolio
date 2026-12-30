@@ -4,13 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import resumeFile from '../../../../assets/resume.pdf';
 import './ResumeCard.css';
 
-export function ResumeCard({ variants }: { variants: any }) {
+export function ResumeCard() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   return (
     <>
-      <motion.div 
-        variants={variants}
+      <div
         onClick={() => setIsPreviewOpen(true)}
         className="stat-card resume-card"
       >
@@ -21,7 +20,7 @@ export function ResumeCard({ variants }: { variants: any }) {
             <Eye size={16} style={{ marginLeft: '8px', verticalAlign: 'middle' }} />
           </p>
         </div>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {isPreviewOpen && (

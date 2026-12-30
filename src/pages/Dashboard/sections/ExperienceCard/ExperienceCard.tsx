@@ -1,5 +1,4 @@
 import { Briefcase } from 'lucide-react';
-import { motion } from 'framer-motion';
 import banner2Img from '../../../../assets/background/banner2.webp';
 import './ExperienceCard.css';
 
@@ -13,10 +12,10 @@ const experiences = [
   { role: 'Team Captain & Lead Programmer', company: 'FRC 8015', date: 'May 2023 – Sept 2024' },
 ];
 
-export function ExperienceCard({ variants }: { variants: any }) {
+export function ExperienceCard() {
   return (
-    <motion.div variants={variants} className="stat-card experience-card">
-      <div 
+    <div className="stat-card experience-card">
+      <div
         className="exp-bg-overlay"
         style={{ 
           backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(${banner2Img})`,
@@ -41,6 +40,6 @@ export function ExperienceCard({ variants }: { variants: any }) {
         ))}
       </div>
       <p>Professional Path</p>
-    </motion.div>
+    </div>
   );
 }

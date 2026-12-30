@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { projects } from '../../../../data/projects';
 import './FeaturedProject.css';
 
-export function FeaturedProject({ variants }: { variants: any }) {
+export function FeaturedProject() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const navigate = useNavigate();
 
@@ -15,8 +15,7 @@ export function FeaturedProject({ variants }: { variants: any }) {
   };
 
   return (
-    <motion.div 
-      variants={variants} 
+    <div
       className="featured-project-card folder-layout"
       onClick={handleProjectClick}
     >
@@ -27,7 +26,7 @@ export function FeaturedProject({ variants }: { variants: any }) {
         }}
       ></div>
       
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={currentProject.id}
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -78,6 +77,6 @@ export function FeaturedProject({ variants }: { variants: any }) {
           />
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }

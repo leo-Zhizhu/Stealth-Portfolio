@@ -1,14 +1,12 @@
-import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import frcCoverImg from '../../../../assets/competition/FRC cover.jpg';
 import './CompetitionCard.css';
 
-export function CompetitionCard({ variants }: { variants: any }) {
+export function CompetitionCard() {
   const navigate = useNavigate();
 
   return (
-    <motion.div 
-      variants={variants} 
+    <div
       className="stat-card competition-card"
       onClick={() => navigate('/competitions')}
       style={{ cursor: 'pointer' }}
@@ -27,6 +25,6 @@ export function CompetitionCard({ variants }: { variants: any }) {
           <h3>COMPETITIONS</h3>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

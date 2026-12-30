@@ -1,14 +1,12 @@
 import { useNavigate } from 'react-router-dom';
 import { GraduationCap } from 'lucide-react';
-import { motion } from 'framer-motion';
 import './EducationCard.css';
 
-export function EducationCard({ variants }: { variants: any }) {
+export function EducationCard() {
   const navigate = useNavigate();
 
   return (
-    <motion.div 
-      variants={variants}
+    <div
       onClick={() => navigate('/education')}
       className="stat-card education-card"
     >
@@ -19,6 +17,6 @@ export function EducationCard({ variants }: { variants: any }) {
           <GraduationCap size={16} style={{ marginLeft: '8px', verticalAlign: 'middle' }} />
         </p>
       </div>
-    </motion.div>
+    </div>
   );
 }
