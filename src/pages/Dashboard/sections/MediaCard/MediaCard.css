@@ -1,4 +1,4 @@
-.connection-card {
+.media-card {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -9,25 +9,25 @@
   cursor: default;
 }
 
-.connection-card h3 {
+.media-card h3 {
   color: white !important;
 }
 
-.connection-list-vertical {
+.media-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   width: 100%;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
-.conn-item {
+.media-item {
   display: flex;
   align-items: center;
   gap: 1rem;
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
-  padding: 0.75rem 1rem;
+  padding: 0.625rem 1rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
@@ -36,15 +36,14 @@
   backdrop-filter: blur(4px);
 }
 
-.conn-item span {
+.media-item span {
   font-size: 0.9rem;
   font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
-.conn-icon {
+.media-icon {
   flex-shrink: 0;
   width: 36px;
   height: 36px;
@@ -58,13 +57,13 @@
   transition: all 0.3s ease;
 }
 
-.conn-item:hover {
+.media-item:hover {
   transform: translateX(5px);
   border-color: var(--accent);
   background: rgba(255, 255, 255, 0.1);
 }
 
-.conn-item:hover .conn-icon {
+.media-item:hover .media-icon {
   background: var(--accent);
   color: white;
   border-color: var(--accent);

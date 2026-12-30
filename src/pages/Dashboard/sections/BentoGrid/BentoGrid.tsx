@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ResumeCard } from '../ResumeCard/ResumeCard';
 import { EducationCard } from '../EducationCard/EducationCard';
-import { ConnectCard } from '../ConnectCard/ConnectCard';
+import { MediaCard } from '../MediaCard/MediaCard';
 import { ExperienceCard } from '../ExperienceCard/ExperienceCard';
 import { FeaturedProject } from '../FeaturedProject/FeaturedProject';
 import { CompetitionCard } from '../CompetitionCard/CompetitionCard';
@@ -40,7 +40,7 @@ export function BentoGrid() {
     >
       <ResumeCard variants={itemVariants} />
       <EducationCard variants={itemVariants} />
-      <ConnectCard variants={itemVariants} />
+      <MediaCard />
       <ExperienceCard variants={itemVariants} />
       <FeaturedProject variants={itemVariants} />
       <CompetitionCard variants={itemVariants} />

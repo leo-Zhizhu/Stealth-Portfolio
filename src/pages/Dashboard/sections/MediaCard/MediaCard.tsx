@@ -1,7 +1,6 @@
 import { Mail, Phone } from 'lucide-react';
-import { motion } from 'framer-motion';
-import bannerImg from '../../../../assets/background/banner1.jpg';
-import './ConnectCard.css';
+import bannerImg from '../../../../assets/background/banner1.webp';
+import './MediaCard.css';
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -17,11 +16,18 @@ const LinkedinIcon = ({ size = 24 }: { size?: number }) => (
   </svg>
 );
 
-export function ConnectCard({ variants }: { variants: any }) {
+const CodeforcesIcon = ({ size = 24 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <rect x="1" y="8" width="6" height="13" rx="1.5" />
+    <rect x="9" y="3" width="6" height="18" rx="1.5" />
+    <rect x="17" y="11" width="6" height="10" rx="1.5" />
+  </svg>
+);
+
+export function MediaCard() {
   return (
-    <motion.div 
-      variants={variants}
-      className="stat-card connection-card"
+    <div
+      className="stat-card media-card"
       style={{ 
         backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${bannerImg})`,
         backgroundSize: 'cover',
@@ -30,25 +36,29 @@ export function ConnectCard({ variants }: { variants: any }) {
         border: '1px solid rgba(255,255,255,0.1)'
       }}
     >
-      <h3>CONNECT</h3>
-      <div className="connection-list-vertical">
-        <a href="mailto:zhizhu0730@gmail.com" className="conn-item">
-          <div className="conn-icon"><Mail size={18} /></div>
+      <h3>MEDIA</h3>
+      <div className="media-list">
+        <a href="mailto:zhizhu0730@gmail.com" className="media-item">
+          <div className="media-icon"><Mail size={18} /></div>
           <span>zhizhu0730@gmail.com</span>
         </a>
-        <a href="tel:6073794513" className="conn-item">
-          <div className="conn-icon"><Phone size={18} /></div>
+        <a href="tel:6073794513" className="media-item">
+          <div className="media-icon"><Phone size={18} /></div>
           <span>+1 (607) 379-4513</span>
         </a>
-        <a href="https://www.linkedin.com/in/zhu-zhi-506499376/" target="_blank" rel="noopener noreferrer" className="conn-item">
-          <div className="conn-icon"><LinkedinIcon size={18} /></div>
+        <a href="https://www.linkedin.com/in/zhu-zhi-506499376/" target="_blank" rel="noopener noreferrer" className="media-item">
+          <div className="media-icon"><LinkedinIcon size={18} /></div>
           <span>LinkedIn Profile</span>
         </a>
-        <a href="https://github.com/leo-Zhizhu" target="_blank" rel="noopener noreferrer" className="conn-item">
-          <div className="conn-icon"><GithubIcon size={18} /></div>
+        <a href="https://github.com/leo-Zhizhu" target="_blank" rel="noopener noreferrer" className="media-item">
+          <div className="media-icon"><GithubIcon size={18} /></div>
           <span>@leo-Zhizhu</span>
         </a>
+        <a href="https://codeforces.com/profile/EZ4HALzzz" target="_blank" rel="noopener noreferrer" className="media-item">
+          <div className="media-icon"><CodeforcesIcon size={18} /></div>
+          <span>Codeforces: @EZ4HALzzz</span>
+        </a>
       </div>
-    </motion.div>
+    </div>
   );
 }
