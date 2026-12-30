@@ -1,0 +1,220 @@
+.jewel, .jewel > span, .jewel-disc, .jewel-disc::before, .jewel-disc::after {
+  position: absolute;
+  display: block;
+}
+
+.jewel {
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.jewel-face {
+  inset: 1px 1px 1px 39px;
+  border-radius: 10px;
+  background: url('../../assets/music/tray.svg') center / 100% 100%,
+    linear-gradient(116deg, #423f41df, #161619d9 40%, #38373bc9 75%, #151518ed);
+  backface-visibility: hidden;
+}
+
+.jewel-front {
+  transform: translateZ(10px);
+}
+
+.jewel-back {
+  transform: translateZ(-15px) rotateY(180deg);
+  background-color: #070709;
+}
+
+.jewel-disc {
+  width: 360px;
+  height: 360px;
+  top: 11px;
+  left: 20px;
+  border-radius: 50%;
+  background: #313135;
+  box-shadow: 0 0 0 1px #b3aea6, 0 0 0 2px #545251, 0 3px 7px 4px #000b;
+}
+
+.jewel-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.jewel-disc::before {
+  content: '';
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 3deg, #fff0, #fff1 7%, #0001 18%, #fff1 34%, #0001 56%, #fff2 74%, #fff0);
+  box-shadow: inset 0 0 0 1px #fff5, inset 0 0 6px #0008;
+}
+
+.jewel-disc::after {
+  content: '';
+  inset: 39%;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle, #101012 0 19%, #222125 20%, transparent 23% 36%, #050507 37% 39%,
+      #78767a 40%, #1f1f22 42% 55%, #151516 65%, #5e6062 66%, #18181c 68%, #e2ded2 70%),
+    repeating-conic-gradient(#070709 0 9deg, #86868a 10deg, #37373a 13deg, #070709 16deg 20deg);
+  box-shadow: 0 0 0 1px #151416, 0 0 0 2px #e6e3dc91, inset 1px 0 4px #fff5;
+}
+
+.jewel-spectrum {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: rotate(var(--shine, 20deg));
+  background: conic-gradient(#4a4b53, #83869a 8%, #9d9bab 10%,
+    #8ca3ac, #85b498 14%, #cbbd77 16%, #c58089 18%, #987aac 20%, #686878 22%,
+    #474650 32%, #a7a5ac 45%, #62636f 50%, #505059 56%, #78768c 61%, #ba7eaf 64%,
+    #ce8c7f 66%, #b4b471 68%, #6aaa97 70%, #728ba2 73%, #656774 80%, #4a4b53);
+}
+
+.jewel-back .jewel-disc::before {
+  z-index: 1;
+  background: repeating-radial-gradient(circle, #fff0 0 2px, #ffffff0b 2.5px 3px);
+}
+
+.jewel-spine {
+  left: 1px;
+  top: 2px;
+  height: 380px;
+  width: 38px;
+  transform: translateZ(14px);
+  backface-visibility: hidden;
+  padding: 9px 3px;
+  background: #161517;
+  color: #f1ede8;
+  border-radius: 5px 2px 2px 5px;
+  border: 1px solid #ffffffa6;
+  overflow: hidden;
+  text-align: left;
+}
+
+.jewel-spine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, #fff5, #fff0 30%, #fff1 84%, #fff5);
+  box-shadow: inset 0 0 0 2px #17161a88, inset 0 0 0 3px #fff5, inset 0 7px 0 #f9f2e255, inset 0 -6px 0 #fff4;
+}
+
+.jewel-spine img {
+  height: 74px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.jewel-spine > span {
+  position: absolute;
+  top: 89px;
+  left: 50%;
+  transform-origin: left top;
+  transform: rotate(90deg) translateY(-50%);
+  font: 600 15px/1.25 var(--sans);
+  letter-spacing: -.35px;
+  width: 276px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jewel-spine small {
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 6px;
+  color: #d3cfc8;
+}
+
+.jewel-side {
+  left: -16px;
+  width: 32px;
+  transform: rotateY(-90deg);
+}
+
+.jewel-reverse {
+  transform: translateZ(-15px) rotateY(180deg);
+}
+
+.wall-Skewed .jewel-side > *, .wall-Shelf :is(.jewel-label, .jewel-reverse) > * {
+  visibility: hidden;
+}
+
+.wall-Skewed .jewel-side, .wall-Shelf :is(.jewel-label, .jewel-reverse) {
+  background: linear-gradient(100deg, #c6c2c3, #35353b 8%, #838388 14%, #38373a 65%, #17171b 83%, #e5e5e6);
+}
+
+.jewel-edge {
+  height: 32px;
+  left: 2px;
+  right: 2px;
+  border: 1px solid #ffffff8c;
+  border-radius: 3px;
+  background:
+    linear-gradient(#fff3 3%, #22222888 6% 20%, #f0f1ff66 21%, #171819aa 28% 69%, #fff6 73%, #17171dc4 85%, #fff7),
+    linear-gradient(90deg, #bcbcc1, #312f33 4%, #89888d 9%, #58585d 55%, #b9b8bd 94%, #464548 98%, #d3d0cd);
+  backface-visibility: hidden;
+}
+
+.jewel-top {
+  top: -15px;
+  transform: rotateX(90deg);
+}
+
+.jewel-bottom {
+  bottom: -15px;
+  transform: rotateX(-90deg);
+}
+
+.jewel-right {
+  top: 176px;
+  width: 378px;
+  left: 250px;
+  transform: rotateZ(90deg) rotateX(90deg);
+}
+
+.jewel-lid {
+  inset: 0 0 0 38px;
+  overflow: hidden;
+  border-radius: 5px 11px 11px 5px;
+  border: 1px solid #dedfe4b8;
+  background:
+    linear-gradient(128deg, #ffffff30, #fff0 32%, #ffffff0d 77%, #fff0),
+    linear-gradient(70deg, #d6d1c906 65%, #fff3 98%);
+  box-shadow: inset 0 0 0 2px #0007, inset 0 0 0 3px #fff4, inset 1px 0 7px #fff4;
+  transform-origin: left center;
+  transform: translateZ(16px);
+  transition: transform .68s cubic-bezier(.3,.03,.15,1);
+}
+
+.inspect .jewel, .wall .music-object:hover .jewel {
+  pointer-events: auto;
+}
+
+.inspect .jewel-lid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, #fff1 45%, #fff3 50%, transparent 64%);
+  transform: translateX(var(--glint, 54%));
+}
+
+.jewel-lid::after {
+  content: '';
+  position: absolute;
+  inset: 7px 6px;
+  border: 1px solid #fff2;
+  border-radius: 7px;
+}
+
+.jewel-lid.is-open {
+  transform: translateZ(16px) rotateY(-176deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jewel-lid { transition: none; }
+}
