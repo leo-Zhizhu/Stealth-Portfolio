@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
+import { ExposureHeatmap } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -56,6 +57,7 @@ export function SunlightCity() {
             could compare walking distance with sun exposure without running a physics
             simulation for every route request.
           </p>
+          <ExposureHeatmap />
           <p>
             At 11 a.m. on July 1, 90% of the points were in direct sun. On December 1,
             that figure was 40%. Even on the same street at the same time, two people

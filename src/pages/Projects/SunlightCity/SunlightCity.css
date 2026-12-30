@@ -106,6 +106,62 @@
   max-width: 800px;
 }
 
+/* Figures share the inset panels and captions of the original case study. */
+.sunlight-city .diagram {
+  --ink: #30343d;
+  --coral: #da4939;
+  --gold: #f2b456;
+  --track: #ebedef;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #fcfcfc;
+  padding: clamp(1rem, 4vw, 2.75rem);
+  border-radius: 20px;
+  margin: 3rem 0;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  line-height: 1.5;
+}
+
+.sunlight-city .diagram h4 {
+  color: #111;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.sunlight-city figcaption {
+  color: #626262;
+  font-size: 0.95rem;
+  margin: 1.7rem auto 0;
+  max-width: 38rem;
+  text-align: center;
+  font-style: italic;
+}
+
+.sunlight-city .sun-heatmap {
+  width: 100%;
+  border-spacing: 4px;
+  table-layout: fixed;
+  text-align: center;
+  font-size: 0.86rem;
+}
+
+.sunlight-city .sun-heatmap th {
+  font-weight: 550;
+  color: #515151;
+}
+
+.sunlight-city .sun-heatmap :is(td, th) {
+  border-radius: 5px;
+  padding-block: 0.3rem;
+}
+
+.sunlight-city .sun-heatmap th:first-child {
+  text-align: left;
+  width: 3rem;
+}
+
 .sunlight-city p.equation {
   text-align: center;
   padding: 1.1rem;
