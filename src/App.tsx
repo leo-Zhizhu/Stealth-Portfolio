@@ -25,7 +25,7 @@ function App() {
         />
         <Route path="/education" element={<Education />} />
         <Route path="/competitions" element={<Suspense fallback={null}><Competitions /></Suspense>} />
-        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects" element={<Navigate to="/dashboard#projects" replace />} />
         <Route path="/projects/:projectId" element={<Projects />} />
         <Route path="/about" element={<About />} />
         {/* Fallback to dashboard */}

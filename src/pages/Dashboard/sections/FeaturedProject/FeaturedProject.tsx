@@ -17,6 +17,7 @@ export function FeaturedProject() {
 
   return (
     <div
+      id="projects"
       className="featured-project-card folder-layout"
       onClick={handleProjectClick}
     >
