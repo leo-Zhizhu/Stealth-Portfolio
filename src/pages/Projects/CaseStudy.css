@@ -158,6 +158,90 @@
   color: #111;
 }
 
+.case-study .side-nav {
+  position: fixed;
+  left: clamp(1rem, 3vw, 3rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+}
+
+.case-study .side-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.case-study .side-nav li a {
+  display: flex;
+  width: 2rem;
+  align-items: center;
+  text-decoration: none;
+  padding: 0.5rem;
+}
+
+.case-study .side-nav .dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: #d0d0d0;
+  border-radius: 50%;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.case-study .side-nav .nav-label {
+  margin-left: 1.15rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #1a1a1a;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.case-study .side-nav li:hover .dot,
+.case-study .side-nav li.active .dot {
+  background: #1a1a1a;
+  transform: scale(2);
+}
+
+.case-study .side-nav li.active .dot {
+  box-shadow: 0 0 12px rgba(0,0,0,0.15);
+  background: #000;
+}
+
+.case-study .side-nav a:focus-visible .nav-label,
+.case-study .side-nav li:hover .nav-label,
+.case-study .side-nav li.active .nav-label {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  background: #fff;
+}
+
+.case-study .side-nav li.active .nav-label {
+  color: #000;
+  font-weight: 800;
+}
+
+@media (max-width: 1420px) {
+  .case-study .side-nav { left: 1rem; }
+  .case-study .side-nav .nav-label { margin-left: 0.75rem; letter-spacing: 0.12em; font-size: 0.65rem; }
+}
+
+@media (max-width: 1200px), (max-height: 640px) {
+  .case-study .side-nav {
+    display: none;
+  }
+}
+
 @media (min-width: 1025px) and (max-width: 1160px) {
   .case-study .project-meta { grid-template-columns: 1fr max-content; gap: 1rem; }
 }
