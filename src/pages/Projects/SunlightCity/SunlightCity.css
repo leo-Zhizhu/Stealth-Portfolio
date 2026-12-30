@@ -201,6 +201,40 @@
   font-weight: 600;
 }
 
+.sunlight-city .chart-row {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) 5rem;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
+
+.sunlight-city .chart-row strong {
+  text-align: right;
+}
+
+.sunlight-city .chart-track {
+  position: relative;
+  background: var(--track);
+  border-radius: 4px;
+}
+
+.sunlight-city .chart-bar {
+  height: 1.2rem;
+  border-radius: inherit;
+  background: var(--ink);
+  transition: width 180ms ease-out;
+}
+
+.sunlight-city .worker-rates .chart-row:nth-of-type(2) .chart-bar {
+  background: #8d939d;
+}
+
+.sunlight-city .worker-rates .chart-row:last-of-type .chart-bar {
+  background: var(--coral);
+}
+
 .sunlight-city p.equation {
   text-align: center;
   padding: 1.1rem;

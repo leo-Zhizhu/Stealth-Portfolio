@@ -76,3 +76,32 @@ export function RoadGrid() {
     </figure>
   );
 }
+
+const points = 365133;
+const stepsPerDay = 360;
+const desktopRate = points * stepsPerDay * 12 / (6 * 3600);
+const batchedRate = desktopRate * 3;
+const workerRate = batchedRate * 1.35;
+const workerRates = [
+  ['One ray at a time', desktopRate],
+  ['Batched rays', batchedRate],
+  ['Batched by section', workerRate],
+] as const;
+
+export function WorkerRates() {
+  return (
+    <figure className="diagram worker-rates">
+      <h4>Observations per second on one worker</h4>
+      {workerRates.map(([label, rate]) => (
+        <div className="chart-row" key={label}>
+          <span>{label}</span>
+          <div className="chart-track">
+            <div className="chart-bar" style={{ width: `${100 * rate / workerRate}%` }} />
+          </div>
+          <strong>{Math.round(rate).toLocaleString('en-US')}</strong>
+        </div>
+      ))}
+      <figcaption>Batching tripled throughput. Keeping nearby rays together added another 1.35×, for a 4.05× gain per worker.</figcaption>
+    </figure>
+  );
+}

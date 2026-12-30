@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { ExposureHeatmap, RoadGrid } from './Figures';
+import { ExposureHeatmap, RoadGrid, WorkerRates } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -143,6 +143,7 @@ export function SunlightCity() {
             Processing points in order along each street kept more of the data for
             the next ray in cache.
           </p>
+          <WorkerRates />
           <h3>3.2 Keeping the Inner Loop Allocation-Free</h3>
           <p>
             I processed three hours of sunlight at a time. Across those 60 time steps,
