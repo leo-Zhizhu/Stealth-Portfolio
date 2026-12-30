@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowLeftRight, ArrowRight, Database, ListChecks } from 'lucide-react';
 
 // The 09:00–14:00 columns from docs/assets/exposure_heatmap_light.svg (12-date run).
 const exposure: [string, number[]][] = [
@@ -233,6 +234,38 @@ export function CapacityChart() {
       <figcaption>
         Losing one shard and 10% of the workers leaves {fewerWorkers} workers and {shards - 1} shards.
         The 15% slowdown applies to every stage.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ClusterDiagram() {
+  return (
+    <figure className="diagram">
+      <h4>How a task moves through the cluster</h4>
+      <div className="cluster-flow" aria-hidden="true">
+        <div className="cluster-group">
+          <ListChecks size={54} strokeWidth={1.5} />
+          <strong>1 coordinator</strong>
+        </div>
+        <div className="cluster-connection">Task leases<ArrowLeftRight />Heartbeats</div>
+        <div className="cluster-group">
+          <div className="worker-pool">
+            {Array.from({ length: 54 }, (_, i) => <span key={i} />)}
+          </div>
+          <strong>54 workers</strong>
+        </div>
+        <div className="cluster-connection">Binary COPY<ArrowRight /></div>
+        <div className="cluster-group">
+          <div className="data-shards">
+            {Array.from({ length: 9 }, (_, i) => <Database key={i} size={20} />)}
+          </div>
+          <strong>9 data shards</strong>
+        </div>
+      </div>
+      <figcaption>
+        The coordinator handles leases and heartbeats. Each of the 54 workers sends
+        observations straight to the shard that owns its section.
       </figcaption>
     </figure>
   );

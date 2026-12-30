@@ -381,3 +381,47 @@
   text-align: center;
   font-weight: 600;
 }
+
+.sunlight-city .cluster-flow {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 1rem;
+  font-size: 0.9rem;
+}
+
+.sunlight-city .cluster-group {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-template-rows: 5rem auto;
+  gap: 0.6rem;
+}
+
+.sunlight-city .worker-pool,
+.sunlight-city .data-shards {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(3, auto);
+}
+
+.sunlight-city .worker-pool {
+  grid-template-columns: repeat(9, auto);
+}
+
+.sunlight-city .worker-pool span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--coral);
+}
+
+.sunlight-city .cluster-connection {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 1fr auto 1fr;
+  font-size: 0.8rem;
+  color: #626262;
+  margin-bottom: 2rem;
+}

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { CacheLine, CapacityChart, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
+import { CacheLine, CapacityChart, ClusterDiagram, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -281,6 +281,7 @@ if (_hits[i].colliderInstanceID == 0)
             Kubernetes managed the pods. A <a href={`${repository}/blob/main/distributed/db/02_work_queue.sql`} target="_blank" rel="noreferrer">work queue</a> on the PostgreSQL coordinator decided
             which task each pod could take next.
           </p>
+          <ClusterDiagram />
           <h3>6.1 Scheduling Around the Sun</h3>
           <p>
             A 03:00–06:00 window in winter might need no rays at all. Run that same
