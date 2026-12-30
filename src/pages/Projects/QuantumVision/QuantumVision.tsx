@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-
+import preview from '../../../assets/projects/quantumvision.webp';
 
 export function QuantumVision() {
   return (
@@ -34,7 +34,7 @@ export function QuantumVision() {
           </div>
         </motion.div>
         <div className="hero-image-container">
-          <img src="/assets/projects/quantumvision.png" alt="Quantum Vision Preview" />
+          <img src={preview} alt="Quantum Vision Preview" />
         </div>
       </div>
 

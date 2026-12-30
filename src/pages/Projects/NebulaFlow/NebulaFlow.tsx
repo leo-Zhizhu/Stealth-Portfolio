@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-
+import preview from '../../../assets/projects/nebulaflow.webp';
 
 export function NebulaFlow() {
   return (
@@ -34,7 +34,7 @@ export function NebulaFlow() {
           </div>
         </motion.div>
         <div className="hero-image-container">
-          <img src="/assets/projects/nebulaflow.png" alt="Nebula Flow Preview" />
+          <img src={preview} alt="Nebula Flow Preview" />
         </div>
       </div>
 
