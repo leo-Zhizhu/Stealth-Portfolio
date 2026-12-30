@@ -134,6 +134,22 @@
   background: var(--la-accent);
   margin-top: -6px;
 }
+@container (max-width: 835px) {
+  .bev-block { grid-template-columns: 1fr 1.25fr 1fr; }
+  .bev-block strong { grid-column: 1/-1; }
+  .bev-route { font-size: clamp(10px, 2.3cqw, 14px); padding: .7rem; }
+}
+@container (max-width: 600px) {
+  .bev-bags, .bev-block { padding: .9rem .55rem; font-size: clamp(9px, 3cqw, 12px); }
+  .bev-route { grid-template-columns: 1fr 1.3fr 1.3fr .7fr; padding: .55rem .15rem; gap: 3.6%; }
+  .bev-route strong { grid-column: 1/-1; padding-bottom: .4rem; }
+  .bev-route span, .bev-route b { padding-block: .7rem; }
+  .bev .la-lanes button { gap: .45rem; }
+  .bev .la-lanes button > span:last-child { min-width: 6ch; }
+  .bev .la-scene .la-node-label, .bev .la-scene .la-note { font-size: 21px; }
+  .bev .la-steps button { overflow-wrap: normal; }
+  .bev .la-steps:has(:nth-child(6)) button { font-size: clamp(9px, 2.9cqw, 12px); }
+}
 .bev-route small { display: block; font-size: .92em; line-height: 1; margin-bottom: .6rem; }
 .bev-route span small { color: var(--la-muted); }
 .bev-route span:nth-child(3)::after { content: '·'; font-size: 1.3em; }
