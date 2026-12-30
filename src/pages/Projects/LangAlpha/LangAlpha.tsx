@@ -5,6 +5,7 @@ import { ProjectHero, SectionNav } from '../CaseStudy';
 import homepage from '../../../assets/projects/langalpha-home.webp';
 import { study } from './study';
 import { DataFlow, Sandbox, SystemMap } from './Research';
+import { Memory } from './Continuity';
 import './LangAlpha.css';
 
 const repository = 'https://github.com/ginlix-ai/LangAlpha';
@@ -13,6 +14,7 @@ const sections = [
   { id: 'intro', label: 'Intro' },
   { id: 'agents', label: 'Sandbox' },
   { id: 'data', label: 'Data & tools' },
+  { id: 'memory', label: 'Memory' },
 ];
 
 function Evidence({ links }: { links: Record<string, string> }) {
@@ -205,6 +207,47 @@ export function LangAlpha() {
             'Tool calling': 'README.md#programmatic-tool-calling',
             'Data contract': 'mcp_servers/AGENT_CONTRACT.md',
             'Unit conversion tests': 'tests/unit/mcp_servers/test_market_units.py',
+          }} />
+        </section>
+
+        <section id="memory" className="section-box">
+          <h2>4. What survives the next turn?</h2>
+          <p>
+            You come back a week later and ask, “Use the same rule, but give me a percentage
+            too.” Three pieces of information have to survive. The price file holds the
+            evidence. A workspace note records what counted as a fill. Your reporting preference
+            can follow you to other studies through user memory.
+          </p>
+          <p>
+            A <strong>context window</strong> is the amount of text the model can read at
+            once. LangAlpha has to decide what to put in that space each time it calls
+            the model. It starts with a snapshot of the workspace and preferences, called the
+            baseline, then adds recent conversation and tool results.
+          </p>
+          <p>
+            Start with <strong>Freeze</strong> and follow the stack up. Watch where the request
+            for percentages goes, then switch the transcript to <strong>Unavailable</strong> to
+            see what the agent can safely leave out.
+          </p>
+          <Memory sample={sample} />
+          <h3>Why keep the old instruction around?</h3>
+          <p>
+            A model provider can reuse work from an earlier request when the next one begins
+            with exactly the same text. Editing a preference near the top can force it to
+            process everything after that edit again. Appending “show percentages too” lets
+            the agent follow the new instruction while the beginning stays unchanged.
+          </p>
+          <p>
+            Eventually the history gets too long. LangAlpha summarizes older exchanges and
+            can fold the change into a fresh baseline. But what if it couldn’t read the user’s
+            preferences during that rebuild? Deleting the update would silently lose the
+            request. A regression test checks that the update stays active until the new
+            baseline actually includes it.
+          </p>
+          <Evidence links={{
+            'Context assembly': 'src/harness/agent/middleware/runtime_context/baseline.py',
+            'Baseline tests': 'tests/unit/middleware/test_baseline_context.py',
+            'Transcript tests': 'tests/unit/middleware/compaction/test_offload_view.py',
           }} />
         </section>
       </div>
