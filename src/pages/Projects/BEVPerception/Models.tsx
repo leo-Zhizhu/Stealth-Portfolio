@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Grid2X2, TextCursorInput } from 'lucide-react';
-import { Module, Plate, Scene, Switch, Target, Trace, Wire } from '../LangAlpha/Trace';
+import { Binary, Combine, Focus, Grid2X2, Network, TextCursorInput } from 'lucide-react';
+import { Chip, Module, Plate, Scene, Switch, Target, Trace, Wire } from '../LangAlpha/Trace';
 
 const accent = 'var(--la-accent)';
 const ink = 'var(--la-text)';
@@ -240,6 +240,86 @@ export function Teacher() {
             <span>Layer norm</span><span>Feed-forward</span><b>+ input</b>
           </div>
         </>
+      )}
+    </Trace>
+  );
+}
+
+export function Heads() {
+  const [selection, setSelection] = useState(0);
+  const trunk = selection === 1;
+  const word = trunk ? 'trunk' : 'canopy';
+  return (
+    <Trace name="Task heads" controls={<Switch label="Supervise a voxel" options={['Canopy', 'Trunk']}
+      value={selection} onChange={setSelection} step={2} />} steps={[
+      {
+        name: 'Share', title: 'Compute the orchard once',
+        detail: 'All three branches read the same volume. Each cell holds a compact description. A head is a small set of layers that turns those shared clues into the answer to one question.',
+        output: 'BEV student\nShared features',
+      },
+      {
+        name: 'Space', title: 'Where is there evidence of a surface?',
+        detail: 'A pointwise layer gives an occupancy score at each location. Binary cross-entropy penalizes confident mistakes against reference geometry. A visibility mask excludes unknown space, so the student never learns that hidden means empty.',
+        output: 'Pointwise layer\nOccupancy probability',
+      },
+      {
+        name: 'Patch', title: `Where does the ${word} appear in the image?`,
+        detail: `Project the center of each visible, occupied reference cell into the teacher’s patch grid. Interpolate between nearby patch vectors to sample the same place. This pairs the ${word} in 3D with its appearance in the picture.`,
+        output: 'Reference geometry\n→ image coordinates',
+      },
+      {
+        name: 'Local', title: 'Teach one voxel at a time',
+        detail: 'A linear layer with a bias converts each selected feature to the teacher’s vector size. Normalize both vectors and penalize the angle between them with a cosine loss. The teacher stays fixed as the student learns.',
+        output: 'Linear projection\n→ unit vector',
+      },
+      {
+        name: 'Scene', title: 'Teach one summary per view',
+        detail: 'Learned attention weights pool evidence from occupied cells. A small feed-forward network turns the result into a scene vector. Contrastive training rewards matching the paired image summary ahead of summaries from other frames, in both directions.',
+        output: 'Attention pooling\n→ scene vector',
+      },
+    ]}>
+      {() => (
+        <Scene height={460} label="A shared feature volume feeds an occupancy predictor, a local feature projector and an attention-pooled scene head">
+          <Wire step={1} d="M161 236 L249 188 V79 H394" />
+          <Wire step={3} d="M169 246H317 M383 227H470" />
+          <Wire step={4} d="M163 263 L249 310 V378 H515" />
+          <rect x="600" y="12" width="188" height="433" fill="var(--la-surface)" stroke="var(--la-muted)"
+            strokeDasharray="4 5" fillOpacity=".4" rx="10" />
+          {[79, 227, 378].map((y, i) => (
+            <g key={y} transform={`translate(0 ${y})`}>
+              <path className="la-guide" d={`M${[475, 570, 555][i]} 0H635`} />
+              <text x={[536, 586, 579][i]} y="6" className="la-node-label">↔</text>
+            </g>
+          ))}
+          <Target x={121} y={245} step={0} label="Shared voxel features">
+            <Plate size={96} depth={22} face="Shared" badge="BEV" />
+            <TreeVolume hot={trunk ? 'trunk' : 'canopy'} />
+            <text className="la-node-label" y="112">One volume</text>
+          </Target>
+          <Module x={413} y={66} icon={Binary} step={1} label="Occupancy" size={60} />
+          <Target step={1} label="Reference geometry" x={694} y={75}>
+            <Plate size={68} depth={10}><FeatureGrid r={55} /></Plate>
+            <text className="la-node-label" y="69">Reference</text>
+          </Target>
+          <Target step={3} x={345} y={222} label="Linear voxel head">
+            <Chip icon={Focus} ink size={59} />
+            <text className="la-node-label" y="81">Linear</text>
+          </Target>
+          <Target step={2} x={696} y={223} label="Match the teacher's image patch">
+            <g transform="scale(.81)"><CameraFrame trunk={trunk} /></g>
+            <text className="la-node-label" y="80">Teacher patch</text>
+          </Target>
+          <Target step={3} x={518} y={227} label="Predicted local embedding">
+            <Vector x={0} y={0} seed={trunk ? 3 : 2} />
+            <text className="la-node-label" y="77">Prediction</text>
+          </Target>
+          <Module step={4} x={344} y={359} size={49} icon={Combine} label="Pool" />
+          <Module step={4} x={515} y={350} size={49} icon={Network} layers={2} label="Project" />
+          <Target step={4} x={690} y={373} label="Whole scene embedding">
+            <Vector x={0} y={0} seed={1} />
+            <text className="la-node-label" y="57">Teacher scene</text>
+          </Target>
+        </Scene>
       )}
     </Trace>
   );
