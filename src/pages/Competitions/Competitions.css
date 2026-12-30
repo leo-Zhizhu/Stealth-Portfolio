@@ -1,82 +1,405 @@
-.competitions-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  max-width: 1000px;
-  margin: 0 auto;
-  position: relative;
+.main-content:has(.competitions-page) {
+  padding: 0;
+  height: 100dvh;
 }
 
-.back-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: none;
-  border: none;
-  color: var(--text);
-  cursor: pointer;
-  padding: 0.5rem 0;
-  font-weight: 500;
-  font-size: 0.95rem;
-  margin-bottom: 2rem;
-  transition: color 0.2s ease;
-  width: fit-content;
+.competitions-page {
+  width: min(100%, 1640px);
+  height: 100%;
+  min-height: 34rem;
+  margin: auto;
+  display: grid;
+  grid-template: auto 1fr / 100%;
+  padding-bottom: 10vh;
 }
 
-.back-btn:hover {
-  color: var(--accent);
-}
-
-.competitions-background-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-image: url('/citymaps/houston_contrast.svg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: var(--bg);
-  opacity: 0.4;
-  pointer-events: none;
-  z-index: -1;
-  filter: grayscale(100%) contrast(1.2) brightness(0.9);
-  animation: bgFadeIn 1.2s ease-out;
-}
-
-@media (prefers-color-scheme: dark) {
-  .competitions-background-overlay {
-    opacity: 0.45;
-    filter: grayscale(100%) invert(1) contrast(1.3) brightness(1.1);
-  }
-}
-
-@keyframes bgFadeIn {
-  from { opacity: 0; }
-}
-
-.competitions-header {
-  margin-bottom: 3.5rem;
+.competitions-heading {
+  padding-top: clamp(0.75rem, 5vh, 3rem);
   text-align: center;
 }
 
-.competitions-header h1 {
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
+.competitions-heading h1 {
+  position: absolute;
+  top: 0.75rem;
+  left: 4rem;
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+  line-height: 44px;
+}
+
+.competition-views {
+  display: flex;
+  justify-content: center;
+}
+
+.competition-views button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 1.8rem;
+  height: 2.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
   color: var(--text-h);
 }
 
-.competitions-header p {
-  color: var(--text);
-  font-size: 1.2rem;
-  opacity: 0.8;
-  max-width: 600px;
-  margin: 0 auto;
+.competition-views button::after {
+  content: '';
+  background: currentColor;
+  height: 6px;
+  width: 6px;
+  opacity: 0.22;
+  border-radius: 4px;
+  transition: width 240ms ease-out, opacity 240ms;
 }
 
-@media (max-width: 768px) {
-  .competitions-header h1 {
-    font-size: 2.5rem;
+.competition-views button:hover::after { opacity: 0.65; }
+.competition-views button[aria-pressed="true"]::after { width: 21px; opacity: 1; }
+.competition-views button:focus-visible { outline: none; }
+.competition-views button:focus-visible::after {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.competition-caption {
+  grid-area: 2 / 1;
+  position: relative;
+  align-self: center;
+  width: 20.5%;
+  max-width: 19rem;
+  margin-left: 4rem;
+}
+
+.competition-caption article {
+  animation: competition-reveal 280ms ease-out;
+}
+
+.competition-meta {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.competition-meta span { margin: 0 0.3em; }
+
+.competition-caption h2 {
+  margin: 0.65rem 0 0;
+  font-size: clamp(1.6rem, 2.35vw, 2.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.competition-caption p {
+  margin: 1rem 0 0;
+  font-size: clamp(0.925rem, 1.1vw, 1rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.competition-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+  margin-top: 0.75rem;
+}
+
+.competition-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.75rem;
+  color: var(--text-h);
+  font-weight: 550;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 160ms;
+}
+
+.competition-links a:hover { color: var(--accent); }
+.competition-links a:focus-visible { outline: 2px solid var(--accent); }
+
+.competition-globe {
+  grid-area: 2 / 1;
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+  color: var(--text-h);
+  touch-action: pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  animation: competition-fade 300ms ease-out;
+}
+
+.competition-globe[data-arc] { touch-action: pan-y pinch-zoom; }
+.competition-globe[data-dragging],
+.competition-globe[data-dragging] * { cursor: grabbing; }
+
+.competition-globe canvas,
+.competition-city,
+.competition-place {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.competition-globe canvas { pointer-events: none; }
+
+.competition-city {
+  font-size: clamp(1rem, 1.36vw, 1.3rem);
+  letter-spacing: -0.015em;
+  line-height: 2.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transform-origin: left center;
+  transition: color 160ms;
+}
+
+.competition-globe[data-arc] .competition-city { transform-origin: center; }
+.competition-city::before,
+.competition-city::after {
+  position: absolute;
+  top: 0;
+  color: var(--text);
+  opacity: var(--bracket);
+}
+
+.competition-city::before { content: '['; right: calc(100% + 0.6em); }
+.competition-city::after { content: ']'; left: calc(100% + 0.6em); }
+
+@media (hover: hover) {
+  .competition-globe:not([data-dragging]) .competition-city[aria-selected="false"]:hover {
+    opacity: 0.8 !important;
+  }
+}
+
+.competition-globe:focus-visible .competition-city[aria-selected="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+  text-decoration-color: var(--accent);
+}
+
+.competition-place {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.competition-place::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  background: var(--text-h);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--bg);
+  transition: transform 180ms ease;
+}
+
+.competition-place:hover::before { transform: scale(1.6); }
+
+.competition-globe[data-resting] .competition-place {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 240ms 120ms;
+}
+
+/* The point stays on the selected coordinate as the stem and hollow head rise. */
+.competition-pin {
+  position: absolute;
+  top: var(--pin-y);
+  left: var(--pin-x);
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg));
+}
+
+.competition-pin::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -1.25px;
+  width: 2.5px;
+  height: 24px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  transform-origin: center bottom;
+}
+
+.competition-pin span {
+  position: absolute;
+  bottom: 22px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border: 2.5px solid var(--accent);
+  border-radius: 50%;
+}
+
+.competition-pin::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.competition-globe[data-resting] .competition-pin { opacity: 1; }
+.competition-globe[data-resting] .competition-pin::before { animation: competition-stem 320ms ease-out both; }
+.competition-globe[data-resting] .competition-pin span { animation: competition-head 480ms 120ms ease-out both; }
+.competition-globe[data-resting] .competition-pin::after { animation: competition-wave 2.4s 300ms ease-out infinite; }
+
+@keyframes competition-fade { from { opacity: 0; } }
+@keyframes competition-reveal { from { opacity: 0; transform: translateY(5px); } }
+@keyframes competition-stem { from { transform: scaleY(0); } }
+@keyframes competition-head {
+  0% { opacity: 0; transform: translateY(6px) scale(0.3); }
+  50% { opacity: 1; transform: scale(1.12); }
+  75% { transform: scale(0.97); }
+}
+@keyframes competition-wave {
+  from { opacity: 0.8; transform: scale(0.3); }
+  75%, 100% { opacity: 0; transform: scale(1.5); }
+}
+
+.competitions-page[data-layout="horizon"] {
+  grid-template-rows: auto auto 1fr;
+  min-height: 39rem;
+  padding-bottom: 0;
+}
+
+.competitions-page[data-layout="horizon"] .competition-globe { grid-row: 3; }
+
+.competitions-page[data-layout="horizon"] .competition-caption {
+  display: grid;
+  align-items: center;
+  width: min(90%, 42rem);
+  max-width: none;
+  margin: 0 auto;
+  min-height: 12rem;
+  text-align: center;
+}
+
+.competitions-page[data-layout="horizon"] .competition-links { justify-content: center; }
+.competitions-page[data-layout="horizon"] .competition-caption h2 { font-size: 1.75rem; }
+.competitions-page[data-layout="horizon"] .competition-caption p { margin-top: 0.6rem; }
+
+@media (max-width: 1023px) {
+  .competitions-page {
+    grid-template-rows: auto 1fr auto;
+    min-height: 41rem;
+    padding-bottom: 0;
+  }
+  .competition-caption {
+    grid-row: 3;
+    width: min(90%, 32rem);
+    max-width: none;
+    margin: 1rem auto 0;
+    min-height: 13rem;
+    text-align: center;
+  }
+  .competition-links { justify-content: center; }
+  .competitions-page[data-layout="horizon"] .competition-caption { grid-row: 2; }
+}
+
+@media (max-width: 679px) {
+  .competitions-heading { padding-top: 1.15rem; }
+  .competitions-heading h1 { position: static; font-size: 1.65rem; line-height: 1.2; }
+  .competition-views { margin-top: 0.1rem; }
+  .competition-views button { width: 2.3rem; }
+  .competition-city { font-size: 0.9rem; line-height: 3; }
+  .competition-caption,
+  .competitions-page[data-layout="horizon"] .competition-caption {
+    width: min(88%, 28rem);
+    min-height: 15rem;
+  }
+  .competition-caption h2,
+  .competitions-page[data-layout="horizon"] .competition-caption h2 {
+    font-size: 1.5rem;
+    margin-top: 0.4rem;
+  }
+  .competition-caption p { margin-top: 0.65rem; }
+  .competition-links { margin-top: 0.45rem; }
+  .competition-meta { font-size: 0.7rem; }
+  .competition-pin { transform: scale(0.78); }
+}
+
+@media (max-width: 679px) and (max-height: 720px) {
+  .competitions-page,
+  .competitions-page[data-layout="horizon"] { min-height: 34rem; }
+  .competitions-heading { padding: 0.75rem 0.75rem 0; }
+  .competitions-heading h1 { position: absolute; font-size: 1.1rem; line-height: 44px; }
+  .competition-views { justify-content: flex-end; margin: 0; }
+  .competition-caption,
+  .competitions-page[data-layout="horizon"] .competition-caption {
+    min-height: 12rem;
+    margin-top: 0.5rem;
+  }
+  .competition-caption h2,
+  .competitions-page[data-layout="horizon"] .competition-caption h2 { font-size: 1.25rem; }
+  .competition-caption p { font-size: 0.86rem; line-height: 1.4; }
+  .competition-links { margin-top: 0; }
+}
+
+/* A landscape phone has room for the caption beside either view. */
+@media (min-width: 600px) and (max-height: 655px) {
+  .competitions-page,
+  .competitions-page[data-layout="horizon"] {
+    grid-template-rows: auto 1fr;
+    min-height: 20rem;
+    padding: 0;
+  }
+  .competitions-heading { padding: 0.75rem 0 0; }
+  .competitions-heading h1 { font-size: 1.1rem; }
+  .competition-views { justify-content: center; }
+  .competitions-page[data-layout="horizon"] .competition-globe {
+    grid-row: 2;
+    margin-left: 31%;
+  }
+  .competition-caption,
+  .competitions-page[data-layout="horizon"] .competition-caption {
+    grid-row: 2;
+    width: 26%;
+    min-height: 0;
+    text-align: left;
+    margin: 0 0 0 3.5%;
+  }
+  .competition-caption h2,
+  .competitions-page[data-layout="horizon"] .competition-caption h2 {
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    margin-top: 0.4rem;
+  }
+  .competition-caption p { margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.4; }
+  .competition-links,
+  .competitions-page[data-layout="horizon"] .competition-links {
+    justify-content: flex-start;
+    column-gap: 0.7rem;
+    margin-top: 0.2rem;
+  }
+  .competition-meta { font-size: 0.65rem; letter-spacing: 0.035em; }
+  .competition-meta span { margin: 0; }
+  .competition-links a { font-size: 0.79rem; min-height: 2rem; }
+  .competition-city { font-size: 0.875rem; line-height: 2; }
+  .competition-pin { transform: scale(0.72); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .competitions-page *,
+  .competitions-page *::after,
+  .competitions-page *::before {
+    animation: none !important;
+    transition: none !important;
   }
 }
