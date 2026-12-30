@@ -113,7 +113,11 @@ export function Trace({ name, steps, children, controls }: TraceProps) {
 }
 
 export function Switch({ label, options, value, onChange, step }: {
-  label: string; options: string[]; value: number; onChange: (index: number) => void; step: number;
+  label: string;
+  options: string[];
+  value: number;
+  onChange: (index: number) => void;
+  step: number | ((option: number) => number);
 }) {
   const { select } = useContext(TraceContext)!;
   return (
@@ -122,7 +126,7 @@ export function Switch({ label, options, value, onChange, step }: {
       {options.map((option, i) => (
         <button key={option} type="button" aria-pressed={i === value} onClick={() => {
           onChange(i);
-          select(step);
+          select(typeof step === 'function' ? step(i) : step);
         }}>{option}</button>
       ))}
     </div>
