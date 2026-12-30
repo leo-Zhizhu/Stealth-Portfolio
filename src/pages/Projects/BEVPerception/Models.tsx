@@ -324,3 +324,61 @@ export function Heads() {
     </Trace>
   );
 }
+
+export function Gathering() {
+  const [order, setOrder] = useState(1);
+  const sparse = order === 1;
+  const cells = Array.from({ length: 12 }, (_, i) => i);
+  const occupied = [1, 5, 6, 9];
+  const work = sparse ? occupied : cells;
+  const row = (count: number, i: number) => 183 + (i - (count - 1) / 2) * 21;
+  return (
+    <Trace name="Training memory" controls={<Switch label="Order of operations"
+      options={['Expand first', 'Select first']} value={order} onChange={setOrder} step={1} />} steps={[
+      {
+        name: 'Mask', title: 'Pick the cells with a teacher target',
+        detail: 'Each short strip represents the features of one cell in a slice of the map. The orange marks come from the reference geometry. Only those cells have a surface we can match to an image patch.',
+        output: 'Orange = visible surface\nGray = no target',
+      },
+      {
+        name: 'Project', title: sparse ? 'Expand just the selected rows' : 'Expand every row, even the unused ones',
+        detail: sparse ? 'Collect the marked cells first. The same linear layer now runs on a much shorter list. The empty slots in the middle show the temporary storage we avoid allocating.' :
+          'The middle column stores a long vector for every cell. Most of these never reach a comparison with the teacher. Try Select first to skip this work.',
+        output: sparse ? 'Compact temporary array' : 'Dense temporary array',
+      },
+      {
+        name: 'Check', title: 'Compare the same four predictions',
+        detail: 'Both orders produce exactly the same rows on the right. Each calculation reads one cell independently. The size of the intermediate array changes, but the training examples stay the same.',
+        output: 'Same selected features\nSame training loss',
+      },
+    ]}>
+      {() => (
+        <Scene height={358} label="Only orange input rows have patch targets. Selecting them before expansion shrinks the temporary feature array.">
+          <rect x="285" y="52" width="230" height="262" className="la-guide" rx="6" />
+          {work.map((cell, i) => <Wire key={cell} step={1}
+            d={`M153 ${row(cells.length, cell)}L313 ${row(work.length, i)}`} />)}
+          {occupied.map((cell, i) => <Wire key={cell} step={2}
+            d={`M487 ${row(work.length, work.indexOf(cell))}L608 ${row(occupied.length, i)}`} />)}
+          {[cells, work, occupied].map((column, step) => {
+            const name = ['Cell features', 'Temporary array', 'Predictions'][step];
+            return <Target key={name} step={step} label={name} x={[109, 400, 695][step]} y={0}>
+              <text className="la-node-label" y="34">{name}</text>
+              {column.map((cell, i) => {
+                const on = occupied.includes(cell);
+                const width = step === 0 ? 90 : 174;
+                return <g key={cell} transform={`translate(${-width / 2} ${row(column.length, i) - 8})`}>
+                  <rect width={width} height="16" fill="var(--la-surface)" stroke={on ? accent : 'var(--la-line)'} />
+                  {Array.from({ length: step === 0 ? 5 : 16 }, (_, j) => {
+                    const dx = width / (step === 0 ? 5 : 16);
+                    return <rect key={j} x={dx * j + 1} y="1" width={dx - 2} height="14" fill={on ? accent : ink}
+                      opacity={.1 + ((cell * 7 + j * 5) % 13) / (on ? 15 : 45)} />;
+                  })}
+                </g>;
+              })}
+            </Target>;
+          })}
+        </Scene>
+      )}
+    </Trace>
+  );
+}
