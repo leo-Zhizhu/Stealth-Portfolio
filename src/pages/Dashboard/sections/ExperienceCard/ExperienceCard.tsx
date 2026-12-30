@@ -1,14 +1,16 @@
 import { Briefcase } from 'lucide-react';
 import { motion } from 'framer-motion';
-import banner2Img from '../../../../assets/background/banner2.jpg';
+import banner2Img from '../../../../assets/background/banner2.webp';
 import './ExperienceCard.css';
 
 const experiences = [
-  { role: 'ML Engineer Intern', company: 'Bonsai Robotics', date: 'June 2026 - Sept 2026' },
-  { role: 'Software Engineer', company: 'Ginlix AI', date: 'Nov 2025 - Present' },
-  { role: 'Software Subteam Member', company: 'CUAUV', date: 'Oct 2025 - Present' },
-  { role: 'Software Mentor', company: 'FRC 8015', date: 'Sept 2024 - Aug 2025' },
-  { role: 'Team Captain & Lead Programmer', company: 'FRC 8015', date: 'May 2023 - Sept 2024' },
+  { role: 'Full Stack Software Engineer Intern', company: 'ByteDance', date: 'Feb 2027 – Apr 2027' },
+  { role: 'Machine Learning Engineering Intern', company: 'Bonsai Robotics', date: 'Jun 2026 – Aug 2026' },
+  { role: 'Simulation Infrastructure Lead', company: 'Cornell Ezra Systems', date: 'Jan 2026 – May 2026' },
+  { role: 'Full Stack Software Engineer', company: 'Ginlix AI', date: 'Dec 2025 – May 2026' },
+  { role: 'Software Subteam Member', company: 'CUAUV', date: 'Oct 2025 – Present' },
+  { role: 'Software Mentor', company: 'FRC 8015', date: 'Sept 2024 – Aug 2025' },
+  { role: 'Team Captain & Lead Programmer', company: 'FRC 8015', date: 'May 2023 – Sept 2024' },
 ];
 
 export function ExperienceCard({ variants }: { variants: any }) {
