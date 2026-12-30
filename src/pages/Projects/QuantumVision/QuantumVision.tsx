@@ -1,10 +1,7 @@
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import './QuantumVision.css';
+
 
 export function QuantumVision() {
-  const navigate = useNavigate();
-
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -19,9 +16,6 @@ export function QuantumVision() {
           transition={{ delay: 0.2 }}
           className="hero-content"
         >
-          <button className="back-button" onClick={() => navigate('/dashboard')}>
-            ← Back to Dashboard
-          </button>
           <h1>Quantum Vision</h1>
           <p className="lead">AI-powered medical imaging diagnostics</p>
           <div className="project-meta">

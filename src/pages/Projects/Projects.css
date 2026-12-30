@@ -14,29 +14,14 @@
   background: linear-gradient(to bottom, #111 0%, #0a0a0a 100%);
 }
 
-.hero-content {
+.project-hero .hero-content {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.back-button {
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.9rem;
-  cursor: pointer;
-  padding: 0;
-  width: fit-content;
-  transition: color 0.3s ease;
-  margin-bottom: 1rem;
-}
-
-.back-button:hover {
-  color: #fff;
-}
-
-.hero-content h1 {
+.project-hero .hero-content h1 {
+  color: inherit;
   font-size: 4rem;
   font-weight: 900;
   margin: 0;
@@ -51,6 +36,7 @@
 
 .project-meta {
   display: flex;
+  flex-wrap: wrap;
   gap: 3rem;
   margin-top: 2rem;
 }
@@ -96,7 +82,8 @@
   padding: 4rem 5%;
 }
 
-.overview h2, .key-features h2 {
+.overview h2 {
+  color: inherit;
   font-size: 2rem;
   margin-bottom: 2rem;
   font-weight: 800;
@@ -109,69 +96,13 @@
   max-width: 800px;
 }
 
-.key-features {
-  margin-top: 6rem;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-}
-
-.feature-card {
-  padding: 2.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.feature-card:hover {
-  background: rgba(255, 255, 255, 0.05);
-  transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.feature-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-  color: #fff;
-}
-
-.feature-card p {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1.5;
-}
-
-.visuals {
-  margin-top: 6rem;
-}
-
-.visual-placeholder {
-  width: 100%;
-  height: 400px;
-  background: #111;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px dashed rgba(255, 255, 255, 0.1);
-}
-
-.visual-placeholder p {
-  color: rgba(255, 255, 255, 0.3);
-  font-weight: 600;
-}
-
 @media (max-width: 1024px) {
   .project-hero {
-    grid-template-columns: 1fr;
-    padding-top: 6rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 3rem;
   }
   
-  .hero-content h1 {
-    font-size: 3rem;
+  .project-hero .hero-content h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
   }
 }

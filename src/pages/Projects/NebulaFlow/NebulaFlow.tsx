@@ -1,10 +1,7 @@
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import './NebulaFlow.css';
+
 
 export function NebulaFlow() {
-  const navigate = useNavigate();
-
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -19,9 +16,6 @@ export function NebulaFlow() {
           transition={{ delay: 0.2 }}
           className="hero-content"
         >
-          <button className="back-button" onClick={() => navigate('/dashboard')}>
-            ← Back to Dashboard
-          </button>
           <h1>Nebula Flow</h1>
           <p className="lead">Distributed stream processing engine</p>
           <div className="project-meta">

@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
+import './Projects.css';
 import { SunlightCity } from './SunlightCity/SunlightCity';
 import { NebulaFlow } from './NebulaFlow/NebulaFlow';
 import { QuantumVision } from './QuantumVision/QuantumVision';
