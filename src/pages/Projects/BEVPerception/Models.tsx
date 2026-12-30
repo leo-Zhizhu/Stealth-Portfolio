@@ -1,0 +1,152 @@
+import { useState } from 'react';
+import { Plate, Scene, Switch, Target, Trace, Wire } from '../LangAlpha/Trace';
+
+const accent = 'var(--la-accent)';
+const ink = 'var(--la-text)';
+
+// All the diagrams use a hand-drawn orchard. The picked tile follows the same
+// tree through the feature maps, the depth ray and the top-down map.
+function CameraFrame({ far = false, trunk = false }: { far?: boolean; trunk?: boolean }) {
+  return (
+    <g stroke="var(--la-edge)" strokeWidth="1.3" strokeLinejoin="round">
+      <rect x="-81" y="-54" width="162" height="108" rx="4" fill="var(--la-surface)" />
+      <path d="M-80 13H80V53H-80Z" fill="var(--la-left)" stroke="none" />
+      <path d="M-62 53L-4 12H5L62 53" fill="var(--la-surface)" />
+      {[-1, 1].map(side => [2, 1, 0].map(i => (
+        <g key={side * (i + 1)} transform={`translate(${side * [54, 27, 12][i]} ${[32, 21, 15][i]}) scale(${[1, .55, .24][i]})`}>
+          <path d="M-3 0V-37H3V0Z" fill="var(--la-muted)" />
+          <path d="M-23 -31L-21 -56L-9 -73L6 -71L22 -58L24 -36L7 -24L-11 -23Z" fill="var(--la-right)" />
+          <path d="M-14 -44L-6 -58L11 -64L21 -52L15 -35L1 -29Z" fill="var(--la-lid)" />
+        </g>
+      )))}
+      {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M${18 * i - 63} -54v108`} opacity=".26" />)}
+      {Array.from({ length: 5 }, (_, i) => <path key={i} d={`M-81 ${18 * i - 36}h162`} opacity=".26" />)}
+      <rect x={far ? 18 : 45} y={trunk ? 12 : far ? -12 : -36} width={far ? 14 : 18} height={far ? 14 : 18}
+        fill={accent} fillOpacity=".42" stroke={accent} strokeWidth="2.5" />
+    </g>
+  );
+}
+
+function FeatureGrid({ r, hot = 17 }: { r: number; hot?: number }) {
+  const size = r / 7;
+  return (
+    <g transform="matrix(1 .55 -1 .55 0 0)">
+      {Array.from({ length: 49 }, (_, i) => (
+        <rect key={i} x={size * (i % 7 - 3.5)} y={size * (Math.floor(i / 7) - 3.5)}
+          width={size - 1} height={size - 1} fill={i === hot ? accent : 'var(--la-mark)'}
+          opacity={i === hot ? 1 : .07 + ((i * 17) % 13) / 52} />
+      ))}
+    </g>
+  );
+}
+
+function TreeVolume({ hot = 'all' }: { hot?: 'all' | 'trunk' | 'canopy' }) {
+  // Project the visible sides of each occupied cell in depth order.
+  const cubes = [];
+  for (let z = 0; z < 7; z++) {
+    for (let row = -2; row <= 2; row++) {
+      for (let col = -2; col <= 2; col++) {
+        if (row * row + col * col > (z < 3 ? 0 : z === 6 ? 1 : z === 3 ? 2 : 4)) continue;
+        const active = hot === 'all' ? row === 1 && col === 1 && z === 5 : hot === 'canopy' ? z >= 3 : z < 3;
+        cubes.push(
+          <g key={`${row} ${col} ${z}`} transform={`translate(${(col - row) * 12} ${(row + col) * 6.6 - z * 13})`}
+            fill={active ? accent : 'var(--la-lid)'} stroke={active ? 'var(--la-hot)' : 'var(--la-edge)'} strokeWidth=".85">
+            <path d="M-12 0L0 -6.6L12 0V13L0 19.6L-12 13Z" />
+            <path d="M-12 0L0 6.6L12 0V13L0 19.6L-12 13Z" fill={ink} fillOpacity=".12" />
+            <path d="M0 6.6L12 0V13L0 19.6Z" fill={ink} fillOpacity=".15" />
+          </g>
+        );
+      }
+    }
+  }
+  return <g transform="translate(0 -19)">{cubes}</g>;
+}
+
+export function Backbone() {
+  const [distance, setDistance] = useState(0);
+  const far = distance === 1;
+  const weights = far ? [.05, .1, .22, .96, .44] : [.18, .95, .51, .17, .06];
+  return (
+    <Trace name="BEV backbone" controls={
+      <Switch label="Follow a camera patch" options={['Near tree', 'Far tree']} value={distance} onChange={setDistance} step={2} />
+    } steps={[
+      {
+        name: 'Camera', title: 'Start in the camera’s coordinates',
+        detail: 'The orange square picks out a few leaves. Its position tells us which way to look from the camera. Several trees at different distances could put leaves in that same square.',
+        output: 'Input\nCamera images',
+      },
+      {
+        name: 'Encode', title: 'Turn pixels into visual clues',
+        detail: 'A convolution slides a small filter over the image. Early filters pick up edges and color. Later layers combine them into patterns like foliage. Combining fine and coarse maps preserves detail while adding context.',
+        output: '2D convolutions\nMulti-scale features',
+      },
+      {
+        name: 'Lift', title: 'Spread the evidence along a ray',
+        detail: `A depth layer assigns a weight to each possible distance. Multiply the patch features by each weight. The ${far ? 'farther' : 'nearer'} slice now carries the strongest signal, but the adjacent slices still get a share.`,
+        output: 'Depth distribution\n× patch features',
+      },
+      {
+        name: 'Splat', title: 'Put all the views on one grid',
+        detail: 'Camera calibration tells us where the lens sits and which way it points. It lets us place each weighted sample in robot coordinates. Add together the samples that land in the same cell. This pooling operation is called splatting.',
+        output: far ? 'Distant evidence\nBack of the grid' : 'Nearby evidence\nFront of the grid',
+      },
+      {
+        name: 'Decode', title: 'Read the row as a whole',
+        detail: 'A second set of convolutions looks across neighboring ground cells. Downsampling gives each feature a wider view of the row. Upsampling and skip connections bring back fine details from the original map.',
+        output: 'BEV encoder + decoder\nTop-down features',
+      },
+      {
+        name: 'Height', title: 'Give each square a vertical stack',
+        detail: 'A learned layer predicts features for different heights at each ground location. Reshaping those channels creates a volume. A trunk and branches can now occupy different cells above the same square.',
+        output: 'Height slices\n→ 3D feature grid',
+      },
+    ]}>
+      {() => (
+        <Scene height={438} label="From a selected camera patch through an image encoder, depth slices and top-down pooling to a stack of tree voxels">
+          <Wire step={1} d="M187 111 H250 L313 76" />
+          <Wire step={2} d="M395 90 H471" />
+          <Wire step={3} d="M699 108 V217 L662 237 V299" />
+          <Wire step={4} d="M609 313 H514 L445 275" />
+          <Wire step={5} d="M317 303 L262 333 H121" />
+          <Target step={0} x={106} y={108} label="Camera views">
+            <CameraFrame far={far} />
+            <text className="la-node-label" y="86">Camera</text>
+          </Target>
+          <Target step={1} x={331} y={76} label="Image encoder">
+            {[50, 25, 0].map(y => <g key={y} transform={`translate(0 ${y})`}>
+              <Plate size={78} depth={8}><FeatureGrid r={60} hot={far ? 12 : 19} /></Plate>
+            </g>)}
+            <text className="la-node-label" y="125">2D encoder</text>
+          </Target>
+          <Target step={2} x={463} y={106} label="Depth distribution">
+            <path d="M0 0L260 -78V78Z" fill={accent} fillOpacity=".05" stroke="var(--la-muted)" strokeDasharray="3 4" />
+            {weights.map((weight, i) => {
+              const h = 16 + 12 * i;
+              return <g key={i} transform={`translate(${48 + 48 * i} 0) skewY(-24)`}>
+                <rect x={-h / 3} y={-h} width={h * .66} height={h * 2} stroke={weight > .9 ? accent : 'var(--la-muted)'}
+                  fill={accent} fillOpacity={weight} strokeWidth="1.3" />
+                <path d={`M0 -${h}v${2 * h}M-${h / 3} 0h${h * .66}`} className="la-guide" />
+              </g>;
+            })}
+            <circle r="5" fill={accent} />
+            <text className="la-node-label" x="142" y="96">Depth slices</text>
+          </Target>
+          <Target step={3} x={665} y={295} label="Pool samples into the grid">
+            <Plate size={104} face="Pool"><FeatureGrid r={86} hot={far ? 12 : 33} /></Plate>
+            <text className="la-node-label" y="110">Splat</text>
+          </Target>
+          <Target step={4} x={389} y={273} label="Top-down decoder">
+            {[48, 24, 0].map(y => <g key={y} transform={`translate(0 ${y})`}>
+              <Plate size={90} depth={12} ink={y === 0}><FeatureGrid r={72} hot={far ? 12 : 33} /></Plate>
+            </g>)}
+            <text className="la-node-label" y="132">BEV decoder</text>
+          </Target>
+          <Target step={5} x={118} y={324} label="Resolve height">
+            <Plate size={71} depth={12} /><TreeVolume />
+            <text className="la-node-label" y="81">Voxels</text>
+          </Target>
+        </Scene>
+      )}
+    </Trace>
+  );
+}
