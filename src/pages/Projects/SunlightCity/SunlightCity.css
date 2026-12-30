@@ -162,6 +162,45 @@
   width: 3rem;
 }
 
+.sunlight-city .grid-viz {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.sunlight-city .road-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 1px;
+  border: 1px solid #e0e0e0;
+  background: #e0e0e0;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: #777;
+}
+
+.sunlight-city .road-grid span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: white;
+}
+
+.sunlight-city .road-grid .road {
+  background: #ffdad9;
+  color: #773a39;
+}
+
+.sunlight-city .grid-viz > :first-child :is(.road, .ridge) {
+  background: #ff616e;
+}
+
+.sunlight-city .road-grid .ridge {
+  background: #288462;
+  color: #fff;
+  font-weight: 600;
+}
+
 .sunlight-city p.equation {
   text-align: center;
   padding: 1.1rem;

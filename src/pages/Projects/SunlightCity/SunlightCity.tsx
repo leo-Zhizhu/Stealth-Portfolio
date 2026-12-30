@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { ExposureHeatmap } from './Figures';
+import { ExposureHeatmap, RoadGrid } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -88,6 +88,7 @@ export function SunlightCity() {
             Each step inward marked another layer of walkable cells. The local maxima
             in this distance map trace a ridge down the center of the street.
           </p>
+          <RoadGrid />
           <p>
             Connecting adjacent ridge cells left clusters of points and small loops
             at intersections. I merged nearby nodes into a single junction, found short

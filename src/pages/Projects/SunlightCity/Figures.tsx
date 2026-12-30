@@ -45,3 +45,34 @@ export function ExposureHeatmap() {
     </figure>
   );
 }
+
+// In a three-cell-wide crossing, the center lines are two steps from the blocked cells.
+const crossing = Array.from({ length: 81 }, (_, i) => {
+  const offset = Math.min(Math.abs(i % 9 - 4), Math.abs(Math.floor(i / 9) - 4));
+  return Math.max(0, 2 - offset);
+});
+
+export function RoadGrid() {
+  return (
+    <figure className="diagram">
+      <div className="grid-viz" aria-hidden="true">
+        {['Walkable cells', 'BFS distance', 'Centerlines'].map((title, stage) => (
+          <div key={title}>
+            <h4>{title}</h4>
+            <div className="road-grid">
+              {crossing.map((distance, i) => (
+                <span key={i} className={distance === 2 && stage > 0 ? 'ridge' : distance ? 'road' : ''}>
+                  {stage === 1 && distance}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <figcaption>
+        At this crossing, the green cells sit two steps from the nearest obstacle.
+        Their centerlines meet at a single junction.
+      </figcaption>
+    </figure>
+  );
+}
