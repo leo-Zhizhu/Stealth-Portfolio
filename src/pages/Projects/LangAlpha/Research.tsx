@@ -1,5 +1,6 @@
-import { Activity, Bot, ChartCandlestick, Database, FileSearch, GitFork, PanelsTopLeft, Terminal } from 'lucide-react';
-import { Chip, Module, Plate, Scene, Target, Trace, Wire } from './Trace';
+import { useState } from 'react';
+import { Activity, Bot, Boxes, Braces, ChartCandlestick, Database, FileSearch, Folder, GitFork, PanelsTopLeft, Terminal } from 'lucide-react';
+import { Chip, Module, Plate, Scene, Switch, Target, Trace, Wire } from './Trace';
 import { type Study } from './study';
 
 export function SystemMap({ sample }: { sample: Study }) {
@@ -72,6 +73,77 @@ export function SystemMap({ sample }: { sample: Study }) {
           <Module x={690} y={286} step={3} icon={PanelsTopLeft} label="Interface" />
           <Module x={110} y={286} step={4} icon={Activity} label="Monitoring" />
         </Scene>
+      )}
+    </Trace>
+  );
+}
+
+export function Sandbox() {
+  const [scope, setScope] = useState(0);
+  const shared = scope === 1;
+  return (
+    <Trace name="Sandbox" controls={
+      <Switch label="Update scope" options={['One folder', 'Whole computer']} value={scope} onChange={setScope} step={2} />
+    } steps={[
+      {
+        name: 'Plan',
+        title: 'Start planning while the tools update',
+        detail: 'The server sends the question and workspace notes to the model. That is enough to decide which prices and dates to request. Meanwhile, the server copies the latest tool files onto the computer where the commands will run.',
+        output: 'Lead planning\nTool update in progress',
+      },
+      {
+        name: 'Dispatch',
+        title: 'Let the analysts work independently',
+        detail: 'The lead gives each analyst a task and a separate conversation. The price analyst can work out which fields to fetch while the calendar analyst checks holidays. They agree on dates as the way to match their results.',
+        output: '2 conversations\n1 shared folder',
+      },
+      {
+        name: 'Wait',
+        title: shared ? 'Protect a package both studies use' : 'Pause commands in the AMD folder',
+        detail: shared
+          ? 'This update replaces a package that commands in both workspaces can import. The gate holds both sets of commands to prevent either study from reading an incomplete package. The agents can still plan.'
+          : 'The server is changing files specific to AMD. The gate holds commands in that workspace. Macro uses a different folder, so its commands can run while the update finishes.',
+        output: shared ? 'AMD     waiting\nMacro   waiting' : 'AMD     waiting\nMacro   ready',
+      },
+      {
+        name: 'Run',
+        title: 'Run the commands and share the file',
+        detail: 'Once the updates finish, the gate releases the commands. The price analyst can now fetch the rows and write prices.csv. The other analyst can check dates against that same file without copying a table into either conversation.',
+        output: 'data/prices.csv\n8 rows saved',
+      },
+    ]}>
+      {({ index, select }) => (
+        <>
+          <Scene label="Two analysts share a sandbox after a sync gate clears" height={345}>
+            <Wire step={1} d="M82 152 L179 99 L214 118 L278 83" />
+            <Wire step={1} d="M82 152 L179 205 L214 186 L278 221" />
+            <Wire step={2} d="M278 83 L334 114 L381 88 L489 148" />
+            <Wire step={2} d="M278 221 L334 190 L381 216 L489 156" />
+            <Wire step={3} d="M480 155 L569 204 L680 143" />
+            <Module x={88} y={146} step={0} label="Lead" icon={GitFork} ink size={62} />
+            <Module x={265} y={87} step={1} label="Prices" icon={Braces} above size={61} face="Data" />
+            <Module x={265} y={238} step={1} label="Dates" icon={FileSearch} size={61} face="Review" />
+            <Module x={478} y={132} step={2} label="Sync gate" layers={2} icon={Boxes} face="Host" size={72} />
+            <Target step={3} label="Sandbox files" x={683} y={161}>
+              <Plate size={99} depth={26} face="Sandbox" badge="AMD">
+                <g transform="translate(0 -46)"><Chip icon={Folder} size={59} layers={2} /></g>
+              </Plate>
+              <text y={111} className="la-node-label">Files</text>
+            </Target>
+          </Scene>
+          <div className="la-lanes" aria-label="Command availability during sync">
+            {['AMD', 'Macro'].map((ws, i) => {
+              const waits = index < 3 && (!i || shared);
+              return (
+                <button type="button" key={ws} onClick={() => select(waits ? 3 : 2)}>
+                  <span>{ws}</span>
+                  <span className="la-track" data-wait={waits}><i /></span>
+                  <span>{waits ? 'Waiting' : 'Ready'}</span>
+                </button>
+              );
+            })}
+          </div>
+        </>
       )}
     </Trace>
   );
