@@ -403,6 +403,22 @@
 .la-reading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 0 1.25rem 1.1rem; }
 .la-reading strong { color: var(--la-hot); }
 
+.la-stream { padding: 1rem 1.25rem; }
+.la-stream div { display: flex; gap: .4rem; }
+.la-stream div button {
+  flex: 1;
+  color: var(--la-muted);
+  border: 1px dashed var(--la-line);
+  gap: .75em;
+  padding: .65rem 0;
+}
+.la-stream div button[data-sent=true], .la-stream div button:enabled:hover { color: var(--la-text); border: 1px solid var(--la-accent); background: var(--la-tint); }
+.la-stream div button:disabled { cursor: default; opacity: .55; }
+.la-stream div button[aria-pressed=true] { box-shadow: inset 0 -3px var(--la-accent); }
+.la-stream small { color: var(--la-muted); }
+.la-stream .la-message { display: flex; gap: 1em; padding-top: .9rem; justify-content: start; width: 100%; }
+.la-message span { color: var(--la-hot); }
+
 @media (prefers-reduced-motion: reduce) {
   .la-target .la-lift, .la-track i { transition: none; }
   .la-signal { animation: none; stroke-dashoffset: -46; }

@@ -5,7 +5,7 @@ import { ProjectHero, SectionNav } from '../CaseStudy';
 import homepage from '../../../assets/projects/langalpha-home.webp';
 import { study } from './study';
 import { DataFlow, Sandbox, SystemMap } from './Research';
-import { Memory } from './Continuity';
+import { Interface, Memory } from './Continuity';
 import './LangAlpha.css';
 
 const repository = 'https://github.com/ginlix-ai/LangAlpha';
@@ -15,6 +15,7 @@ const sections = [
   { id: 'agents', label: 'Sandbox' },
   { id: 'data', label: 'Data & tools' },
   { id: 'memory', label: 'Memory' },
+  { id: 'interface', label: 'Interface' },
 ];
 
 function Evidence({ links }: { links: Record<string, string> }) {
@@ -248,6 +249,49 @@ export function LangAlpha() {
             'Context assembly': 'src/harness/agent/middleware/runtime_context/baseline.py',
             'Baseline tests': 'tests/unit/middleware/test_baseline_context.py',
             'Transcript tests': 'tests/unit/middleware/compaction/test_offload_view.py',
+          }} />
+        </section>
+
+        <section id="interface" className="section-box">
+          <h2>5. Can a refresh lose the answer?</h2>
+          <p>
+            Imagine refreshing the page just as the agent finishes counting. Your earlier
+            messages reappear, but the new answer stays blank. The calculation may have
+            finished perfectly. The browser still has to work out <strong>where to resume
+            reading</strong>.
+          </p>
+          <p>
+            The server streams the reply in small, numbered updates called server-sent
+            events. The browser remembers the last number it received, called a
+            <strong> cursor</strong>, so it can ask for the events that
+            came after it. Saved history counts across the entire conversation. The live
+            answer starts counting from one for each new run.
+          </p>
+          <p>
+            Try <strong>Reuse history ID</strong>. History ended at 901, so the browser waits
+            for 902. Our entire answer fits in events 1 through 5. Switch back to
+            <strong> Separate cursors</strong>, pick a word and select <strong>Paint</strong> to
+            see what reaches the screen in one frame.
+          </p>
+          <Interface result={sample.result} />
+          <h3>How much of the page should a word redraw?</h3>
+          <p>
+            Several words can arrive before the screen draws its next frame. Rendering each one
+            separately makes the browser build intermediate versions the reader never sees.
+            A queue collects the changes in order and applies them together for the next frame.
+            When the tab is hidden, a timer keeps the queue moving until the reader returns.
+          </p>
+          <p>
+            I also kept the same JavaScript objects for messages that hadn’t changed.
+            React could then skip those rows and update just the growing answer. That mattered
+            for long conversations where code and tables kept changing the height of a message.
+            In my measurements, <strong>Interaction to Next Paint fell from 140 ms to 40 ms</strong>.
+            That measures how quickly the screen responds to input such as a click or keystroke.
+          </p>
+          <Evidence links={{
+            'Cursor regression': 'web/src/pages/ChatAgent/hooks/__tests__/useChatMessages.reconnectCursor.test.ts',
+            'Frame queue': 'web/src/pages/ChatAgent/session/stream/frameQueue.ts',
+            'Batching tests': 'web/src/pages/ChatAgent/session/stream/__tests__/frameQueue.test.ts',
           }} />
         </section>
       </div>

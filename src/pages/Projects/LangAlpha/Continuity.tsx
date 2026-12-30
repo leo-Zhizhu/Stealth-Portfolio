@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { BookMarked, Database, FileText, History } from 'lucide-react';
-import { Chip, Plate, Scene, Switch, Target, Trace } from './Trace';
+import { BookMarked, Database, FileText, History, ListFilter, Monitor, Radio, Server } from 'lucide-react';
+import { Chip, Module, Plate, Scene, Switch, Target, Trace, Wire } from './Trace';
 import type { Study } from './study';
 
 export function Memory({ sample }: { sample: Study }) {
@@ -67,6 +67,90 @@ export function Memory({ sample }: { sample: Study }) {
           </Scene>
         );
       }}
+    </Trace>
+  );
+}
+
+export function Interface({ result }: { result: string }) {
+  const [mode, setMode] = useState(0);
+  const stale = mode === 1;
+  const chunks = result.split(' ');
+  const [batch, setBatch] = useState(chunks.length);
+  const received = stale ? 0 : batch;
+  const count = `${received} chunk${received === 1 ? '' : 's'}`;
+  const reply = chunks.slice(0, received).join(' ');
+  return (
+    <Trace name="Stream replay" controls={
+      <Switch label="On refresh" options={['Separate cursors', 'Reuse history ID']} value={mode} onChange={next => { setMode(next); setBatch(chunks.length); }} step={1} />
+    } steps={[
+      {
+        name: 'Replay',
+        title: 'Put the earlier conversation back on screen',
+        detail: 'After a refresh the browser asks the server to replay saved messages. History event 901 tells the browser how far it got through that recording. It says nothing about which words of the current answer the browser has received.',
+        output: 'History ID 901\nLive ID unset',
+      },
+      {
+        name: 'Connect',
+        title: stale ? 'Ask for an event the run never sends' : 'Listen from the first live event',
+        detail: stale
+          ? 'The browser sends 901 as the last live event it saw. The server follows that instruction and skips events 1 through 5. The connection can stay open with an empty reply because the browser asked to start beyond the end.'
+          : 'The browser opens the live connection without a starting number. It accepts event 1 and begins tracking this run separately. If the connection drops after event 3, the browser can use that number to ask for events 4 and 5.',
+        output: stale ? 'After 901\n0 events available' : 'Start at event 1\n5 events available',
+      },
+      {
+        name: 'Batch',
+        title: stale ? 'The queue has no words to combine' : 'Collect words until the next screen refresh',
+        detail: stale
+          ? 'The five pieces show the answer the agent produced. None reached the queue, so the browser has nothing to draw. Switching to separate cursors lets the browser retrieve the missing words without running the price study again.'
+          : `Each numbered piece represents one small message from the server. Select the last piece to arrive before the next frame. The queue now holds “${reply}” in order, ready to apply in one update.`,
+        output: stale ? '0 chunks queued' : `${count} queued\n1 frame pending`,
+      },
+      {
+        name: 'Paint',
+        title: stale ? 'The reply stays blank' : 'Draw the words that arrived together',
+        detail: stale
+          ? 'The browser finished drawing the old conversation, so it looks as if the agent has stopped. In this case the missing answer is a delivery problem. The fix belongs in the reconnect request, before any text reaches the screen.'
+          : `React updates the active reply to “${reply}” and leaves earlier messages alone. ${received < chunks.length ? 'The remaining words will appear in a later frame. Select the fifth chunk and paint again to finish the sentence.' : 'All five pieces arrived before this frame, so the browser can display the whole answer at once.'}`,
+        output: stale ? '0 updates\nMissing reply' : `1 state update\n${count} rendered`,
+      },
+    ]}>
+      {({ index, select }) => (
+        <>
+          <Scene label="History and a live run enter the client through independent cursors" height={305}>
+            <Wire step={0} d="M99 87 L173 128 L212 107 L314 163" />
+            <Wire step={1} d="M99 213 L178 170 L219 193 L313 141" />
+            {stale ? (
+              <g transform="translate(409 95)">
+                <circle r="15" fill="var(--la-tint)" stroke="var(--la-accent)" />
+                <path d="M-6 -6 L6 6 M-6 6 L6 -6" fill="none" strokeWidth="2.5" stroke="var(--la-hot)" />
+              </g>
+            ) : <Wire step={2} d="M308 151 L409 95 L511 151" />}
+            {!stale && <Wire step={3} d="M509 151 L598 200 L706 141" />}
+            <Module x={99} y={79} step={0} icon={History} label="History" face="901" above size={58} />
+            <Module x={99} y={204} step={1} icon={Radio} label="Live run" face="1 — 5" size={58} />
+            <Module x={308} y={133} step={1} icon={ListFilter} label="Cursor" face={stale ? '901' : 'Live'} ink size={65} />
+            <Module x={509} y={127} step={2} icon={Server} label="Queue" layers={index === 2 ? Math.ceil(received / 2) || 1 : 1} face={index === 2 ? String(received) : '0'} size={65} />
+            <Module x={700} y={133} step={3} icon={Monitor} label="Browser" size={69} />
+          </Scene>
+          <div className="la-stream">
+            <div role="group" aria-label="Live text chunks">
+              {chunks.map((word, i) => (
+                <button type="button" key={i} disabled={stale}
+                  aria-label={`Batch through chunk ${i + 1}, ${word}`}
+                  aria-pressed={index >= 2 && received === i + 1}
+                  data-sent={index >= 2 && i < received} style={{ animationDelay: `${i * 100}ms` }}
+                  onClick={() => { setBatch(i + 1); select(2); }}>
+                  <small>#{i + 1}</small>{word}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="la-message" onClick={() => select(3)}>
+              <span>Reply</span>
+              {index === 3 && !stale ? reply : index >= 1 && stale ? 'Waiting for event 902…' : 'Waiting for a frame…'}
+            </button>
+          </div>
+        </>
+      )}
     </Trace>
   );
 }
