@@ -1,17 +1,19 @@
-import { useNavigate } from 'react-router-dom';
-import frcCoverImg from '../../../../assets/competition/FRC cover.jpg';
+import { Link } from 'react-router-dom';
+import frcCoverImg from '../../../../assets/competition/FRC cover.webp';
 import './CompetitionCard.css';
 
-export function CompetitionCard() {
-  const navigate = useNavigate();
+const warmGlobe = () => import('../../../Competitions/Competitions');
 
+export function CompetitionCard() {
   return (
-    <div
+    <Link
       className="stat-card competition-card"
-      onClick={() => navigate('/competitions')}
-      style={{ cursor: 'pointer' }}
+      onPointerEnter={warmGlobe}
+      onFocus={warmGlobe}
+      to="/competitions"
+      style={{ textDecoration: 'none' }}
     >
-      <div 
+      <div
         className="comp-bg-overlay"
         style={{ 
           backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url("${frcCoverImg}")`,
@@ -25,6 +27,6 @@ export function CompetitionCard() {
           <h3>COMPETITIONS</h3>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
