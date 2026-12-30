@@ -36,12 +36,14 @@ Portfolio/
 │   │   └── Layout/                 Shared layout, Back arrow and scroll management
 │   ├── data/
 │   │   ├── projects.ts             Carousel order, copy, tags, art and URLs
+│   │   ├── music.ts                Track order, artists, artwork and listening links
 │   │   └── competitions.ts         Dial order, locations, summaries and links
 │   ├── assets/
 │   │   ├── citymaps/               WebP backgrounds and Sunlight City 3D map
 │   │   ├── background/             Media and experience banners
 │   │   ├── competition/            Competition imagery
 │   │   ├── education/              School emblems
+│   │   ├── music/                  Wall screenshot, CD tray and WebP covers
 │   │   ├── projects/               Project previews
 │   │   └── resume.pdf              Preview and download source
 │   └── pages/
@@ -54,7 +56,9 @@ Portfolio/
 │       │       ├── MediaCard/
 │       │       ├── ExperienceCard/
 │       │       ├── FeaturedProject/
-│       │       └── CompetitionCard/
+│       │       ├── CompetitionCard/
+│       │       └── MusicCard/      Separate section after the grid
+│       ├── Music/                  CD wall, arrangements, jewel case and detail view
 │       ├── Education/              School entries and coursework
 │       ├── Competitions/           Event details and globe view switch
 │       │   └── globe/              Layout, input, animation, renderer and world data
@@ -110,6 +114,16 @@ The scores in `ExplainingMarkets/results.ts` follow the [final Q4 2026 contest s
 For a quick check, select Tower and Renaissance and confirm ranks 113 and 122 with scores 0.083 and 0.078. Change expected sales to $102m and check that the example percentile rises to 0.80. Compare a failed fetch with a lost reply. In GEPA, Cash edit should move from −0.0150 to +0.0468. The rehearsal’s bad signature should yield zero model calls. Check the step controls with a keyboard and the charts at phone width.
 
 The dashboard artwork in `src/assets/projects/explaining-markets.webp` is an original illustration generated with the built-in image tool. Its prompt was “Wide editorial screen print for a finance portfolio thumbnail. Chicago’s lakefront skyline merges into a sequence of orange stock candlesticks. Twin spires of Willis Tower, warm cream sun, deep ink navy, misty blue and vermilion, crisp architectural linework, subtle halftone grain. Bold silhouettes, focal details in the upper middle, reflections in the lower third. Full bleed landscape 3:2, no text or logos.”
+
+### Music
+
+The [Music card](http://127.0.0.1:5173/dashboard#music) opens the [CD wall](http://127.0.0.1:5173/music). Drag, scroll or use the arrow keys to browse. Select a case to see its credits and listening link. Drag to turn it over, click to open the lid and press Escape to return. The counter opens the full track list. Check all four arrangements and try a direct visit to [track 24](http://127.0.0.1:5173/music?track=24).
+
+Append tracks to `src/data/music.ts` to keep existing track numbers stable. Use a unique listening URL and import a square WebP from `src/assets/music/covers/`. Songs on the same release can share an image. For a new dashboard preview, capture the middle of the Skewed view without the controls and save it as `src/assets/music/wall.webp`.
+
+The arrangements and hinged cases take inspiration from [Charlex’s CD wall video](https://www.xiaohongshu.com/explore/6b0fca2e00000000340118f2). The cases use CSS perspective and a local SVG tray. The music page loads separately, warms nearby covers on card hover, focus or press, and requests more artwork as cases approach the viewport. The links open on the original services.
+
+Cover art comes from the corresponding releases on Apple Music, including [安和桥北](https://music.apple.com/us/album/6804929506), [心房](https://music.apple.com/tw/album/1872449324) and [Pureness](https://music.apple.com/jp/album/675919233). The cover for 荒唐谣 comes from the [official release thumbnail](https://www.youtube.com/watch?v=Ka3r9EY4SLI). The English adaptation of 我用什么把你留住 uses a screenshot of the [Bilibili video cover](https://www.bilibili.com/video/BV1oCdcBME3g/).
 
 ### Other visual credits
 
