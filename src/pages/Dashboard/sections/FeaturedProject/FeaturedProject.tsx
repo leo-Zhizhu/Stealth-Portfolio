@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projects } from '../../../../data/projects';
 import './FeaturedProject.css';
@@ -6,6 +7,10 @@ import './FeaturedProject.css';
 export function FeaturedProject() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentProject = projects[currentIndex];
+
+  function step(direction: number) {
+    setCurrentIndex(index => (index + direction + projects.length) % projects.length);
+  }
 
   return (
     <div id="projects" className="featured-project-card folder-layout">
@@ -61,6 +66,16 @@ export function FeaturedProject() {
           </div>
         </div>
       </Link>
+
+      <div className="project-controls">
+        <button type="button" aria-label="Previous project" onClick={() => step(-1)}>
+          <ChevronLeft size={18} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+        <span className="project-counter">{currentIndex + 1} / {projects.length}</span>
+        <button type="button" aria-label="Next project" onClick={() => step(1)}>
+          <ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+      </div>
 
       <div className="folder-dots">
         {projects.map((project, index) => (
