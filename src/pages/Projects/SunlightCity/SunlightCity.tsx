@@ -3,16 +3,26 @@ import { motion } from 'framer-motion';
 import './SunlightCity.css';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
 
+declare global {
+  interface Window {
+    MathJax?: { typesetPromise?: () => Promise<void> };
+  }
+}
+
 export function SunlightCity() {
+  const [activeSection, setActiveSection] = useState('intro');
+
   useEffect(() => {
-    // MathJax setup
-    if (!(window as any).MathJax) {
+    // MathJax typesets the initial page on load. Reuse it on return visits.
+    if (window.MathJax?.typesetPromise) {
+      void window.MathJax.typesetPromise();
+    } else if (!document.getElementById('mathjax')) {
       const script = document.createElement('script');
+      script.id = 'mathjax';
       script.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
       script.async = true;
+      script.onerror = () => script.remove();
       document.head.appendChild(script);
-    } else {
-      (window as any).MathJax.typesetPromise();
     }
 
     // Mermaid setup
@@ -47,9 +57,6 @@ export function SunlightCity() {
 
     return () => observer.disconnect();
   }, []);
-
-  const [activeSection, setActiveSection] = useState('intro');
-
 
   return (
     <motion.div 
