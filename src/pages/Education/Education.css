@@ -143,15 +143,8 @@
 }
 
 .edu-gpa, .edu-scholarship {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-h);
-  background: var(--accent-bg);
-  width: fit-content;
-  padding: 0.5rem 1rem;
-  border-radius: 12px;
 }
 
 .edu-courses h3 {

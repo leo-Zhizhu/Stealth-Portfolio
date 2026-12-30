@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Award, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import './Education.css';
 
 import cornellEmblem from '../../assets/education/cornell.png';
@@ -12,13 +12,18 @@ export function Education() {
       emblem: cornellEmblem,
       degree: 'College of Arts and Sciences',
       major: 'Double Major in Computer Science and Mathematics',
-      gpa: '4.0 GPA',
+      gpa: 'GPA: 3.9/4.0',
       courses: [
         'Object-Oriented Programming & Data structure',
         'Math foundations of CS',
         'Linear Algebra',
         'Applicable Algebra',
-        'Multi-variable Calculus'
+        'Multi-variable Calculus',
+        'Computer System Organization',
+        'Introduction to Machine Learning',
+        'Systems Programming',
+        'Practical Training in Computer Science',
+        'Basic Probability'
       ],
       type: 'university'
     },
@@ -28,7 +33,7 @@ export function Education() {
       degree: 'IB Diploma Programme (IBDP)',
       score: '45/45 Predicted Score | 42/45 Final Score',
       details: 'High Level (HL) Courses: Mathematics, Computer Science, and English',
-      award: 'Chairman Scholarship (Highest Scholarship)',
+      award: 'Chairman Scholarship (highest scholarship)',
       type: 'highschool'
     }
   ];
@@ -74,10 +79,7 @@ export function Education() {
                   <div className="edu-major">
                     <strong>{edu.major}</strong>
                   </div>
-                  <div className="edu-gpa">
-                    <Award size={16} color="#ffd700" />
-                    <span>{edu.gpa}</span>
-                  </div>
+                  <strong className="edu-gpa">{edu.gpa}</strong>
                   <div className="edu-courses">
                     <h3>Relevant Coursework:</h3>
                     <div className="course-tags">
@@ -95,10 +97,7 @@ export function Education() {
                   <div className="edu-details">
                     <p>{edu.details}</p>
                   </div>
-                  <div className="edu-scholarship">
-                    <Award size={16} color="#ffd700" />
-                    <span>{edu.award}</span>
-                  </div>
+                  <strong className="edu-scholarship">{edu.award}</strong>
                 </>
               )}
             </div>
