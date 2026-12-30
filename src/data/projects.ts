@@ -20,9 +20,9 @@ export const projects: Project[] = [
   {
     id: 'sunlightcity',
     title: 'Sunlight City',
-    subtitle: 'Large scale dynamic simulation & data processing pipeline',
-    description: 'A cutting-edge urban simulation platform designed to optimize energy consumption and traffic flow in modern smart cities.',
-    tags: ['PostgreSQL', 'Python', 'Unity', 'C#', 'Data Pipeline'],
+    subtitle: 'Distributed sunlight simulation for shade-aware walking routes',
+    description: 'A cluster of 54 Unity workers and nine PostgreSQL data shards maps sunlight across Manhattan for pedestrian routing.',
+    tags: ['C#', 'Unity', 'Python', 'Kubernetes', 'PostgreSQL', 'PostGIS'],
     image: sunlightCity,
     backgroundMap: newYorkContrast,
     color: '#FF6B6B',
