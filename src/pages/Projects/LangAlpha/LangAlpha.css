@@ -264,3 +264,14 @@
   .la-target .la-lift, .la-track i { transition: none; }
   .la-signal { animation: none; stroke-dashoffset: -46; }
 }
+
+.la-board .la-target {
+  --la-left: #202020;
+  --la-right: #2a2a29;
+}
+.la-board .la-faces text { fill: #fcfcfa; }
+.la-board .la-faces { stroke: var(--la-muted); }
+.la-board .la-lid { fill: var(--la-lid-rest, #fafaf9); }
+.la-trace[data-dark=true] .la-board { --la-lid-rest: #30302e; }
+.la-board .la-target:is(:hover, :focus-visible, [aria-pressed=true]) .la-lift { transform: none; }
+.la-agent-chips .la-target:hover .la-lift { transform: translateY(-12px); }
