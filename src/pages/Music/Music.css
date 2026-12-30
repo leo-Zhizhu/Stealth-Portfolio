@@ -98,7 +98,7 @@
 
 .wall.is-dragging, .music-stage:active { cursor: grabbing; }
 
-.music-dock {
+.music-dock, .music-index {
   position: absolute;
   z-index: 2;
   display: flex;
@@ -140,6 +140,22 @@
   background: #ffffff1f;
   color: #fff;
 }
+
+.music-page .music-index {
+  top: .75rem;
+  right: .75rem;
+  gap: 6px;
+  height: 44px;
+  padding: 0 15px;
+  border-radius: 24px;
+  font: 12px var(--mono);
+  background: #101113a6;
+  border: 1px solid #ffffff16;
+}
+
+.music-index span { color: #a09fa5; }
+.music-index svg { margin-left: 6px; }
+.music-index:hover { border-color: #ffffff52; }
 
 .inspect {
   top: 40px;
@@ -211,3 +227,46 @@
   color: #ccc;
   border-radius: 50%;
 }
+
+.music-list {
+  width: min(420px, 94vw);
+  max-height: min(80dvh, 730px);
+  padding: 0;
+  border: var(--stroke);
+  border-radius: 21px;
+  color: #ededee;
+  background: #151518;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.music-list::backdrop { background: #0009; }
+.music-list > div { padding: 0 9px 10px; }
+
+.music-list header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #151518;
+  padding: 6px 0 6px 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.music-list > div > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 14px;
+  text-align: left;
+  border-radius: 11px;
+  font-size: 14px;
+}
+
+.music-list button:is(:hover, [aria-current="true"]) { background: #ffffff10; }
+.music-list small { display: block; color: #b2b2ba; font-size: 12px; }
+.music-list span small { margin-top: 2px; }
+.music-list img { border-radius: 5px; }
