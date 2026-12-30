@@ -482,6 +482,23 @@
 .la-trace[data-dark=true] .la-board { --la-lid-rest: #30302e; }
 .la-board .la-target:is(:hover, :focus-visible, [aria-pressed=true]) .la-lift { transform: none; }
 .la-agent-chips .la-target:hover .la-lift { transform: translateY(-12px); }
+.la-steps button { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .la-trace[data-playing=true][data-visible=true] .la-steps button[aria-current]::after {
+    content: '';
+    position: absolute;
+    height: 2px;
+    background: var(--la-accent);
+    left: 0;
+    bottom: 0;
+    animation: la-progress var(--la-duration) linear forwards;
+  }
+  .la-stream div button[data-sent=true] { animation: la-arrive .25s ease both; }
+  @keyframes la-arrive { from { transform: translateY(-6px); opacity: .4; } }
+  @keyframes la-progress { from { width: 0; } to { width: 100%; } }
+}
+
 .la-timing {
   margin: 1.75rem 0;
   padding: 1.3rem;
