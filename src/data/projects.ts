@@ -1,4 +1,5 @@
 import sunlightCity from '../assets/projects/sunlightcity1.webp';
+import langAlpha from '../assets/projects/langalpha.webp';
 import nebulaFlow from '../assets/projects/nebulaflow.webp';
 import quantumVision from '../assets/projects/quantumvision.webp';
 import newYork from '../assets/citymaps/new_york.webp';
@@ -28,7 +29,17 @@ export const projects: Project[] = [
     color: '#FF6B6B',
     path: '/projects/sunlightcity'
   },
-  // Add more projects here as needed
+  {
+    id: 'langalpha',
+    title: 'LangAlpha',
+    subtitle: 'A persistent workspace for financial research agents',
+    description: 'Agents run code on market data, keep research across sessions and stream the evidence back to the analyst.',
+    tags: ['Python', 'FastAPI', 'React', 'Redis', 'PostgreSQL'],
+    image: langAlpha,
+    backgroundMap: newYork,
+    color: '#ff5724',
+    path: '/projects/langalpha'
+  },
   {
     id: 'nebulaflow',
     title: 'Nebula Flow',

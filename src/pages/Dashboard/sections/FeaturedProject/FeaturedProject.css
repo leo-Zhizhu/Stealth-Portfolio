@@ -60,6 +60,15 @@
   object-fit: cover;
 }
 
+/* Keep the official wordmark above the folder tab at every aspect ratio. */
+.project-preview[data-project="langalpha"] {
+  background: #f6f8fc;
+}
+
+.project-preview[data-project="langalpha"] img {
+  object-fit: contain;
+}
+
 .folder-front {
   grid-row: 2;
   position: relative;
@@ -294,6 +303,7 @@
   }
 
   .project-image-wrapper { top: 1.75rem; }
+  .project-preview[data-project="langalpha"] img { height: 8rem; }
   .folder-glass-cover { gap: 1rem; }
   .folder-main-info h2 { font-size: clamp(1.4rem, 7cqi, 2.4rem); }
 }
