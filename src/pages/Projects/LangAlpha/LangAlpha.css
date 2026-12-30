@@ -276,6 +276,53 @@
   background: repeating-linear-gradient(-45deg, transparent 0 2px, var(--la-accent) 2px 4px);
 }
 
+.la-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding: 1rem 1.25rem 0;
+  font-size: 12px;
+}
+.la-key span { display: flex; gap: .4rem; align-items: center; }
+.la-key span::before { content: ''; background: var(--la-muted); opacity: .45; width: 8px; height: 12px; }
+.la-key span:nth-child(2)::before { background: var(--la-accent); opacity: 1; }
+.la-key span:last-child::before { background: none; width: 18px; height: 0; border-top: 1px dashed currentColor; opacity: 1; }
+.la-sessions {
+  display: flex;
+  gap: .5rem;
+  margin: .75rem 1.25rem 2.25rem;
+  height: 114px;
+  position: relative;
+}
+.la-sessions::before {
+  content: '';
+  position: absolute;
+  top: 30%;
+  left: 3.5ch;
+  right: 0;
+  border-top: 1px dashed var(--la-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+.la-levels { min-width: 3ch; position: relative; font-size: 12px; color: var(--la-muted); }
+.la-levels span { position: absolute; transform: translateY(-50%); }
+.la-levels span:nth-child(1) { top: 10%; }
+.la-levels span:nth-child(2) { top: 30%; }
+.la-levels span:nth-child(3) { top: 80%; }
+.la-sessions button { flex: 1; position: relative; color: var(--la-muted); }
+.la-sessions button[aria-pressed=true], .la-sessions button:hover { background: var(--la-shadow); }
+.la-sessions button[aria-pressed=true] span { font-weight: 700; color: var(--la-hot); }
+.la-sessions button span { position: absolute; top: 102%; }
+.la-sessions button i {
+  width: 28%;
+  position: absolute;
+  background: var(--la-muted);
+  opacity: .4;
+}
+.la-sessions button[data-match=true] i { background: var(--la-accent); opacity: 1; }
+.la-reading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 0 1.25rem 1.1rem; }
+.la-reading strong { color: var(--la-hot); }
+
 @media (prefers-reduced-motion: reduce) {
   .la-target .la-lift, .la-track i { transition: none; }
   .la-signal { animation: none; stroke-dashoffset: -46; }

@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { Activity, Bot, Boxes, Braces, ChartCandlestick, Database, FileSearch, Folder, GitFork, PanelsTopLeft, Terminal } from 'lucide-react';
+import {
+  Activity, BookOpen, Bot, Boxes, Braces, ChartCandlestick, Database,
+  FileChartLine, FileSearch, Folder, GitFork, HardDrive, PanelsTopLeft, Terminal,
+} from 'lucide-react';
 import { Chip, Module, Plate, Scene, Switch, Target, Trace, Wire } from './Trace';
-import { type Study } from './study';
+import { sessions, type Study } from './study';
 
 export function SystemMap({ sample }: { sample: Study }) {
   return (
@@ -142,6 +145,83 @@ export function Sandbox() {
                 </button>
               );
             })}
+          </div>
+        </>
+      )}
+    </Trace>
+  );
+}
+
+export function DataFlow({ sample, change }: { sample: Study; change: (n: number) => void }) {
+  const [picked, setPicked] = useState(2);
+  const current = sessions[picked];
+  const { threshold, matches, result } = sample;
+  const drop = 100 - current.open;
+  const verdict = drop < threshold ? 'Excluded' : current.high >= 100 ? 'Filled' : 'Unfilled';
+  const day = String(picked + 1).padStart(2, '0');
+  const comparison = drop < threshold
+    ? `The open of ${current.open} is only ${drop}% below 100. That misses the ${threshold}% cutoff, so we leave this day out of both counts. Its high of ${current.high} cannot change that decision.`
+    : `The open of ${current.open} is ${drop}% below 100, enough to qualify. ` + (current.high >= 100
+      ? `The high of ${current.high} ${current.high === 100 ? 'exactly matches' : 'exceeds'} the prior close. Add one to the gap count and one to the fill count.`
+      : `The high of ${current.high} falls short of 100. Add one to the gap count and leave the fill count unchanged.`);
+  return (
+    <Trace name="Market data" steps={[
+      {
+        name: 'Discover',
+        title: 'Find the tool that returns daily prices',
+        detail: 'The agent sees a short list of tool servers. It opens the price_data instructions to learn how to request AMD prices over a date range. The generated Python module lets its script make that request from the sandbox.',
+        output: 'Server · price_data\nSymbol · AMD',
+      },
+      {
+        name: 'Normalize',
+        title: 'Put the days on a common scale',
+        detail: `The tool returns prices in date order. For this chart, divide each day’s open and high by the previous close, then multiply by 100. The same ${threshold}% cutoff now means an open of ${100 - threshold} or less on every bar.`,
+        output: `Previous close = 100\nOpen ≤ ${100 - threshold}`,
+      },
+      {
+        name: 'Compute',
+        title: `Day ${day} · ${verdict}`,
+        detail: comparison,
+        output: `${matches} qualifying gaps\n${sample.fills} filled`,
+      },
+      {
+        name: 'Report',
+        title: 'Send the count back with a way to check it',
+        detail: 'Python writes the qualifying rows to a file and returns the count and file path to the agent. LangAlpha separately records which provider answered and what the tool requested. A reader can trace the result back to its source without asking the model to repeat the calculation.',
+        output: `${result}\ndata/gaps.csv`,
+      },
+    ]}>
+      {({ select }) => (
+        <>
+          <Scene height={274} label="Tool discovery through normalized data to a Python calculation and a report">
+            <Wire step={1} d="M94 94 L198 151 L224 137 L320 190" />
+            <Wire step={2} d="M293 172 L404 111 L433 127 L527 75" />
+            <Wire step={3} d="M497 81 L601 138 L630 122 L705 164" />
+            <Module x={96} y={88} step={0} label="Tools" icon={BookOpen} above layers={2} />
+            <Module x={295} y={141} step={1} label="Price bars" icon={HardDrive} face="OHLC" layers={2} />
+            <Module x={508} y={82} step={2} label="Python" icon={Terminal} above size={73} ink layers={2} />
+            <Module x={704} y={159} step={3} label="Result" icon={FileChartLine} />
+          </Scene>
+          <div className="la-data">
+            <Switch label="Minimum drop" options={['2%', '3%', '4%', '5%']} value={threshold - 2}
+              onChange={i => change(i + 2)} step={2} />
+            <div className="la-key"><span>Open to high</span><span>Qualifying gap</span><span>Prior close</span></div>
+            <div className="la-sessions" role="group" aria-label="Eight synthetic sessions, indexed to a prior close of 100">
+              <div className="la-levels"><span>102</span><span>100</span><span>95</span></div>
+              {sessions.map(({ open, high }, i) => (
+                <button key={i} type="button" aria-pressed={picked === i}
+                  aria-label={`Session ${i + 1}, open ${open}, high ${high}`}
+                  data-match={open <= 100 - threshold}
+                  onClick={() => { setPicked(i); select(2); }}>
+                  <i style={{ top: `${(103 - high) * 10}%`, height: `${(high - open) * 10}%` }} />
+                  <span>0{i + 1}</span>
+                </button>
+              ))}
+            </div>
+            <div className="la-reading" aria-live="polite">
+              <span>Open <b>{current.open}</b> · High <b>{current.high}</b> · {verdict}</span>
+              <strong>{result}</strong>
+            </div>
           </div>
         </>
       )}
