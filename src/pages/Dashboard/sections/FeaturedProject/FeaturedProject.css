@@ -235,6 +235,47 @@
   background: rgba(0, 0, 0, 0.6);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the outgoing preview opaque underneath until the new one covers it. */
+  .project-preview {
+    transition: opacity 0s 220ms;
+  }
+
+  .project-preview[aria-hidden="false"] {
+    transition: opacity 220ms ease-out;
+  }
+
+  .folder-main-info[aria-hidden="false"] {
+    transition: opacity 160ms ease-out;
+  }
+
+  .project-controls button {
+    transition: color 150ms, background-color 150ms;
+  }
+
+  .folder-dots .dot::before {
+    transition: width 180ms, background-color 180ms;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-image-wrapper {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .project-peek-image {
+    transition: transform 0.8s ease;
+  }
+
+  .folder-layout:hover .project-image-wrapper {
+    transform: translateY(-12%) scale(1.1);
+  }
+
+  .folder-layout:hover .project-peek-image {
+    transform: scale(1.1);
+  }
+}
+
 @container (min-width: 1341px) {
   .featured-project-card.folder-layout {
     grid-template-rows: 1fr auto;
