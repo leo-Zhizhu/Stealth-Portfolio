@@ -423,6 +423,50 @@
 .la-metrics button:hover { color: var(--la-hot); }
 .la-metrics span { color: var(--la-muted); font-size: .78rem; }
 
+@media (max-width: 1024px) {
+  .langalpha .hero-image-container { max-width: 700px; }
+}
+@media (max-width: 768px) {
+  .langalpha .project-body { padding: 2rem 0; }
+  .langalpha .la-trace { margin: 1.5rem -.45rem; }
+  .langalpha .section-box { margin-bottom: 1.5rem; }
+  .langalpha .project-hero { gap: 2rem; }
+  .langalpha .la-evidence { gap: .5rem .85rem; }
+  .langalpha .section-box p { font-size: 1.02rem; }
+}
+
+@container (max-width: 665px) {
+  .la-scene { padding: 3% 0; }
+  .la-node-label { font-size: 20px; }
+  .la-note { font-size: 19px; }
+  .la-steps { font-size: 12px; }
+  .la-steps button, .la-stream div button { flex-direction: column; gap: .25rem; }
+  .la-trace figcaption { padding: 1rem; }
+  .la-explanation { grid-template-columns: 1fr; gap: .8rem; }
+  .la-trace samp { padding: .5rem .8rem; }
+}
+
+@container (max-width: 475px) {
+  .la-toolbar, .la-switch { font-size: 11px; padding: .55rem .45rem; gap: 3px; }
+  .la-toolbar strong { gap: .4rem; letter-spacing: 0; }
+  .la-toolbar button:first-of-type { margin-right: 0; }
+  .la-toolbar button { min-width: 29px; height: 32px; }
+  .la-toolbar .la-play { width: 65px; gap: 4px; }
+  .la-switch button { padding: .5rem .4rem; }
+  .la-switch span { width: 100%; margin-bottom: 3px; }
+  .la-switch button { flex: 1; white-space: nowrap; }
+  .la-lanes, .la-stream, .la-reading { padding-inline: .55rem; font-size: 11px; }
+  .la-node-label { font-size: 24px; }
+  .la-note { font-size: 24px; }
+  .la-steps { font-size: clamp(9px, 3.25cqw, 12px); }
+  .la-steps button { padding: .7rem 0; }
+  .la-trace figcaption { font-size: .92rem; }
+  .la-metrics button { font-size: 12px; }
+  .la-metrics span { font-size: 10px; }
+  .la-key { font-size: 10px; padding: .75rem .6rem 0; gap: .5rem; }
+  .la-sessions { gap: .15rem; margin-inline: .7rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .la-target .la-lift, .la-track i { transition: none; }
   .la-signal { animation: none; stroke-dashoffset: -46; }
@@ -438,7 +482,6 @@
 .la-trace[data-dark=true] .la-board { --la-lid-rest: #30302e; }
 .la-board .la-target:is(:hover, :focus-visible, [aria-pressed=true]) .la-lift { transform: none; }
 .la-agent-chips .la-target:hover .la-lift { transform: translateY(-12px); }
-
 .la-timing {
   margin: 1.75rem 0;
   padding: 1.3rem;
