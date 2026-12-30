@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { CacheLine, CapacityChart, ClusterDiagram, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
+import { CacheLine, CapacityChart, ClusterDiagram, CpuTimeline, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -331,6 +331,7 @@ if (_hits[i].colliderInstanceID == 0)
             <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html#cpu-interface-files" target="_blank" rel="noreferrer"><code>cpu.stat</code></a>{' '}
             helps distinguish these pauses from slow raycasts.
           </p>
+          <CpuTimeline />
           <p>
             I set the job thread count explicitly in the Kubernetes pod spec, requested
             eight vCPUs per worker, and left room for bursts above measured CPU demand.

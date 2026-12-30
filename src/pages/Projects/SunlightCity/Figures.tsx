@@ -270,3 +270,35 @@ export function ClusterDiagram() {
     </figure>
   );
 }
+
+export function CpuTimeline() {
+  const [limited, setLimited] = useState(true);
+
+  return (
+    <figure className="diagram cpu-timeline">
+      <h4>Why one pause delays the whole batch</h4>
+      <div className="figure-options">
+        <button type="button" aria-pressed={limited} onClick={() => setLimited(true)}>Tight CPU limit</button>
+        <button type="button" aria-pressed={!limited} onClick={() => setLimited(false)}>With headroom</button>
+      </div>
+      <div className="cpu-lanes" data-limited={limited} aria-hidden="true">
+        <span>Ray jobs</span>
+        <div className="cpu-lane">
+          <span className="cpu-work">Cast rays</span>
+          <span className="cpu-pause">{limited && 'Paused'}</span>
+          <span className="cpu-finish" />
+        </div>
+        <span>Main thread</span>
+        <div className="cpu-lane">
+          <span className="cpu-wait">Wait for all rays</span>
+          <span className="cpu-read">Read hits</span>
+        </div>
+      </div>
+      <figcaption aria-live="polite">
+        {limited
+          ? 'Once the container spends its CPU budget, Linux pauses its threads until the budget resets. The main thread still needs the last few rays.'
+          : 'With enough CPU time for the burst, the same rays finish in one go. The main thread can read the hits sooner.'}
+      </figcaption>
+    </figure>
+  );
+}
