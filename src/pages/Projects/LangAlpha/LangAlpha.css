@@ -438,3 +438,41 @@
 .la-trace[data-dark=true] .la-board { --la-lid-rest: #30302e; }
 .la-board .la-target:is(:hover, :focus-visible, [aria-pressed=true]) .la-lift { transform: none; }
 .la-agent-chips .la-target:hover .la-lift { transform: translateY(-12px); }
+
+.la-timing {
+  margin: 1.75rem 0;
+  padding: 1.3rem;
+  border: 1px solid #d9d9d6;
+  border-radius: 12px;
+  font: 13px var(--mono);
+  container-type: inline-size;
+}
+.la-timing button {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.la-timing-heading, .la-timing-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.la-timing-heading { margin-bottom: 1.4rem; }
+.la-timing-heading span { color: #686868; font-size: 12px; }
+.la-timing-row { margin-block: .6rem; }
+.la-timing-row > button { text-align: left; padding-block: .6rem; min-width: 11ch; }
+.la-timing-row > button:is(:hover,[aria-pressed=true]) { color: #bd3309; text-decoration: underline; text-underline-offset: 4px; }
+.la-timing-bar { display: flex; flex: 1; min-width: 0; height: 2.25rem; gap: 2px; }
+.la-timing-bar button { flex-basis: 0; min-width: 0; background: #cececa; overflow: hidden; }
+.la-timing-bar button:not(:empty) { background: #333; color: white; }
+.la-timing-bar button:is([aria-pressed=true], :hover) { background: #fc5b29; color: #151515; }
+.la-phase-list { display: flex; flex-wrap: wrap; gap: .25rem; margin-block: 1.3rem; }
+.la-phase-list button { flex: 1; background: #f6f6f4; padding: .6rem; font-size: 12px; white-space: nowrap; }
+.la-phase-list strong { display: block; margin-top: .3rem; }
+.la-phase-list button:is(:hover,[aria-pressed=true]) { box-shadow: inset 0 2px #fa501d; color: #bd3309; }
+.la-timing figcaption { font: .96rem/1.6 var(--sans); color: #444; }
+.la-timing figcaption strong { display: block; color: #151515; }
+@container (max-width: 540px) {
+  .la-timing-row { flex-wrap: wrap; gap: 0; margin-block: .3rem; }
+  .la-timing-bar { order: 1; flex-basis: 100%; }
+  .la-timing-heading { flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+}

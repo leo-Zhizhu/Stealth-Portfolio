@@ -6,6 +6,7 @@ import homepage from '../../../assets/projects/langalpha-home.webp';
 import { study } from './study';
 import { DataFlow, Sandbox, SystemMap } from './Research';
 import { Interface, Memory, Monitoring } from './Continuity';
+import { SessionTiming } from './SessionTiming';
 import './LangAlpha.css';
 
 const repository = 'https://github.com/ginlix-ai/LangAlpha';
@@ -322,6 +323,20 @@ export function LangAlpha() {
             If we timed only successful turns, the slower request would disappear from the
             measurements. If we forgot to lower the active count, the system would look busy
             long after the work had stopped. The test checks both outcomes.
+          </p>
+          <h3>Two slow sessions, two different fixes</h3>
+          <p>
+            Now suppose readers are waiting longer for the first sign of progress. Timings for
+            each stage point to the work of getting the sandbox ready. The two requests below
+            each spend 840 ms there. One resumes a stopped computer and the other reuses a
+            running one. Select a row to find the longest part of each wait.
+          </p>
+          <SessionTiming />
+          <p>
+            The first request spends 620 ms restoring files. I’d check how much data it
+            recovered and how quickly storage delivered it. The second waits 640 ms for
+            another operation to release the computer. Faster storage might help the first
+            reader. To help the second, I’d look for work we can move outside the lock.
           </p>
           <Evidence links={{
             'Browser benchmarks': 'web/e2e/perf/README.md',
