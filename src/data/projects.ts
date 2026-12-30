@@ -1,7 +1,7 @@
-import sunlightCity from '../assets/projects/sunlightcity1.webp';
+import bonsai from '../assets/projects/bonsai.webp';
+import explainingMarkets from '../assets/projects/explaining-markets.webp';
 import langAlpha from '../assets/projects/langalpha.webp';
-import nebulaFlow from '../assets/projects/nebulaflow.webp';
-import quantumVision from '../assets/projects/quantumvision.webp';
+import sunlightCity from '../assets/projects/sunlightcity1.webp';
 import newYork from '../assets/citymaps/new_york.webp';
 import newYorkContrast from '../assets/citymaps/new_york_contrast.webp';
 
@@ -19,15 +19,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'sunlightcity',
-    title: 'Sunlight City',
-    subtitle: 'Distributed sunlight simulation for shade-aware walking routes',
-    description: 'A cluster of 54 Unity workers and nine PostgreSQL data shards maps sunlight across Manhattan for pedestrian routing.',
-    tags: ['C#', 'Unity', 'Python', 'Kubernetes', 'PostgreSQL', 'PostGIS'],
-    image: sunlightCity,
+    id: 'bev-perception',
+    title: 'BEV Perception Pipeline',
+    subtitle: 'Real-time data curation for agricultural robots at Bonsai Robotics',
+    description: 'An onboard system uses a bird’s-eye view of the orchard to choose which sensor recordings to save for review.',
+    tags: ['C++', 'ROS 2', 'PyTorch', 'TensorRT'],
+    image: bonsai,
     backgroundMap: newYorkContrast,
-    color: '#FF6B6B',
-    path: '/projects/sunlightcity'
+    color: '#fa501d',
+    path: '/projects/bev-perception'
+  },
+  {
+    id: 'explaining-markets',
+    title: 'Explaining Markets',
+    subtitle: 'Two top-125 entries in Optiver’s live earnings prediction challenge',
+    description: 'Tower and Renaissance read earnings reports and forecast how each stock will move relative to its peers.',
+    tags: ['Python', 'Modal', 'PostgreSQL', 'Redis', 'React'],
+    image: explainingMarkets,
+    backgroundMap: newYork,
+    color: '#fa501d',
+    path: '/projects/explaining-markets'
   },
   {
     id: 'langalpha',
@@ -41,25 +52,14 @@ export const projects: Project[] = [
     path: '/projects/langalpha'
   },
   {
-    id: 'nebulaflow',
-    title: 'Nebula Flow',
-    subtitle: 'Distributed stream processing engine',
-    description: 'High-throughput, low-latency data processing engine for real-time analytics at scale.',
-    tags: ['Go', 'Kubernetes', 'gRPC', 'Redis'],
-    image: nebulaFlow,
-    backgroundMap: newYork,
-    color: '#4ECDC4',
-    path: '/projects/nebulaflow'
-  },
-  {
-    id: 'quantum-vision',
-    title: 'Quantum Vision',
-    subtitle: 'AI-powered medical imaging diagnostics',
-    description: 'Deep learning models for early detection of neurological conditions through advanced MRI analysis.',
-    tags: ['PyTorch', 'React', 'TypeScript', 'AWS'],
-    image: quantumVision,
+    id: 'sunlightcity',
+    title: 'Sunlight City',
+    subtitle: 'Distributed sunlight simulation for shade-aware walking routes',
+    description: 'A cluster of 54 Unity workers and nine PostgreSQL data shards maps sunlight across Manhattan for pedestrian routing.',
+    tags: ['C#', 'Unity', 'Python', 'Kubernetes', 'PostgreSQL', 'PostGIS'],
+    image: sunlightCity,
     backgroundMap: newYorkContrast,
-    color: '#45B7D1',
-    path: '/projects/quantumvision'
+    color: '#FF6B6B',
+    path: '/projects/sunlightcity'
   }
 ];
