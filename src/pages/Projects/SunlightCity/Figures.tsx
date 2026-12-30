@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 // The 09:00–14:00 columns from docs/assets/exposure_heatmap_light.svg (12-date run).
 const exposure: [string, number[]][] = [
   ['Jan', [30, 34, 38, 41, 47, 54]],
@@ -149,6 +151,89 @@ export function ShardDiagram() {
         <text x="265" y="195" textAnchor="middle">Shade</text>
       </svg>
       <figcaption>The midpoint puts every sample on this edge in section A. A building in B still shades points on both sides.</figcaption>
+    </figure>
+  );
+}
+
+// Mirrors distributed/orchestrator/model.py. Only full worker slots contribute
+// two streams each, and an instance saturates at twelve concurrent COPY streams.
+const samples = points * stepsPerDay * 60;
+const edgeTotals = 6700 * stepsPerDay * 60;
+const deadline = 15 * 60;
+
+function runSeconds(workers: number, shards: number) {
+  const streams = Math.min(12, 2 * Math.max(1, Math.floor(workers / shards)));
+  const compute = samples / (workers * workerRate);
+  const write = samples / (shards * streams * 200000);
+  const reduce = (samples / 12000000 + edgeTotals / 600000) / shards;
+  return 45 + Math.max(compute, write) + reduce + 30;
+}
+
+function duration(seconds: number) {
+  const rounded = Math.round(seconds);
+  if (rounded < 60) return `${rounded}s`;
+  return `${Math.floor(rounded / 60)}m ${String(rounded % 60).padStart(2, '0')}s`;
+}
+
+export function CapacityChart() {
+  const [workers, setWorkers] = useState(54);
+  const [shards, setShards] = useState(9);
+  const normal = runSeconds(workers, shards);
+  const fewerWorkers = Math.floor(workers * 0.9);
+  const reduced = runSeconds(fewerWorkers, shards - 1);
+  const scenarios = [
+    { label: 'Full capacity', seconds: normal },
+    { label: 'Fewer machines', seconds: reduced },
+    { label: '15% slower rates', seconds: normal / 0.85 },
+    { label: 'Both conditions', seconds: reduced / 0.85 },
+  ];
+  const margin = Math.round(deadline - reduced / 0.85);
+
+  return (
+    <figure className="diagram capacity-chart">
+      <h4>Capacity model for the 60-date run</h4>
+      <div className="figure-options capacity-presets">
+        {[[40, 6], [54, 9]].map(([w, s]) => (
+          <button
+            type="button"
+            key={w}
+            aria-pressed={workers === w && shards === s}
+            onClick={() => { setWorkers(w); setShards(s); }}
+          >
+            {w} workers · {s} shards
+          </button>
+        ))}
+      </div>
+      <div className="capacity-controls">
+        <label>
+          <span>Workers <strong>{workers}</strong></span>
+          <input type="range" min="36" max="72" value={workers} onChange={event => setWorkers(Number(event.target.value))} />
+        </label>
+        <label>
+          <span>Data shards <strong>{shards}</strong></span>
+          <input type="range" min="4" max="20" value={shards} onChange={event => setShards(Number(event.target.value))} />
+        </label>
+      </div>
+      <div className="chart-row chart-axis" aria-hidden="true">
+        <div className="chart-track"><span>15 min target</span></div>
+      </div>
+      {scenarios.map(({ label, seconds }) => (
+        <div className="chart-row" key={label}>
+          <span>{label}</span>
+          <div className="chart-track">
+            <div className={seconds > deadline ? 'chart-bar late' : 'chart-bar'} style={{ width: `${seconds / (2 * deadline) * 100}%` }} />
+          </div>
+          <strong>{duration(seconds)}</strong>
+        </div>
+      ))}
+      <output aria-live="polite">
+        With both conditions, the run finishes {margin === 0 ? 'at' :
+          `${duration(Math.abs(margin))} ${margin < 0 ? 'over' : 'under'}`} the target.
+      </output>
+      <figcaption>
+        Losing one shard and 10% of the workers leaves {fewerWorkers} workers and {shards - 1} shards.
+        The 15% slowdown applies to every stage.
+      </figcaption>
     </figure>
   );
 }

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { CacheLine, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
+import { CacheLine, CapacityChart, ExposureHeatmap, RoadGrid, ShardDiagram, WorkerRates } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -254,6 +254,7 @@ if (_hits[i].colliderInstanceID == 0)
             on time even if throughput fell by 15%, including when the cluster also lost
             one shard and 10% of its workers.
           </p>
+          <CapacityChart />
           <p>
             I also required enough write capacity to stay at least 10% ahead of the
             workers after losing a shard, and enough workers to use every write stream
