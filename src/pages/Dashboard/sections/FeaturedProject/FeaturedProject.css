@@ -231,6 +231,18 @@
   display: flex;
 }
 
+.folder-dots .project-playback {
+  width: 32px;
+  height: 32px;
+  margin-right: 4px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.folder-dots .project-playback:is(:hover, :focus-visible) {
+  color: #111;
+  background: rgba(255, 255, 255, 0.4);
+}
+
 .folder-dots .dot {
   width: 24px;
   height: 32px;
@@ -267,7 +279,8 @@
     transition: opacity 160ms ease-out;
   }
 
-  .project-controls button {
+  .project-controls button,
+  .folder-dots .project-playback {
     transition: color 150ms, background-color 150ms;
   }
 
