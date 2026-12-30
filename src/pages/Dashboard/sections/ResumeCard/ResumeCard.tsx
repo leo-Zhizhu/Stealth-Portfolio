@@ -46,7 +46,7 @@ export function ResumeCard({ variants }: { variants: any }) {
                     <Download size={18} />
                     Download
                   </a>
-                  <button className="modal-close-btn" onClick={() => setIsPreviewOpen(false)}>
+                  <button className="modal-close-btn" aria-label="Close resume" onClick={() => setIsPreviewOpen(false)}>
                     <X size={20} />
                   </button>
                 </div>
