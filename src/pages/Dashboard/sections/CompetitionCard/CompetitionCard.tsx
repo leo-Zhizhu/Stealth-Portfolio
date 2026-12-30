@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import frcCoverImg from '../../../../assets/competition/FRC cover.webp';
+import frcCoverImg from '../../../../assets/previews/FRC cover.webp';
 import './CompetitionCard.css';
 
 const warmGlobe = () => import('../../../Competitions/Competitions');

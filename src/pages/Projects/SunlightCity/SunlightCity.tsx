@@ -20,7 +20,7 @@ const sections = [
   { id: 'qa', label: 'Q&A' },
 ];
 
-export function SunlightCity() {
+export default function SunlightCity() {
   return (
     <motion.div
       initial={{ opacity: 0 }}

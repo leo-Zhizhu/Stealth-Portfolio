@@ -68,3 +68,11 @@
     font-size: clamp(1.25rem, 7cqi, 2.2rem) !important;
   }
 }
+
+@container (min-width: 691px) and (max-width: 1340px) {
+  .bento-section .competition-card {
+    grid-column: 1 / -1 !important;
+    grid-row: span 1;
+    min-height: 11rem;
+  }
+}

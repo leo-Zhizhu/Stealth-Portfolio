@@ -125,3 +125,10 @@
     padding: 1rem;
   }
 }
+
+@media (max-width: 460px) {
+  .modal-header { padding: 0.75rem; }
+  .modal-header h2 { font-size: 1rem; }
+  .modal-actions { gap: 0.5rem; }
+  .modal-download-btn { padding: 0.6rem; }
+}

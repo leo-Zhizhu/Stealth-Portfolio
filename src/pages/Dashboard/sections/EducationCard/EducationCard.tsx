@@ -1,5 +1,5 @@
 import { preload } from 'react-dom';
-import backgroundMap from '../../../../assets/citymaps/new_york.webp';
+import backgroundMap from '../../../../assets/previews/new_york.webp';
 import { useNavigate } from 'react-router-dom';
 import { GraduationCap } from 'lucide-react';
 import './EducationCard.css';

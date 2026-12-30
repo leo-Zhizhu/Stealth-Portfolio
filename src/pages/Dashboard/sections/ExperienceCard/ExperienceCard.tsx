@@ -1,5 +1,5 @@
 import { Briefcase } from 'lucide-react';
-import banner2Img from '../../../../assets/background/banner2.webp';
+import banner2Img from '../../../../assets/previews/banner2.webp';
 import './ExperienceCard.css';
 
 const experiences = [

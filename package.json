@@ -8,11 +8,13 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "preview:worker": "wrangler dev --local --ip 127.0.0.1 --port 8787 --var SITE_ORIGIN:http://127.0.0.1:8787 --var CONTACT_FROM:preview@example.com --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA",
+    "preview:worker": "wrangler dev --local --infer-origin-from-routes=false --ip 127.0.0.1 --port 8787 --var SITE_ORIGIN:http://127.0.0.1:8787 --var CONTACT_FROM:preview@example.com --var TURNSTILE_SITE_KEY:1x00000000000000000000AA --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:e2e": "npm run build && playwright test",
     "check": "npm run lint && npm test && npm run build",
-    "deploy": "npm run check && wrangler deploy"
+    "deploy": "npm run check && wrangler deploy",
+    "prebuild": "node scripts/previews.mjs",
+    "predev": "node scripts/previews.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

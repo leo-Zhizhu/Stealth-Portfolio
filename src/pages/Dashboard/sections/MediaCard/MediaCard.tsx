@@ -1,6 +1,6 @@
 import { inbox } from '../../../../data/contact';
 import { Mail, Phone } from 'lucide-react';
-import bannerImg from '../../../../assets/background/banner1.webp';
+import bannerImg from '../../../../assets/previews/banner1.webp';
 import './MediaCard.css';
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (

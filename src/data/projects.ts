@@ -1,9 +1,9 @@
-import bonsai from '../assets/projects/bonsai.webp';
+import bonsai from '../assets/previews/bonsai.webp';
 import explainingMarkets from '../assets/projects/explaining-markets.webp';
 import langAlpha from '../assets/projects/langalpha.webp';
-import sunlightCity from '../assets/projects/sunlightcity1.webp';
-import newYork from '../assets/citymaps/new_york.webp';
-import newYorkContrast from '../assets/citymaps/new_york_contrast.webp';
+import sunlightCity from '../assets/previews/sunlightcity1.webp';
+import newYork from '../assets/previews/new_york.webp';
+import newYorkContrast from '../assets/previews/new_york_contrast.webp';
 
 export interface Project {
   id: string;

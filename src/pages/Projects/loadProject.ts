@@ -1,8 +1,15 @@
-export const loadBEV = () => import('./BEVPerception/BEVPerception');
-export const loadMarkets = () => import('./ExplainingMarkets/ExplainingMarkets');
+import type { projectIds } from '../../data/routes';
 
-// Keep the two interactive studies out of the dashboard bundle.
+export const projectLoaders = {
+  'bev-perception': () => import('./BEVPerception/BEVPerception'),
+  'explaining-markets': () => import('./ExplainingMarkets/ExplainingMarkets'),
+  langalpha: () => import('./LangAlpha/LangAlpha'),
+  sunlightcity: () => import('./SunlightCity/SunlightCity'),
+} satisfies Record<typeof projectIds[number], () => Promise<unknown>>;
+
+// Start downloading only the study a visitor points to or focuses.
 export function warmProject(id: string) {
-  const load = id === 'explaining-markets' ? loadMarkets : id === 'bev-perception' ? loadBEV : null;
-  if (load) void load().catch(() => undefined);
+  if (Object.hasOwn(projectLoaders, id)) {
+    void projectLoaders[id as keyof typeof projectLoaders]().catch(() => undefined);
+  }
 }

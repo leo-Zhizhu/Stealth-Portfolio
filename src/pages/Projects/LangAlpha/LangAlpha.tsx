@@ -71,7 +71,7 @@ function Homepage() {
   );
 }
 
-export function LangAlpha() {
+export default function LangAlpha() {
   const [threshold, setThreshold] = useState(3);
   const sample = study(threshold);
 
