@@ -73,11 +73,11 @@ export function FeaturedProject() {
 
       <div className="project-controls">
         <button type="button" aria-label="Previous project" onClick={() => step(-1)}>
-          <ChevronLeft size={18} strokeWidth={1.8} aria-hidden="true" />
+          <ChevronLeft size={24} strokeWidth={2.4} aria-hidden="true" />
         </button>
         <span className="project-counter">{currentIndex + 1} / {projects.length}</span>
         <button type="button" aria-label="Next project" onClick={() => step(1)}>
-          <ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" />
+          <ChevronRight size={24} strokeWidth={2.4} aria-hidden="true" />
         </button>
       </div>
 

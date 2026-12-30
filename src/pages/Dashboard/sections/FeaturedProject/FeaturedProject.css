@@ -111,7 +111,7 @@
 
 .folder-header {
   min-height: 20px;
-  padding-right: 7rem;
+  padding-right: 8.5rem;
 }
 
 .folder-header h3 {
@@ -127,13 +127,14 @@
   grid-area: 2 / 1;
   place-self: start end;
   z-index: 3;
+  gap: 0.625rem;
   margin-top: calc(var(--tab-height) + var(--cover-top) - 9px);
-  margin-right: calc(var(--cover-inset) - 10px);
-  color: rgba(0, 0, 0, 0.55);
+  margin-right: var(--cover-inset);
+  color: rgba(0, 0, 0, 0.68);
 }
 
 .project-counter {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -153,12 +154,20 @@
 .project-controls button {
   width: 40px;
   height: 40px;
+  color: #212124;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
 .project-controls button:hover,
 .project-controls button:focus-visible {
-  color: #111;
-  background: rgba(0, 0, 0, 0.06);
+  color: #08060d;
+  background: #fff;
+}
+
+.project-controls button:active {
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .folder-layout :focus-visible {
@@ -309,6 +318,13 @@
 }
 
 @container (max-width: 350px) {
+  .project-controls {
+    gap: 0.25rem;
+    margin-right: calc(var(--cover-inset) - 6px);
+  }
+
+  .folder-header { padding-right: 7rem; }
+
   .folder-header h3 {
     font-size: 0.65rem;
     letter-spacing: 0.12em;
