@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# Zhu (Leo) Zhi · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19, TypeScript, React Router and Vite. This directory is the root of [Stealth-Portfolio](https://github.com/leo-Zhizhu/Stealth-Portfolio). The website builds independently of the local map generator.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node 22.19 and npm 10, the versions used to validate this checkout.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci                 # First checkout, or after the lockfile changes
+npm run dev            # Vite prints the local URL and reloads edits
+npm run lint           # ESLint
+npm run build          # TypeScript check and production output in dist/
+npm run preview        # Serve the latest build locally
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+From the parent workspace, `./dev --open` starts the same app at [127.0.0.1:5173](http://127.0.0.1:5173/) and opens the browser. Leave it running while editing. Use Ctrl+C in its terminal to stop it. The parent shortcuts are local to this workspace.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Directory guide
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+Portfolio/
+├── index.html                     Browser entry, title and favicon
+├── package.json, package-lock.json npm scripts and locked dependencies
+├── vite.config.ts, tsconfig*.json  Build and TypeScript settings
+├── eslint.config.js                Code checks
+├── public/
+│   ├── favicon.svg
+│   └── fabric-kit-LICENSE.txt      Globe attribution, included in production
+├── experiments/                    Prior particle demos, excluded from dist
+├── src/
+│   ├── main.tsx                    Mount React and BrowserRouter
+│   ├── App.tsx                     Application routes
+│   ├── index.css, vite-env.d.ts    Global styles and asset types
+│   ├── components/
+│   │   └── Layout/                 Shared layout, Back arrow and scroll management
+│   ├── data/
+│   │   ├── projects.ts             Carousel order, copy, tags, art and URLs
+│   │   └── competitions.ts         Dial order, locations, summaries and links
+│   ├── assets/
+│   │   ├── citymaps/               WebP backgrounds and Sunlight City 3D map
+│   │   ├── background/             Media and experience banners
+│   │   ├── competition/            Competition imagery
+│   │   ├── education/              School emblems
+│   │   ├── projects/               Project previews
+│   │   └── resume.pdf              Preview and download source
+│   └── pages/
+│       ├── Dashboard/
+│       │   └── sections/
+│       │       ├── Hero/           Bio, quotes, tech tags and interactive ASCII sharks
+│       │       ├── BentoGrid/      Card order and breakpoints
+│       │       ├── ResumeCard/
+│       │       ├── EducationCard/
+│       │       ├── MediaCard/
+│       │       ├── ExperienceCard/
+│       │       ├── FeaturedProject/
+│       │       └── CompetitionCard/
+│       ├── Education/              School entries and coursework
+│       ├── Competitions/           Event details and globe view switch
+│       │   └── globe/              Layout, input, animation, renderer and world data
+│       ├── About/                  Placeholder
+│       └── Projects/
+│           ├── Projects.tsx        Project ID to component mapping
+│           ├── Projects.css        Shared detail page styles
+│           ├── SunlightCity/       Case study, Mermaid diagrams and MathJax
+│           ├── NebulaFlow/
+│           └── QuantumVision/
+├── dist/                           Generated by npm run build, ignored
+└── node_modules/                   Installed dependencies, ignored
 ```
+
+## Common changes
+
+- **Bio, media links and experience** live in the corresponding component in `src/pages/Dashboard/sections/`. The résumé preview and download both use `src/assets/resume.pdf`.
+- **New project** — add a preview to `src/assets/projects/`, add a record to `src/data/projects.ts`, create a detail component in `src/pages/Projects/`, then register it under the same ID in `Projects.tsx`. Its URL should be `/projects/<id>`. The featured carousel is at `/dashboard#projects`.
+- **New competition** — add one record to `src/data/competitions.ts` in dial order. Use a unique ID, a two-letter country code, decimal degrees (west and south are negative), and a date ending in the four-digit year. Repeat visits automatically show the year on the dial. The `frc` helper takes a Blue Alliance event key and adds the event and team links. The initial view is set by `openingEvent` in `Competitions.tsx`.
+- **New page** — add the page folder and its route in `App.tsx`. The shared layout provides a Back arrow and restores the scroll position on return.
+- **New background** — export a WebP copy of the map in `src/assets/citymaps/`. Reference it from the page CSS with a relative URL, or import it in `data/projects.ts` for a carousel card. Vite fingerprints imported assets and excludes unused alternatives. Use `public/` for files that require a fixed URL. Everything there is copied into the build.
+- **Validation** — run lint and build, then use preview. Check a direct reload of `/projects/sunlightcity`, the résumé, education and competitions links, the swimming sharks, and the carousel at phone and desktop widths. The case study loads MathJax from jsDelivr and imports Mermaid as diagrams approach the viewport.
+
+The hero takes visual inspiration from [ASCII Sharks](https://github.com/stackedlol/ascii-sharks). Its local canvas responds to hover and taps, pauses off screen and shows a still scene for reduced motion.
+
+The competition globe adapts [Aditya Sur’s Fabric Kit Globe](https://fabrickit.org/docs/globe) under the [MIT license](public/fabric-kit-LICENSE.txt). The local `world.json` contains the ISO codes and run-length encoded grid from the [component registry](https://fabrickit.org/r/globe.json), based on [Natural Earth countries at 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/). City pins use the event coordinates separately. To check the page, try both views, switch between the two Shanghai events, and test arrow keys, dragging, scrolling and reduced motion.
+
+A static host needs a fallback to `index.html` for browser navigation to React routes. Serve real files such as the résumé directly. For public use of the map backgrounds, include a legible [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) credit near the maps. See the [OSMF attribution guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines).
