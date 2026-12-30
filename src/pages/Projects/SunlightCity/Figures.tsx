@@ -105,3 +105,21 @@ export function WorkerRates() {
     </figure>
   );
 }
+
+export function CacheLine() {
+  return (
+    <figure className="diagram">
+      <h4>What fits in one 64-byte cache line?</h4>
+      <div className="origin-line" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, i) => (
+          <span key={i}><span>x</span><span>y</span><span>z</span></span>
+        ))}
+        <span>x</span>
+      </div>
+      <figcaption>
+        Each coordinate takes four bytes. Starting at a cache line boundary, five
+        complete ray origins fit alongside the first coordinate of the sixth.
+      </figcaption>
+    </figure>
+  );
+}

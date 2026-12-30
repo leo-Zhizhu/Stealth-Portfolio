@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ProjectHero, SectionNav } from '../CaseStudy';
 import nycMap from '../../../assets/citymaps/NYC_3D_1.webp';
-import { ExposureHeatmap, RoadGrid, WorkerRates } from './Figures';
+import { CacheLine, ExposureHeatmap, RoadGrid, WorkerRates } from './Figures';
 import './SunlightCity.css';
 
 const repository = 'https://github.com/leo-Zhizhu/SunlightCity------Large-Scale-Simulation-Data-Pipeline';
@@ -151,6 +151,7 @@ export function SunlightCity() {
             per window and stored the coordinates in a contiguous array. The point IDs
             stayed in a separate array until the database writer needed them.
           </p>
+          <CacheLine />
           <p>
             I reused native arrays for ray commands and hits. All I needed from each hit
             was a yes or no, so I read the collider’s integer ID directly. That avoided

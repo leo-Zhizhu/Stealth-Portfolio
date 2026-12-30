@@ -235,6 +235,41 @@
   background: var(--coral);
 }
 
+.sunlight-city .origin-line {
+  display: grid;
+  grid-template-columns: repeat(5, 3fr) 1fr;
+  gap: 3px;
+  color: white;
+  font: 0.95rem/1 var(--mono);
+}
+
+.sunlight-city .origin-line > span {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  background: var(--ink);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.sunlight-city .origin-line > span:nth-child(even) {
+  background: #606978;
+}
+
+.sunlight-city .origin-line > span:last-child {
+  justify-content: center;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.sunlight-city .origin-line span span {
+  flex: 1;
+}
+
+.sunlight-city .origin-line span span + span {
+  border-left: 1px solid #ffffff45;
+}
+
 .sunlight-city p.equation {
   text-align: center;
   padding: 1.1rem;
