@@ -260,11 +260,6 @@
 }
 
 @media (max-width: 768px) {
-  .main-content:has(.case-study) {
-    margin-top: 3.75rem;
-    padding-top: 0.25rem;
-  }
-
   .case-study .section-box {
     padding: 1rem;
     overflow-wrap: anywhere;

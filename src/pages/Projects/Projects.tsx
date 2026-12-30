@@ -13,5 +13,5 @@ export function Projects() {
   const id = projectId.toLowerCase();
   if (!Object.hasOwn(projectPages, id)) return <NotFound />;
   const Study = projectPages[id];
-  return <Suspense fallback={<p role="status">Loading project…</p>}><Study /></Suspense>;
+  return <Suspense fallback={<p className="study-loading" role="status">Loading project…</p>}><Study /></Suspense>;
 }

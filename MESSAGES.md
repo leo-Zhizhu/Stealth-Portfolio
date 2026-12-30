@@ -2,7 +2,13 @@
 
 Readers can type or dictate a message at `/dashboard#message`, edit it, add an optional return email, and press the up arrow. The only destination is **zhizhu0730@gmail.com**. The Worker sends a plain-text email with the subject **New message from your portfolio**. Copy the optional address from the body to answer the reader. Treat it as unverified.
 
-## Turn on Gmail delivery
+## Production
+
+[Open the live form](https://ez4hal.com/dashboard#message). The sender is `portfolio@ez4hal.com`. The destination is verified with Cloudflare Email Service. The Turnstile secret lives in the Worker, outside Git. The public widget key and allowed origin live in [wrangler.jsonc](wrangler.jsonc). Check `https://ez4hal.com/api/message` for the public key and `local: false`. A successful GET alone does not confirm delivery.
+
+A live check requires a real browser. Submit a unique phrase and confirm that same phrase in Gmail. Automated tests use Cloudflare's testing keys solely on localhost. Never replace the production keys for testing. The message endpoint only accepts the canonical origin. HTTP and www page requests redirect to HTTPS on the apex domain.
+
+## Setup for a new account or domain
 
 The local preview cannot deliver real mail. Cloudflare needs your domain, your confirmation in Gmail, and a Turnstile key pair. You never need to give the website access to your Gmail account.
 
@@ -21,7 +27,7 @@ The local preview cannot deliver real mail. Cloudflare needs your domain, your c
 6. **Save the private key** in the deployed Worker under **Settings → Variables and Secrets → Add → Secret**. Name it `TURNSTILE_SECRET_KEY`, paste the widget secret and deploy the update. Use the [Worker secret settings](https://developers.cloudflare.com/workers/configuration/secrets/). Keep this out of Git, browser code, build output, and any variable starting with `VITE_`.
 7. **Confirm receipt.** Open the public dashboard in a private window. Send a short typed note with a unique phrase, then dictate a second note and edit one word before sending. Look for both emails in Gmail, including Spam. Verify the optional address, subject and edited wording. The success indicator means Cloudflare accepted the email. Checking Gmail confirms inbox delivery.
 
-If the domain is not ready, you can test the static site on `workers.dev` with the three public values blank. Verify the Gmail recipient before deploying the restricted binding. The form offers a mail app link when direct delivery is unavailable. On a preview hostname other than `SITE_ORIGIN`, it cannot send via the live Worker.
+The production configuration disables `workers.dev` and version preview URLs. When moving to another domain, update both custom domains in `wrangler.jsonc`, the redirects in `worker/index.ts`, and the production test URL in `playwright.config.mjs`. The form offers a mail app link when direct delivery is unavailable.
 
 ## Local checks
 

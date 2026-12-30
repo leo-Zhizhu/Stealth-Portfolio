@@ -57,9 +57,9 @@ export function Education() {
           <motion.div 
             key={index}
             className="education-card"
-            initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.2 }}
+            initial={{ opacity: 0.7, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
           >
             <div className="edu-card-header">
               <div className="edu-logo-wrapper">

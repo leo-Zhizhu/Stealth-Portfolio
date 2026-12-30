@@ -4,6 +4,26 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Zhu (Leo) Zhi’s portfolio of software engineering, machine learning, robotics and quantitative development projects." />
+    <script>
+      // A release may replace fingerprinted files between HTML and module requests.
+      function recoverAssets() {
+        if (!navigator.onLine || document.querySelector('#message textarea')?.value ||
+            document.querySelector('#message .voice-wave, #message .message-verification iframe')) return;
+        try {
+          const now = Date.now();
+          if (now - Number(sessionStorage.getItem('asset-retry')) < 30000) return;
+          sessionStorage.setItem('asset-retry', String(now));
+        } catch { return; }
+        location.reload();
+      }
+      addEventListener('error', ({ target }) => {
+        if (target instanceof Element && target.matches('script[src^="/assets/"], link[rel="stylesheet"][href^="/assets/"]')) {
+          recoverAssets();
+        }
+      }, true);
+      addEventListener('vite:preloadError', recoverAssets);
+    </script>
     <title>Zhu (Leo) Zhi | Portfolio</title>
   </head>
   <body>

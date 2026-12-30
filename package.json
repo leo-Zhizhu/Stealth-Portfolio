@@ -14,7 +14,8 @@
     "check": "npm run lint && npm test && npm run build",
     "deploy": "npm run check && wrangler deploy",
     "prebuild": "node scripts/previews.mjs",
-    "predev": "node scripts/previews.mjs"
+    "predev": "node scripts/previews.mjs",
+    "test:live": "PORTFOLIO_LIVE=1 playwright test"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

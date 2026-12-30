@@ -2,6 +2,17 @@
 
 React 19, TypeScript, React Router and Vite. This directory is the root of [Stealth-Portfolio](https://github.com/leo-Zhizhu/Stealth-Portfolio). The website builds independently of the local map generator.
 
+## Publish an update
+
+[ez4hal.com](https://ez4hal.com) runs on Cloudflare Workers Static Assets. The production Worker is `stealth-portfolio`. Cloudflare builds the repository root on pushes to `main`. The connected build runs `npm run check` (lint, unit tests, TypeScript and the Vite build) and deploys with `npx wrangler deploy`.
+
+1. Run `npm run check` locally. Use `npm run test:e2e` for the local Worker and Chrome tests, including simulated messages.
+2. Push your reviewed commit to `main`. Check **Workers & Pages → stealth-portfolio → Deployments** for the new version.
+3. Run `npm run test:live` to open every route on the production domain at phone and desktop widths. This sends no messages.
+4. To recover a release, roll back in **Deployments**, then revert the offending Git commit so the next build keeps the correction. For a manual release from an authenticated checkout, `npm run deploy` runs the checks and publishes directly. Avoid running it during a Git build.
+
+The source images stay in their original folders. Both dev and production builds run [scripts/previews.mjs](scripts/previews.mjs) to generate lighter WebP copies in the ignored `src/assets/previews/` folder. Edit the originals and restart the dev command when changing these files. Fingerprinted assets use a one-year immutable browser cache. The HTML revalidates. No R2 bucket is required.
+
 ## Run locally
 
 Use Node 22.19 and npm 10, the versions used to validate this checkout.
@@ -87,7 +98,7 @@ Portfolio/
 ## Common changes
 
 - **Bio, media links and experience** live in the corresponding component in `src/pages/Dashboard/sections/`. The résumé preview and download both use `src/assets/resume.pdf`.
-- **New project** — add a preview to `src/assets/projects/`, add a record to `src/data/projects.ts`, create a detail component in `src/pages/Projects/`, then register the same ID in `src/data/routes.ts` and `Projects.tsx`. Its URL should be `/projects/<id>`. The featured carousel is at `/dashboard#projects`.
+- **New project** — add a preview to `src/assets/projects/`, add a record to `src/data/projects.ts`, create a detail component in `src/pages/Projects/`, then register the same ID in `src/data/routes.ts` and `src/pages/Projects/loadProject.ts`. Export the study as the default component. Its URL should be `/projects/<id>`. The featured carousel is at `/dashboard#projects`.
 - **New competition** — add one record to `src/data/competitions.ts` in dial order. Use a unique ID, a two-letter country code, decimal degrees (west and south are negative), and a date ending in the four-digit year. Repeat visits automatically show the year on the dial. The `frc` helper takes a Blue Alliance event key and adds the event and team links. The initial view is set by `openingEvent` in `Competitions.tsx`.
 - **New page** — add the page folder, declare its path in `src/data/routes.ts` and use that path in `App.tsx`. The shared layout provides a Back arrow and restores the scroll position on return.
 - **New background** — export a WebP copy of the map in `src/assets/citymaps/`. Reference it from the page CSS with a relative URL, or import it in `data/projects.ts` for a carousel card. Vite fingerprints imported assets and excludes unused alternatives. Use `public/` for files that require a fixed URL. Everything there is copied into the build.

@@ -92,3 +92,11 @@
     font-size: clamp(2rem, 10vw, 3rem);
   }
 }
+
+/* Reserve the back button space before a lazy study arrives. */
+@media (max-width: 768px) {
+  .main-content:has(.case-study, .study-loading) {
+    margin-top: 3.75rem;
+    padding-top: 0.25rem;
+  }
+}
