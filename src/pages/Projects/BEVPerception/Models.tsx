@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Plate, Scene, Switch, Target, Trace, Wire } from '../LangAlpha/Trace';
+import { Grid2X2, TextCursorInput } from 'lucide-react';
+import { Module, Plate, Scene, Switch, Target, Trace, Wire } from '../LangAlpha/Trace';
 
 const accent = 'var(--la-accent)';
 const ink = 'var(--la-text)';
@@ -146,6 +147,99 @@ export function Backbone() {
             <text className="la-node-label" y="81">Voxels</text>
           </Target>
         </Scene>
+      )}
+    </Trace>
+  );
+}
+
+function Vector({ x, y, seed }: { x: number; y: number; seed: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x="-54" width="108" y="-13" height="26" fill="var(--la-paper)" />
+      {Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 9 - 54} y="-13" width="7" height="26"
+        fill={i % 4 === seed ? accent : ink} opacity={.25 + ((i * 7 + seed) % 9) / 12} />)}
+    </g>
+  );
+}
+
+export function Teacher() {
+  const [target, setTarget] = useState(0);
+  const trunk = target === 1;
+  const word = trunk ? 'trunk' : 'canopy';
+  return (
+    <Trace name="TIPSv2" controls={<Switch label="Image patch and phrase" options={['Canopy', 'Trunk']}
+      value={target} onChange={setTarget} step={4} />} steps={[
+      {
+        name: 'Patches', title: 'Cut the image into tiles',
+        detail: 'The vision transformer turns each tile into a list of numbers called a token. A position embedding tells it where the tile came from. Special summary tokens travel alongside the image tiles.',
+        output: 'Image patches\n+ position + summary',
+      },
+      {
+        name: 'Vision', title: 'Let tiles borrow context',
+        detail: 'Each attention layer learns which other tokens matter to a tile. A feed-forward layer then updates that tile individually. Both operations add their changes to the incoming features, so earlier clues can survive many blocks.',
+        output: 'Vision transformer\nRepeated blocks',
+      },
+      {
+        name: 'Readout', title: 'Keep local and global clues separate',
+        detail: 'Read the last attention layer’s projected values at the patch positions for a spatial feature map. The summary tokens give a separate description of the view as a whole. Only the patch map tells us where to look.',
+        output: 'Patch grid\nImage summary',
+      },
+      {
+        name: 'Text', title: 'Encode a short phrase separately',
+        detail: `The text encoder splits “tree ${word}” into tokens, adds positions and applies its own transformer blocks. It normalizes the output and averages over the non-padding tokens to give one vector for the phrase.`,
+        output: `“tree ${word}”\n→ text vector`,
+      },
+      {
+        name: 'Match', title: 'Compare two directions',
+        detail: 'After scaling each vector to unit length, their dot product measures the angle between them. Similar directions give a high score. The highlighted tile and the phrase are an illustrative match. The arrows show the idea in two dimensions.',
+        output: 'Cosine similarity\nOne score per patch',
+      },
+    ]}>
+      {({ index }) => (
+        <>
+          <Scene height={405} label="Separate vision and text transformers produce local image features, a scene summary and a phrase vector">
+            <Wire step={1} d="M187 113H238L290 84" />
+            <Wire step={2} d="M358 94 L428 56 H510 M358 95L436 138 H510" />
+            <Wire step={3} d="M186 291H244L291 265 M367 278 L434 315 H509" />
+            <Wire step={4} d="M564 138H605L675 194 M563 315H603L676 250" />
+            <Target step={0} x={103} y={109} label="Patch tokens">
+              <CameraFrame trunk={trunk} />
+              <text className="la-node-label" y="85">Patch tokens</text>
+            </Target>
+            <Module step={1} x={310} y={80} layers={3} size={71} label="Image tower" icon={Grid2X2} face="ViT" ink />
+            <Target x={512} y={56} step={2} label="Image readouts">
+              <Vector x={0} y={0} seed={1} />
+              <Vector x={0} y={82} seed={trunk ? 3 : 2} />
+              <text className="la-node-label" y="-24">Scene</text>
+              <text className="la-node-label" y="122">Patch</text>
+            </Target>
+            <Target step={3} x={105} y={297} label="Phrase tokens">
+              <rect x="-83" y="-28" width="166" height="56" rx="5" fill="var(--la-surface)" stroke="var(--la-edge)" />
+              <text className="la-node-label" y="6">tree {word}</text>
+              <text className="la-note" x="-80" y="63">Text tokens</text>
+            </Target>
+            <Module step={3} x={310} y={269} layers={3} size={71} label="Text tower" icon={TextCursorInput} face="Text" />
+            <Target step={3} x={512} y={315} label="Pooled text feature">
+              <Vector x={0} y={0} seed={trunk ? 3 : 2} />
+              <text className="la-node-label" y="46">Phrase</text>
+            </Target>
+            <Target x={684} y={222} step={4} label="Compare patch and phrase">
+              <circle r="81" fill="var(--la-surface)" stroke="var(--la-muted)" strokeDasharray="3 5" />
+              <path className="la-guide" d="M-81 0H81 M0 -81V81" />
+              <g transform={`rotate(${trunk ? 78 : 0})`} strokeWidth="3" fill="none">
+                <path d="M0 0L44 -65M30 -61L44 -65L45 -51" stroke={ink} />
+                <path d="M0 0L62 -48M48 -49L62 -48L59 -35" stroke={accent} />
+              </g>
+              <circle r="4" fill={ink} />
+              <text className="la-node-label" y="115">Compare</text>
+            </Target>
+          </Scene>
+          <div className="bev-block" aria-label="Layer sequence in one transformer block">
+            <strong>{index === 3 ? 'Text' : 'Vision'} block</strong>
+            <span>Layer norm</span><span>Self-attention</span><b>+ input</b>
+            <span>Layer norm</span><span>Feed-forward</span><b>+ input</b>
+          </div>
+        </>
       )}
     </Trace>
   );

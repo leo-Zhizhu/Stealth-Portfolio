@@ -69,3 +69,17 @@
 /* Keep the same dotted drawing surface, typography and lighting as the traces. */
 .bev .la-lanes button > span:first-child { min-width: 11ch; }
 .bev .la-lanes button > span:last-child { text-align: right; }
+.bev-block, .bev-bags, .bev-route {
+  display: grid;
+  font: 12px/1.45 var(--la-mono);
+  border-top: 1px solid var(--la-line);
+  padding: 1.1rem 1.25rem;
+}
+.bev-block {
+  grid-template-columns: 1fr repeat(2, 1fr 1.15fr .8fr);
+  align-items: center;
+  gap: .5rem;
+  text-align: center;
+}
+.bev-block :is(span,b) { background: var(--la-surface); border: 1px solid var(--la-line); padding: .5rem .15rem; border-radius: 3px; }
+.bev-block b { color: var(--la-hot); border-style: dashed; background: var(--la-tint); }
