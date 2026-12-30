@@ -1,0 +1,201 @@
+.project-detail-page.case-study {
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+.case-study .project-hero {
+  background: none;
+  padding: 8rem 5% 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.case-study .hero-content {
+  flex: 1.2;
+  min-width: 0;
+  gap: 1.8rem;
+}
+
+.case-study .hero-content h1 {
+  background: linear-gradient(135deg, #111 0%, #444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  font-size: clamp(3rem, 5.55vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 0;
+  letter-spacing: -0.03em;
+  padding-bottom: 0.5rem; /* Extra space for descenders */
+}
+
+.case-study .hero-image-container {
+  flex: 1.5;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.case-study .project-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 5%;
+}
+
+.case-study h2 {
+  font-size: 2.2rem;
+  margin-top: 0;
+  line-height: 1.25;
+  margin-bottom: 2rem;
+  color: #111;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 1rem;
+  font-weight: 700;
+}
+
+.case-study h3 {
+  font-size: 1.6rem;
+  line-height: 1.35;
+  margin-top: 3.5rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.case-study p {
+  font-size: 1.15rem;
+  color: #444;
+  margin-bottom: 1.8rem;
+}
+
+.case-study .section-box {
+  background: #ffffff;
+  padding: 3.5rem;
+  margin-bottom: 4rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+  border: 1px solid #f0f0f0;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.case-study .section-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+}
+
+.case-study .section-box > :last-child,
+.case-study .hero-content .lead {
+  margin-bottom: 0;
+}
+
+.case-study .hero-content .lead {
+  font-weight: 400;
+}
+
+.case-study .project-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1.4rem 2rem;
+  margin-top: 0;
+}
+
+.case-study .stack {
+  grid-column: 1 / -1;
+  text-wrap: balance;
+}
+
+.case-study .meta-item {
+  line-height: 1.5;
+  gap: 0.25rem;
+}
+
+.case-study .company {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.case-study .source-link,
+.case-study .project-body p a {
+  color: #1a1a1a;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration-color: #bbb;
+}
+
+.case-study .source-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.case-study .source-link:hover,
+.case-study .project-body p a:hover {
+  text-decoration-color: currentColor;
+}
+
+.case-study .meta-item .label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #666;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.case-study .meta-item .value {
+  font-weight: 600;
+  color: #111;
+}
+
+@media (min-width: 1025px) and (max-width: 1160px) {
+  .case-study .project-meta { grid-template-columns: 1fr max-content; gap: 1rem; }
+}
+
+@media (max-width: 1024px) {
+  .case-study .project-hero {
+    flex-direction: column;
+    padding: 2rem 5%;
+    gap: 2rem;
+  }
+
+  .case-study .hero-image-container { width: 100%; }
+  .case-study .hero-content { width: 100%; }
+  .case-study .hero-content h1 { font-size: 4rem; }
+}
+
+@media (max-width: 768px) {
+  .main-content:has(.case-study) {
+    margin-top: 3.75rem;
+    padding-top: 0.25rem;
+  }
+
+  .case-study .section-box {
+    padding: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .case-study .project-body { padding: 2rem 0; }
+  .case-study h2 { font-size: 1.55rem; margin-top: 1rem; }
+  .case-study h3 { font-size: 1.25rem; margin-top: 2rem; }
+  .case-study p { font-size: 1.04rem; }
+  .case-study .hero-content h1 { font-size: 2.8rem; }
+  .case-study .hero-content { gap: 1.25rem; }
+}
+
+@media (max-width: 520px) {
+  .case-study .project-meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

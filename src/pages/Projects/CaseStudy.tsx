@@ -1,0 +1,50 @@
+import { type ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import './CaseStudy.css';
+
+interface ProjectHeroProps {
+  title: string;
+  role: string;
+  company: string;
+  timeline: string;
+  stack: string;
+  repository: string;
+  preview: ReactNode;
+  children: ReactNode;
+}
+
+export function ProjectHero({ title, role, company, timeline, stack, repository, preview, children }: ProjectHeroProps) {
+  return (
+    <div className="project-hero">
+      <motion.div
+        initial={{ y: 50, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.2 }}
+        className="hero-content"
+      >
+        <h1>{title}</h1>
+        <p className="lead">{children}</p>
+        <div className="project-meta">
+          <div className="meta-item">
+            <span className="label">Role</span>
+            <span className="value">{role}</span>
+            <span className="company">{company}</span>
+          </div>
+          <div className="meta-item">
+            <span className="label">Timeline</span>
+            <span className="value">{timeline}</span>
+          </div>
+          <div className="meta-item stack">
+            <span className="label">Tech Stack</span>
+            <span className="value">{stack}</span>
+          </div>
+        </div>
+        <a className="source-link" href={repository} target="_blank" rel="noreferrer">
+          View on GitHub <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </motion.div>
+      <div className="hero-image-container">{preview}</div>
+    </div>
+  );
+}
