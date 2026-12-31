@@ -26,13 +26,7 @@
   cursor: pointer;
 }
 
-.layout-back:disabled {
-  color: var(--text);
-  opacity: 0.45;
-  cursor: default;
-}
-
-.layout-back:enabled:hover {
+.layout-back:hover {
   color: var(--accent);
 }
 

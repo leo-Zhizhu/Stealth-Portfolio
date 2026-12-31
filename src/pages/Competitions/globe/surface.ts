@@ -23,13 +23,20 @@ export type Frame = {
   ripple: number;
 };
 
+// The grid uses one-based region IDs, with zero reserved for water.
+// Group the dots once so the animation only needs a single ID comparison.
+const chinaId = world.codes.indexOf('CN') + 1;
+const highlightIds = [0, ...world.codes.map((code, index) =>
+  ['HK', 'MO', 'TW'].includes(code) ? chinaId : index + 1,
+)];
+
 function readMap() {
   const data = atob(world.grid);
   const cells = new Uint8Array(720 * 360);
   let offset = 0;
   for (let i = 0; i < data.length; i += 2) {
     const end = offset + data.charCodeAt(i + 1);
-    cells.fill(data.charCodeAt(i), offset, end);
+    cells.fill(highlightIds[data.charCodeAt(i)], offset, end);
     offset = end;
   }
   return cells;
@@ -132,7 +139,7 @@ export function createSurface(canvas: HTMLCanvasElement, view: View) {
   return ({ longitude, latitude, country, highlight, ripple }: Frame) => {
     const east = Math.sin(longitude), front = Math.cos(longitude);
     const north = Math.sin(latitude - tilt), level = Math.cos(latitude - tilt);
-    const selected = world.codes.indexOf(country) + 1;
+    const selected = highlightIds[world.codes.indexOf(country) + 1];
     const tint = ink.map((v, i) => v + (accent[i] - v) * highlight);
     const rings = [ring(ripple, 0, 1), ring(ripple, 0.28, 0.55)].filter(r => r !== undefined);
     const size = radius * scale;

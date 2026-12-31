@@ -33,6 +33,8 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
         const response = await page.goto(route);
         expect(response.status()).toBe(route === '/missing-page' ? 404 : 200);
         await expect(page.locator(selector).first()).toBeVisible({ timeout: 15000 });
+        const isDashboard = new URL(page.url()).pathname === '/dashboard';
+        await expect(page.locator('.layout-back')).toHaveCount(isDashboard ? 0 : 1);
         const main = page.getByRole('main');
         expect(await main.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
         expect(await page.evaluate(() => [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src))).toEqual([]);

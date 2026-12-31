@@ -1,11 +1,13 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { useLocation, useMatch, useNavigate, useNavigationType } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { pages } from '../../data/routes';
 import './Layout.css';
 
 export function Layout({ children }: { children: ReactNode }) {
   const main = useRef<HTMLElement>(null);
-  const { key, pathname, hash } = useLocation();
+  const { key, hash } = useLocation();
+  const isDashboard = useMatch(pages.dashboard);
   const navigate = useNavigate();
   const canGoBack = window.history.state?.idx > 0;
   const navigationType = useNavigationType();
@@ -25,22 +27,23 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="layout-container">
-      <button
-        className="layout-back"
-        type="button"
-        aria-label="Back"
-        title={canGoBack ? 'Back' : 'Back to Dashboard'}
-        disabled={!canGoBack && pathname === '/dashboard' && !hash}
-        onClick={() => {
-          if (canGoBack) {
-            navigate(-1);
-          } else {
-            navigate('/dashboard', { replace: true });
-          }
-        }}
-      >
-        <ArrowLeft size={21} aria-hidden="true" />
-      </button>
+      {!isDashboard && (
+        <button
+          className="layout-back"
+          type="button"
+          aria-label="Back"
+          title={canGoBack ? 'Back' : 'Back to Dashboard'}
+          onClick={() => {
+            if (canGoBack) {
+              navigate(-1);
+            } else {
+              navigate(pages.dashboard, { replace: true });
+            }
+          }}
+        >
+          <ArrowLeft size={21} aria-hidden="true" />
+        </button>
+      )}
       <main
         ref={main}
         className="main-content"
